@@ -3,12 +3,12 @@
 ## 2026-11-28 — Render route content in the initial SSR response
 
 - Type: Fix
-- Date/time: 2026-11-28 23:32 Europe/Kyiv
+- Date/time: 2026-11-28 23:52 Europe/Kyiv
 - Title: Keep About, Resume and Portfolio content stable on reload
-- Summary: Use SSR-safe application config state for public content and resume data instead of waiting for client mounting. Render portfolio fallback cards in the server response, then keep Shopify as the live client source. Set the document language, restore the Resume tools icon, and keep Blog search `aria-controls` aligned with the suggestions popup's actual DOM state.
-- Affected module/route: Shared Nuxt layout, About, Resume, Portfolio, Blog search, `/`, `/about`, `/resume`, `/portfolio`, `/blog`
-- Issue reference: #139; SEO content follow-up #178
-- Validation: `npm test` 30/30; isolated Cloudflare Module `pnpm build` and SEO asset generation; scoped Prettier and `git diff --check`. Credential-free Node SSR and live local Shopify API checks passed. Chromium confirmed repeated reloads, page-two breadcrumb/back behavior, zero confirmed axe A/AA violations on five routes, and no horizontal overflow for About at 1440/1024/768/390/320px. Firefox and Wrangler preview remain unverified; no deployment.
+- Summary: Use SSR-safe application config state for public content and resume data instead of waiting for client mounting. Add page-scoped site-content providers for About and Contact after the actual Cloudflare preview exposed empty SSR sections. Render portfolio fallback cards in the server response, then keep Shopify as the live client source. Set the document language, restore the Resume tools icon, and keep Blog search `aria-controls` aligned with the suggestions popup's actual DOM state.
+- Affected module/route: Shared Nuxt layout, About, Contact, Resume, Portfolio, Blog search, `/`, `/about`, `/resume`, `/portfolio`, `/blog`, `/contact`
+- Issue reference: #139; follow-ups #178 and #179
+- Validation: `npm test` 30/30; Cloudflare Module `pnpm build`; Wrangler local preview with temporary local Shopify bindings; scoped Prettier and `git diff --check`. SSR route matrix passed, including About/Resume/Contact content, page two, a live Shopify article and 404/noindex. Shopify APIs returned 13 posts and live portfolio data; sitemap/robots returned 200, invalid contact returned 400, and the token was absent from checked SSR HTML/client bundles. Chromium confirmed reloads, page-two breadcrumb/back behavior, zero confirmed axe A/AA violations on five routes, and no horizontal overflow for About at 1440/1024/768/390/320px. Firefox reload and manual contrast review are tracked in #179; no deployment.
 
 ## 2026-11-28 — Stabilize Blog heading layout on reload
 
