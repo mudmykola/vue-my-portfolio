@@ -5,10 +5,10 @@ defineProps({
 </script>
 
 <template>
-  <section class="home-section section-cta">
+  <section class="home-section section-cta section-ambient">
     <div class="cta-card">
       <p class="section-eyebrow">{{ cta.eyebrow }}</p>
-      <h3>{{ cta.title }}</h3>
+      <h2>{{ cta.title }}</h2>
       <p>{{ cta.description }}</p>
       <div class="hero-cta">
         <router-link class="app-btn app-btn--primary" to="/contact">

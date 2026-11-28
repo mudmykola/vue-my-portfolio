@@ -2,7 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const projectRoot = process.cwd();
-const distDir = path.join(projectRoot, 'dist');
+const outputDir = path.resolve(
+  projectRoot,
+  process.env.NUXT_SEO_OUTPUT_DIR || 'dist'
+);
 
 const INDEXABLE_ROUTES = [
   '/',
@@ -18,35 +21,9 @@ const trimTrailingSlash = (value = '') => String(value).replace(/\/+$/, '');
 const ensureLeadingSlash = (value = '') =>
   String(value).startsWith('/') ? String(value) : `/${value}`;
 
-const deriveOriginFromContactApiUrl = (value = '') => {
-  try {
-    if (!value) return '';
-    const parsed = new URL(value);
-    return trimTrailingSlash(parsed.origin);
-  } catch {
-    return '';
-  }
-};
-
-const siteUrl = trimTrailingSlash(
-  import.meta.env?.VITE_SITE_URL || process.env.VITE_SITE_URL || ''
+const origin = trimTrailingSlash(
+  process.env.NUXT_PUBLIC_SITE_URL || 'https://mykolamud.pp.ua'
 );
-const contactApiOrigin = deriveOriginFromContactApiUrl(
-  import.meta.env?.VITE_CONTACT_API_URL ||
-    process.env.VITE_CONTACT_API_URL ||
-    ''
-);
-const origin = siteUrl || contactApiOrigin || 'https://example.com';
-
-if (!siteUrl && !contactApiOrigin) {
-  console.warn(
-    '[seo-assets] VITE_SITE_URL is not set and VITE_CONTACT_API_URL is not absolute. Using https://example.com fallback for sitemap/robots generation.'
-  );
-} else if (!siteUrl && contactApiOrigin) {
-  console.warn(
-    `[seo-assets] VITE_SITE_URL is not set. Using ${contactApiOrigin} derived from VITE_CONTACT_API_URL for sitemap/robots generation.`
-  );
-}
 
 const now = new Date().toISOString();
 
@@ -91,12 +68,18 @@ const buildRobotsTxt = () => {
   ].join('\n');
 };
 
-await fs.mkdir(distDir, { recursive: true });
+await fs.mkdir(outputDir, { recursive: true });
 await fs.writeFile(
-  path.join(distDir, 'sitemap.xml'),
+  path.join(outputDir, 'sitemap.xml'),
   buildSitemapXml(),
   'utf8'
 );
-await fs.writeFile(path.join(distDir, 'robots.txt'), buildRobotsTxt(), 'utf8');
+await fs.writeFile(
+  path.join(outputDir, 'robots.txt'),
+  buildRobotsTxt(),
+  'utf8'
+);
 
-console.log('[seo-assets] Generated dist/sitemap.xml and dist/robots.txt');
+console.log(
+  `[seo-assets] Generated sitemap.xml and robots.txt in ${outputDir}`
+);

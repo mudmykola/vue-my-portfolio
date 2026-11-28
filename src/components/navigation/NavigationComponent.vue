@@ -1,22 +1,30 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
+import {
+  faGithub,
+  faInstagram,
+  faLinkedin,
+} from '@fortawesome/free-brands-svg-icons';
 import { useAudioStore } from '@/stores/switchingSound.js';
 import { firstName, lastName, menuItems } from './navigationData.js';
 import { useSiteContent } from '@/composables/useSiteContent.js';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import ClockWidget from '@/widget/clock/ClockWidget.vue';
-import WeatherWidget from '@/widget/weather/WeatherWidget.vue';
 
 const route = useRoute();
 const audioStore = useAudioStore();
 const { data, load } = useSiteContent();
+const isCurrentRoute = (link) => route.path === link;
 
 const avatar = computed(() => data.value?.avatars?.[0] ?? null);
-const avatarUrl = computed(() => avatar.value?.image || '');
-const avatarAlt = computed(() => avatar.value?.alt || 'Mykola Mud avatar');
+const socialLinks = computed(() => {
+  const links = data.value?.aboutPage?.socialLinks ?? {};
 
-const isCurrentRoute = (link) => route.path === link;
+  return [
+    { label: 'GitHub', href: links.github, icon: faGithub },
+    { label: 'LinkedIn', href: links.linkedin, icon: faLinkedin },
+    { label: 'Instagram', href: links.instagram, icon: faInstagram },
+  ].filter((item) => item.href);
+});
 
 const playNavSound = () => {
   audioStore.playSound();
@@ -24,7 +32,6 @@ const playNavSound = () => {
 
 onMounted(() => {
   load();
-  audioStore.fetchSound();
 });
 </script>
 
@@ -32,14 +39,12 @@ onMounted(() => {
   <div class="header-nav">
     <router-link class="brand" to="/" @click="playNavSound">
       <img
-        :src="avatarUrl"
-        :alt="avatarAlt"
+        v-if="avatar?.image"
         class="brand__avatar"
-        width="38"
-        height="38"
-        decoding="async"
-        fetchpriority="high"
+        :src="avatar.image"
+        :alt="avatar.alt || `${firstName} ${lastName}`"
       />
+      <span v-else class="brand__mark" aria-hidden="true">M</span>
       <div class="brand__text">
         <p>{{ firstName }} {{ lastName }}</p>
         <span>Front-End Engineer</span>
@@ -53,18 +58,31 @@ onMounted(() => {
             :to="item.link"
             class="header-link"
             :class="{ 'header-link--active': isCurrentRoute(item.link) }"
+            :aria-current="isCurrentRoute(item.link) ? 'page' : undefined"
             @click="playNavSound"
           >
-            <font-awesome-icon :icon="item.icon" class="header-link__icon" />
             <span>{{ item.name }}</span>
           </router-link>
         </li>
       </ul>
     </nav>
 
-    <div class="header-nav__meta">
-      <ClockWidget />
-      <WeatherWidget />
+    <div
+      class="header-nav__socials"
+      :aria-label="socialLinks.length ? 'Social links' : undefined"
+      :aria-hidden="socialLinks.length ? undefined : 'true'"
+    >
+      <a
+        v-for="social in socialLinks"
+        :key="social.label"
+        :href="social.href"
+        class="social-link"
+        :aria-label="social.label"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <font-awesome-icon :icon="social.icon" aria-hidden="true" />
+      </a>
     </div>
   </div>
 </template>
