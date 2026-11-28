@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, inject, onMounted, ref, watch } from 'vue';
 import { useNow } from '@vueuse/core';
 import { getExperienceYears } from './experienceYears.js';
 import {
@@ -13,6 +13,7 @@ import ResumeExperienceComponent from '@/components/resume/ResumeExperienceCompo
 import ResumeEducationComponent from '@/components/resume/ResumeEducationComponent.vue';
 import ResumeSkillComponent from '@/components/resume/ResumeSkillComponent.vue';
 import { useSiteContent } from '@/composables/useSiteContent.js';
+import { RESUME_DATA_KEY } from '@/composables/nuxtDataKeys.js';
 
 const { data, loading, error, load } = useSiteContent();
 
@@ -33,7 +34,8 @@ const resume = computed(() => {
 
 // Experience & Education content lives in its own file (public/data/resume.json)
 // so the frequently-updated timeline is easy to maintain independently.
-const resumeData = ref(null);
+const providedResumeData = inject(RESUME_DATA_KEY, null);
+const resumeData = providedResumeData || ref(null);
 
 const loadResumeData = async () => {
   try {
@@ -141,7 +143,7 @@ const openCV = () => {
 
 onMounted(() => {
   load();
-  loadResumeData();
+  if (!providedResumeData) loadResumeData();
 });
 </script>
 

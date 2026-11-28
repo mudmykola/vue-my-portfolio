@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { faCube } from '@fortawesome/free-solid-svg-icons';
 import { getTechnologyIcon } from '@/utils/technologyIcons.js';
 
 const props = defineProps({

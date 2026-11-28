@@ -1,18 +1,14 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
 import HomeArtifactField from '@/components/home-content/HomeArtifactField.vue';
 import PortfolioItemComponent from '@/components/portfolio/PortfolioItemComponent.vue';
 import { usePortfolioPage } from '@/components/portfolio/usePortfolioPage.js';
 
 const { projects, loading, error, imageBase, load } = usePortfolioPage();
-const pageLoading = ref(true);
-const isLoading = computed(() => pageLoading.value || loading.value);
+const isLoading = computed(() => loading.value && projects.value.length === 0);
 
-onMounted(async () => {
-  await load();
-  pageLoading.value = false;
-});
+onMounted(load);
 </script>
 
 <template>

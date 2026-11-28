@@ -1,4 +1,5 @@
-import { onMounted, onUnmounted, ref } from 'vue';
+import { computed, inject, onMounted, onUnmounted, ref } from 'vue';
+import { SITE_CONTENT_KEY } from './nuxtDataKeys.js';
 
 const data = ref(null);
 const loading = ref(false);
@@ -30,6 +31,27 @@ const stopDevPolling = () => {
 };
 
 export function useSiteContent() {
+  const nuxtContent = inject(SITE_CONTENT_KEY, null);
+
+  if (nuxtContent) {
+    const loadNuxtContent = () => {
+      if (nuxtContent.data.value || nuxtContent.loading.value) {
+        return Promise.resolve(nuxtContent.data.value);
+      }
+
+      return nuxtContent.load();
+    };
+
+    return {
+      data: nuxtContent.data,
+      loading: nuxtContent.loading,
+      error: computed(() =>
+        nuxtContent.error.value ? 'Unable to load page content.' : ''
+      ),
+      load: loadNuxtContent,
+    };
+  }
+
   const load = async ({ force = false, silent = false } = {}) => {
     if (loading.value) return;
     if (!isDev && isLoaded && !force) return;

@@ -24,6 +24,7 @@ export default defineNuxtConfig({
       mode: 'out-in',
     },
     head: {
+      htmlAttrs: { lang: 'en' },
       meta: [{ name: 'freelancehunt', content: 'bc4842d34e0ac23' }],
       style: [
         {

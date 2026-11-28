@@ -785,7 +785,11 @@ const postNumber = (index) =>
             role="combobox"
             aria-autocomplete="list"
             aria-haspopup="listbox"
-            aria-controls="blog-search-suggestions"
+            :aria-controls="
+              isSearchSuggestionsOpen && searchSuggestionGroups.length
+                ? 'blog-search-suggestions'
+                : undefined
+            "
             :aria-expanded="
               isSearchSuggestionsOpen && searchSuggestionGroups.length > 0
             "
