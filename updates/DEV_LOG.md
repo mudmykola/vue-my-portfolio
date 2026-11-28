@@ -1,5 +1,25 @@
 # Dev Log
 
+## 2026-11-29 — Deduplicate Nuxt static images
+
+- Type: Improvement
+- Date/time: 2026-11-29 00:48 Europe/Kyiv
+- Title: Remove duplicate image payloads while preserving legacy URLs
+- Summary: Removed 79 unreferenced `src/assets/images/` copies (58.9 MiB) that were byte-identical to public assets and were not emitted by Nuxt. Removed 24 duplicate public image paths and added permanent redirects to canonical files, preserving old URLs. Updated the local service 4 fallback image to the identical canonical service 3 image. Documented source/output mappings and retained references.
+- Affected module/route: Nuxt public assets, `site-content.json`, Home/About/Portfolio/Blog
+- Issue reference: #87
+- Validation: Nuxt Cloudflare production build and scoped Prettier check passed. Output has 98 image files and zero duplicate-content groups (2,504,135 fewer image bytes). Local SSR returned 200 with H1 and green-range title/description lengths on `/`, `/about`, `/resume`, `/portfolio`, `/blog`, `/blog?page=2` and `/contact`. All 64 data image URLs loaded; all 24 legacy URLs returned 301 and their canonical images returned 200. About screenshot showed all local images loaded. Wrangler is not installed, so no Cloudflare Worker preview or deployment was performed. Build retains an unrelated warning about inconsistent JSON import attributes in `shopifyPortfolio.js`.
+
+## 2026-11-29 — Shorten Shopify article titles
+
+- Type: Improvement
+- Date/time: 2026-11-29 00:09 Europe/Kyiv
+- Title: Bring all Blog H1 titles within the agreed limit
+- Summary: Updated four live Shopify article titles to 60, 59, 60 and 56 characters. Article handles, body copy, tags and publication status were preserved. The changed articles had no custom SEO title metafields, so their rendered meta titles now use the new titles. The other existing custom SEO title remains within range.
+- Affected module/route: Shopify Blog content and `/blog/:handle`
+- Issue reference: #178
+- Validation: Shopify Admin GraphQL API 2026-10 returned no user errors. All 13 published article routes passed local SSR checks for H1/title match, 30–70 character meta title, 150–250 character description, canonical, Open Graph, Twitter and Article JSON-LD. Actual descriptions were 150–168 characters; all titles are at most 70 characters. No production deployment.
+
 ## 2026-11-28 — Render route content in the initial SSR response
 
 - Type: Fix
@@ -7,7 +27,7 @@
 - Title: Keep About, Resume and Portfolio content stable on reload
 - Summary: Use SSR-safe application config state for public content and resume data instead of waiting for client mounting. Add page-scoped site-content providers for About and Contact after the actual Cloudflare preview exposed empty SSR sections. Render portfolio fallback cards in the server response, then keep Shopify as the live client source. Set the document language, restore the Resume tools icon, and keep Blog search `aria-controls` aligned with the suggestions popup's actual DOM state.
 - Affected module/route: Shared Nuxt layout, About, Contact, Resume, Portfolio, Blog search, `/`, `/about`, `/resume`, `/portfolio`, `/blog`, `/contact`
-- Issue reference: #139; follow-ups #178 and #179
+- Issue reference: #139; follow-up #179
 - Validation: `npm test` 30/30; Cloudflare Module `pnpm build`; Wrangler local preview with temporary local Shopify bindings; scoped Prettier and `git diff --check`. SSR route matrix passed, including About/Resume/Contact content, page two, a live Shopify article and 404/noindex. Shopify APIs returned 13 posts and live portfolio data; sitemap/robots returned 200, invalid contact returned 400, and the token was absent from checked SSR HTML/client bundles. Chromium confirmed reloads, page-two breadcrumb/back behavior, zero confirmed axe A/AA violations on five routes, and no horizontal overflow for About at 1440/1024/768/390/320px. Firefox reload and manual contrast review are tracked in #179; no deployment.
 
 ## 2026-11-28 — Stabilize Blog heading layout on reload

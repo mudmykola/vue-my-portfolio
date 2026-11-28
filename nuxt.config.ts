@@ -63,6 +63,81 @@ export default defineNuxtConfig({
       ],
     },
   },
+  routeRules: {
+    // Keep historical image URLs working after deduplicating identical files.
+    '/images/Frame 141.png': {
+      redirect: { to: '/images/clients/client-1.png', statusCode: 301 },
+    },
+    '/images/Frame 142.png': {
+      redirect: { to: '/images/clients/client-2.png', statusCode: 301 },
+    },
+    '/images/Frame 143.png': {
+      redirect: { to: '/images/clients/client-3.png', statusCode: 301 },
+    },
+    '/images/Frame 144.png': {
+      redirect: { to: '/images/clients/client-4.png', statusCode: 301 },
+    },
+    '/images/Frame 145.png': {
+      redirect: { to: '/images/clients/client-5.png', statusCode: 301 },
+    },
+    '/images/Frame 146.png': {
+      redirect: { to: '/images/clients/client-6.png', statusCode: 301 },
+    },
+    '/images/avatar.jpg': {
+      redirect: { to: '/images/about/avatar.jpg', statusCode: 301 },
+    },
+    '/images/award.png': {
+      redirect: { to: '/images/fun/award.png', statusCode: 301 },
+    },
+    '/images/cofee.png': {
+      redirect: { to: '/images/fun/coffee.png', statusCode: 301 },
+    },
+    '/images/heppy-customer.png': {
+      redirect: { to: '/images/fun/happy-customer.png', statusCode: 301 },
+    },
+    '/images/hours.png': {
+      redirect: { to: '/images/fun/hours.png', statusCode: 301 },
+    },
+    '/images/services/service-1.png': {
+      redirect: { to: '/images/service-1.png', statusCode: 301 },
+    },
+    '/images/services/service-2.png': {
+      redirect: { to: '/images/service-2.png', statusCode: 301 },
+    },
+    '/images/services/service-3.png': {
+      redirect: { to: '/images/service-3.png', statusCode: 301 },
+    },
+    '/images/services/service-4.png': {
+      redirect: { to: '/images/service-3.png', statusCode: 301 },
+    },
+    '/images/service-4.png': {
+      redirect: { to: '/images/service-3.png', statusCode: 301 },
+    },
+    '/images/testimonials/1.jpg': {
+      redirect: { to: '/images/user-reviews/1.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/2.jpg': {
+      redirect: { to: '/images/user-reviews/2.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/3.jpg': {
+      redirect: { to: '/images/user-reviews/3.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/4.jpg': {
+      redirect: { to: '/images/user-reviews/4.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/5.jpg': {
+      redirect: { to: '/images/user-reviews/5.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/6.jpg': {
+      redirect: { to: '/images/user-reviews/6.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/7.jpg': {
+      redirect: { to: '/images/user-reviews/7.jpg', statusCode: 301 },
+    },
+    '/images/testimonials/8.jpg': {
+      redirect: { to: '/images/user-reviews/8.jpg', statusCode: 301 },
+    },
+  },
   alias: {
     '@': resolve(projectRoot, 'src'),
   },
