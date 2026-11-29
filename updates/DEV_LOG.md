@@ -1727,3 +1727,12 @@
 - Module/routes: GitHub Actions and dependency installation
 - Issue reference: GitHub `#181`
 - Validation: `npm ci` with npm 10.8.2 passed; `npm run verify` passed all 30 tests and completed the Cloudflare Worker build. GitNexus compare against `origin/master` reported low risk and 0 affected processes before branch synchronization.
+
+## 2026-11-29 13:06 EET — Upload hidden Nuxt build artifact
+
+- Type: Fix
+- Title: Include the hidden Worker build directory in CI artifacts
+- Summary: Enabled hidden-file upload for `.output/`, which GitHub's artifact action had skipped despite a successful Nuxt build. The PR run confirms dependency installation and application verification now pass; artifact upload is the remaining CI step under recheck.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: Prettier and `git diff --check` passed; GitNexus compare against `origin/master` reported low risk and 0 affected processes. No deployment performed.
