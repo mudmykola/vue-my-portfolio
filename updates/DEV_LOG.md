@@ -1754,3 +1754,12 @@
 - Module/routes: GitHub Actions deploy workflow
 - Issue reference: GitHub `#181`
 - Validation: GitHub Actions run #38 passed with no deployment; Prettier and `git diff --check` are being rerun for this review fix. GitNexus impact for the workflow is unresolved because it is not indexed as a symbol; textual search confirmed the workflow and its documented references. No deployment performed.
+
+## 2026-11-29 13:24 EET — Point Wrangler to the generated Worker config
+
+- Type: Fix
+- Title: Deploy using Nuxt's generated Worker configuration
+- Summary: The first master deploy failed because Wrangler was run from `.output`, where no entry point or Wrangler config exists. The Nuxt Cloudflare build writes its deploy configuration to `.output/server/wrangler.json`; the workflow now passes that file explicitly.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: `npx wrangler deploy --config .output/server/wrangler.json --dry-run` read 174 assets and produced the Worker bindings successfully. No live deployment performed.
