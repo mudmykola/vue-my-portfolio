@@ -1745,3 +1745,12 @@
 - Module/routes: GitHub Actions deploy workflow
 - Issue reference: GitHub `#181`
 - Validation: Created and extracted a local archive containing the colon-named PDF; Prettier and `git diff --check` passed. GitNexus compare against `origin/master` reported low risk and 0 affected processes. Awaiting GitHub Actions confirmation; no deployment performed.
+
+## 2026-11-29 13:15 EET — Align CI runtime with Wrangler
+
+- Type: Fix
+- Title: Use Node 22 for Worker verification and deployment
+- Summary: PR review found the workflow was using Node 20 while locked Wrangler 4.169.1 requires Node 22.12 or newer. Updated both verify and deploy jobs to Node 22 to avoid running the release CLI on an unsupported runtime.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: GitHub Actions run #38 passed with no deployment; Prettier and `git diff --check` are being rerun for this review fix. GitNexus impact for the workflow is unresolved because it is not indexed as a symbol; textual search confirmed the workflow and its documented references. No deployment performed.
