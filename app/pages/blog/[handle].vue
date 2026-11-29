@@ -1,0 +1,88 @@
+<script setup>
+import { computed } from 'vue';
+import BlogArticlePageComponent from '@/components/blog/article/BlogArticlePageComponent.vue';
+import { useArticleSeo } from '../../composables/useArticleSeo.js';
+import { usePortfolioSeo } from '../../composables/usePortfolioSeo.js';
+import { routeSeo } from '../../utils/routeSeo.js';
+
+const route = useRoute();
+const articleHandle = computed(() => String(route.params.handle || ''));
+const { data: cachedBlog } = useNuxtData('shopify-blog');
+const cachedArticle = computed(
+  () =>
+    cachedBlog.value?.articles?.find(
+      ({ handle }) => handle === articleHandle.value
+    ) || null
+);
+
+const { data, error, status } = await useAsyncData(
+  () => `blog-article-${articleHandle.value}`,
+  () => {
+    if (cachedArticle.value) return { article: cachedArticle.value };
+
+    return $fetch(`/api/blog/${encodeURIComponent(articleHandle.value)}`);
+  },
+  {
+    default: () =>
+      cachedArticle.value ? { article: cachedArticle.value } : null,
+  }
+);
+const article = computed(() => data.value?.article || null);
+const blogReturnPage = computed(() => {
+  const page = Number(route.query.fromPage);
+  return Number.isInteger(page) && page > 1 ? page : 1;
+});
+
+definePageMeta({ title: routeSeo.notFound.title });
+
+if (article.value) {
+  useArticleSeo(article.value);
+} else {
+  const statusCode = Number(error.value?.statusCode || error.value?.status);
+  if (import.meta.server) {
+    setResponseStatus(
+      statusCode >= 400 && statusCode <= 599 ? statusCode : 404
+    );
+  }
+
+  usePortfolioSeo({
+    ...routeSeo.notFound,
+    title: 'Article Not Found | Mykola Mud',
+    description: 'The requested blog article could not be found.',
+    canonicalPath: `/blog/${encodeURIComponent(articleHandle.value)}`,
+    breadcrumbLabel: 'Article not found',
+  });
+}
+</script>
+
+<template>
+  <BlogArticlePageComponent
+    v-if="article"
+    :article="article"
+    :return-page="blogReturnPage"
+  />
+  <section
+    v-else-if="status === 'pending'"
+    class="blog-page blog-article-page container-centered"
+    aria-busy="true"
+    aria-label="Loading article"
+  >
+    <div class="blog-layout">
+      <div class="blog-surface blog-article-state" role="status">
+        Loading article…
+      </div>
+    </div>
+  </section>
+  <section v-else class="blog-page blog-article-page container-centered">
+    <div
+      class="blog-surface blog-article-state"
+      :role="error ? 'alert' : 'status'"
+    >
+      {{
+        error?.statusCode === 404
+          ? 'Article not found.'
+          : 'Unable to load this article.'
+      }}
+    </div>
+  </section>
+</template>

@@ -1,5 +1,25 @@
 # Dev Log
 
+## 2026-11-29 — Fix Blog article contents responsive styles
+
+- Type: Fix
+- Date/time: 2026-11-29 17:45 Europe/Kyiv
+- Title: Keep the article contents panel in its responsive layout
+- Summary: Moved table-of-contents styles into `BlogArticleContents.vue`'s scoped stylesheet. The component has multiple root elements, so the parent page's scoped styles had not reached them: desktop showed the mobile disclosure and placed the desktop contents panel after the article. Desktop now shows the sticky side panel; tablet and mobile show only the collapsible contents control.
+- Affected module/route: Blog article contents, `/blog/:handle`
+- Issue reference: #193
+- Validation: Browser checks at 1440, 1024, 768, 390 and 320px confirmed the correct desktop/mobile contents variant and no horizontal overflow. At 320px, opening the contents, jumping to a section, closing the disclosure and updating the active section all worked. Browser console had no errors or warnings. Prettier and `git diff --check` passed. No push or deployment.
+
+## 2026-11-29 — Split Blog article routing from the root catch-all
+
+- Type: Refactor
+- Date/time: 2026-11-29 17:35 Europe/Kyiv
+- Title: Give Blog articles a dedicated Nuxt route
+- Summary: Added the `/blog/:handle` route with cached article lookup, API fallback, return-page breadcrumbs and article SEO. Extracted article HTML processing, the article page shell and table of contents into focused modules with colocated styles. Reduced the root catch-all to not-found handling.
+- Affected module/route: Blog article routing, `/blog/:handle`, not-found routes
+- Issue reference: #193
+- Validation: `npm run verify` passed (34 tests and Nuxt Cloudflare production build). Wrangler preview returned 200 for a real article with canonical, Article JSON-LD, contents and the `blog / page 2` breadcrumb; unknown article and unknown route returned 404, with noindex on the missing article. Build retains the existing JSON import-attributes warning in `shopifyPortfolio.js`. No push or deployment.
+
 ## 2026-11-29 — Align route files with Nuxt conventions
 
 - Type: Refactor
