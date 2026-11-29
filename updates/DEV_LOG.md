@@ -1,5 +1,15 @@
 # Dev Log
 
+## 2026-11-29 — Align route files with Nuxt conventions
+
+- Type: Refactor
+- Date/time: 2026-11-29 13:43 Europe/Kyiv
+- Title: Move route pages into Nuxt directory routes
+- Summary: Moved About, Contact, Portfolio, Resume, Game and Design System pages into their Nuxt route directories. Route pages now render feature components directly; removed thin forwarding wrappers for Home, Blog and those pages while retaining the real 404 page. Preserved route URLs, page data, SEO metadata and Home's full-width layout.
+- Affected module/route: Nuxt routing, `/`, `/about`, `/contact`, `/portfolio`, `/resume`, `/game`, `/design-system`, `/blog`
+- Issue reference: #192
+- Validation: `npm run verify` passed (30 tests and Nuxt Cloudflare build). Direct route loads passed for Home, About, Contact, Portfolio, Resume, Game, Design System and Blog. Client navigation `/blog` → `/about` → `/portfolio` and browser Back returned to `/about`. Wrangler preview logged an existing JSON import-attributes warning in `shopifyPortfolio.js`; not introduced by this refactor. No commit, push or deployment.
+
 ## 2026-11-29 — Deduplicate Nuxt static images
 
 - Type: Improvement

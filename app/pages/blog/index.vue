@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import BlogPage from '@/views/blog/BlogPage.vue';
+import BlogComponent from '@/components/blog/BlogComponent.vue';
 import { usePortfolioSeo } from '../../composables/usePortfolioSeo.js';
 import { routeSeo } from '../../utils/routeSeo.js';
 
@@ -21,5 +21,5 @@ const initialPage = computed(() => {
 </script>
 
 <template>
-  <BlogPage :initial-posts="initialPosts" :initial-page="initialPage" />
+  <BlogComponent :initial-posts="initialPosts" :initial-page="initialPage" />
 </template>

@@ -1,6 +1,6 @@
 <script setup>
 import { PORTFOLIO_DATA_KEY } from '@/composables/nuxtDataKeys.js';
-import HomePage from '@/views/HomePage.vue';
+import HomeComponent from '@/components/home-content/HomeComponent.vue';
 import { routeSeo } from '../utils/routeSeo.js';
 import { usePortfolioSeo } from '../composables/usePortfolioSeo.js';
 
@@ -17,5 +17,9 @@ provide(PORTFOLIO_DATA_KEY, portfolioData);
 </script>
 
 <template>
-  <HomePage />
+  <div class="home">
+    <HomeComponent />
+  </div>
 </template>
+
+<style src="./index.scss" lang="scss" scoped></style>
