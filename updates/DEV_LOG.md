@@ -1709,3 +1709,21 @@
 - Module/routes: GitHub Actions release workflow, `/`, `/health`
 - Issue reference: GitHub `#181`
 - Validation: `npm run verify` passed all 30 tests and the Cloudflare Worker build. Workflow YAML and deploy gating/artifact/smoke-check conditions parsed and passed assertions; the smoke-check shell passed `bash -n`. Scoped Prettier and `git diff --check` passed. No commit, push or deployment performed.
+
+## 2026-11-29 12:32 EET — Protect production deploy branch
+
+- Type: Improvement
+- Title: Require verified pull requests before updating master
+- Summary: Created and activated the GitHub ruleset `Production deploys require verified PRs` for the default `master` branch. It requires a pull request, the `verify` status check, and an up-to-date branch; no review count or bypass actors were added. Updated issue #181 to record the active protection.
+- Module/routes: GitHub repository settings and release workflow
+- Issue reference: GitHub `#181`
+- Validation: Confirmed the active ruleset and `verify` requirement in GitHub Settings. Actions run #34 on `master` currently fails at `npm ci` because `package.json` and `package-lock.json` are out of sync (missing `@emnapi/core@2.0.0-beta.2`, `@emnapi/runtime@2.0.0-beta.2`, and `commander@14.0.3` from the lockfile). No code commit, push, or deployment performed.
+
+## 2026-11-29 13:00 EET — Repair CI dependency lockfile
+
+- Type: Fix
+- Title: Restore cross-platform npm lockfile consistency
+- Summary: Regenerated the npm lockfile from a clean dependency tree so `npm ci` includes optional Linux packages required by GitHub Actions. Added a pull request template reminding maintainers to set labels, assignee, issue reference, and report CI status.
+- Module/routes: GitHub Actions and dependency installation
+- Issue reference: GitHub `#181`
+- Validation: `npm ci` with npm 10.8.2 passed; `npm run verify` passed all 30 tests and completed the Cloudflare Worker build. GitNexus compare against `origin/master` reported low risk and 0 affected processes before branch synchronization.
