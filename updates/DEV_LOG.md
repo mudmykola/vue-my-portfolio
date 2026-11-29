@@ -1673,3 +1673,21 @@
 - Module/routes: Nuxt SEO and blog article routes, `/`, `/about`, `/resume`, `/portfolio`, `/blog`, `/contact`, `/game`, not-found and `/blog/:handle`
 - Issue reference: GitHub `#73`
 - Validation: `NUXT_PUBLIC_SITE_URL=https://mykolamud.pp.ua npm run verify` passed all 30 tests and built the Cloudflare Worker artifact. Local Wrangler preview returned 200 for public pages and a real Shopify article; title, description, canonical, robots, Open Graph/Twitter and valid WebSite/Person JSON-LD were present on all public route pages, with valid Article JSON-LD on the article. Missing routes/articles returned 404; a controlled local Shopify failure returned 502 with noindex, article canonical and valid fallback identity JSON-LD. Sitemap/robots used the production domain, excluded `/game` from the sitemap and disallowed it in robots.txt; no `example.com` fallback. Scoped Prettier and `git diff --check` passed. Local preview only; no production deploy.
+
+## 2026-11-29 01:13 EET — Refresh the portfolio fallback from Shopify
+
+- Type: Improvement
+- Title: Keep portfolio fallback records aligned with Shopify
+- Summary: Replaced the stale six-project fallback with the nine records in Shopify's `portfolio` collection. The fallback now carries current titles, product types, vendors, descriptions, technology tags, project URLs and image galleries, so a Storefront API failure does not restore the old catalog.
+- Module/routes: Portfolio data fallback, `public/data/portfolio.json`, `/portfolio`
+- Issue reference: GitHub `#70`
+- Validation: Read-only Shopify query returned nine products. Browser review showed six projects on page 1 and three on page 2, with images loading; visually reviewed Home, About, Resume, Portfolio, Blog and Contact in the canonical Nuxt app. All nine outbound project targets responded to HTTP HEAD requests; DevKit, MensUSA, Lemap and Lampconcept pages were also readable by the web fetcher. JSON shape, scoped Prettier, `git diff --check` and Nuxt Cloudflare production build passed. No deployment performed.
+
+## 2026-11-29 11:47 EET — Remove unused Vite-era dependencies
+
+- Type: Refactor
+- Title: Remove unused direct dependencies and pin Wrangler locally
+- Summary: Removed unused `highlight.js` and `swiper`; moved Wrangler to development dependencies and updated the Worker workflow and deploy script to use the lockfile-installed CLI. Added a direct dependency inventory explaining retained runtime and build packages.
+- Module/routes: Package dependencies, Cloudflare Worker workflow
+- Issue reference: GitHub `#90`
+- Validation: `HUSKY=0 npm ci --no-audit --no-fund` passed (821 packages); `npm run verify` passed all 30 tests and the Nuxt Cloudflare Worker build; Wrangler `deploy --dry-run` bundled 174 public assets and exited successfully without uploading; scoped Prettier and `git diff --check` passed. npm reported an existing optional peer-version warning for Vite 8/esbuild; the production Nuxt build uses Vite 7.3.8. Wrangler also reported it could not write its optional log under the sandbox-protected home directory; the dry-run completed successfully. No commit, push or deploy.
