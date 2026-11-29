@@ -63,7 +63,7 @@ npm run preview   # preview the Nuxt build locally
 
 ## Deploy to Cloudflare Workers
 
-The production deployment target is Cloudflare Workers. GitHub Actions runs verification on pushes to `master` or `main`; it deploys only when **Build Nuxt and deploy Cloudflare Worker** is started manually with **Run workflow**. The deploy job requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+The production deployment target is Cloudflare Workers. GitHub Actions runs verification for pull requests to `master` and pushes to `master` or `main`. A successful verification on `master` automatically deploys the same build artifact that passed verification, then smoke-checks `/` and `/health`; pushes to `main` verify only. Production deploys are serialized. A manual **Build Nuxt and deploy Cloudflare Worker** run verifies by default; its `deploy` input can deploy only when run from `master`. The deploy job requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
 Set Shopify Storefront values and the contact endpoint’s `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Cloudflare Worker variables/secrets. Store private credentials as secrets. The canonical public URL is configured in `wrangler.jsonc`.
 

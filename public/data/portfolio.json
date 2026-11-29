@@ -1,95 +1,234 @@
 {
   "portfolioCard": [
     {
-      "id": 1,
-      "name": "Airmazing E-Commerce Bubble House",
+      "id": "gid://shopify/Product/15551973294452",
+      "name": "Mud Tech Blog - Technology Blog and Knowledge Base",
+      "category": "Vue",
+      "vendor": "https://mud-tech-blog.web.app/",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_186f390f-f9b8-413f-96c4-737f1a2a1b71.webp?v=1795699142",
+      "imageAlt": "Mud Tech Blog - Technology Blog and Knowledge Base",
+      "imageSet": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_186f390f-f9b8-413f-96c4-737f1a2a1b71.webp?v=1795699142",
+          "alt": "Mud Tech Blog - Technology Blog and Knowledge Base"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/22.webp?v=1795698646",
+          "alt": "Mud Tech Blog - Technology Blog and Knowledge Base"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/33.webp?v=1795698749",
+          "alt": "Mud Tech Blog - Technology Blog and Knowledge Base"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/44.webp?v=1795699018",
+          "alt": "Mud Tech Blog - Technology Blog and Knowledge Base"
+        }
+      ],
+      "description": "Built a personal blog about web development, frontend, Shopify, SEO, and AI. Implemented an article catalog with search, sorting, and topic filters, plus recommended articles, s…",
+      "descriptionFull": "Built a personal blog about web development, frontend, Shopify, SEO, and AI. Implemented an article catalog with search, sorting, and topic filters, plus recommended articles, saved posts, an author profile, and project updates. The interface supports light and dark themes and includes a section supporting Ukraine’s Armed Forces.",
+      "technology": "Firebase Hosting, JavaScript, Vue",
+      "link": "https://mud-tech-blog.web.app/"
+    },
+    {
+      "id": "gid://shopify/Product/15551973163380",
+      "name": "DevKit;tools - Developer Utilities",
+      "category": "Nuxt",
+      "vendor": "Nuxt",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2.webp?v=1795699822",
+      "imageAlt": "DevKit;tools - Developer Utilities",
+      "imageSet": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2.webp?v=1795699822",
+          "alt": "DevKit;tools - Developer Utilities"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/3.webp?v=1795700843",
+          "alt": "DevKit;tools - Developer Utilities"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/4.webp?v=1795700967",
+          "alt": "DevKit;tools - Developer Utilities"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/5.webp?v=1795701098",
+          "alt": "DevKit;tools - Developer Utilities"
+        }
+      ],
+      "description": "A collection of browser-based micro-tools for developers, SEO specialists, and Shopify teams. Includes text formatting, case conversion, whitespace cleanup, duplicate removal, J…",
+      "descriptionFull": "A collection of browser-based micro-tools for developers, SEO specialists, and Shopify teams. Includes text formatting, case conversion, whitespace cleanup, duplicate removal, JSON and Markdown tools, link utilities, and SEO helpers. Tools run locally in the browser, without registration or sending data to a server.",
+      "technology": "Nuxt, TailwindCSS, TS, Vue",
+      "link": "https://devkit-tools.pp.ua/"
+    },
+    {
+      "id": "gid://shopify/Product/15551972802932",
+      "name": "MensUSA - Men’s Formalwear Shopify Store",
       "category": "Shopify",
-      "image": "/images/1w.png",
-      "imageSet": ["/images/1.png", "/images/4.png", "/images/3.png"],
-      "description": "The design, structure, and development were completed in a week.",
-      "descriptionFull": "Developed using HTML, CSS, JS, Liquid, Shopify API, it has a user-friendly interface with clear navigation, a dynamic product catalog with filtering and sorting, detailed product pages with high-quality visuals and descriptions, a shopping cart, and a secure checkout process. The platform is also optimized for performance and SEO.",
-      "technology": "HTML, CSS, JS, Liquid, Shopify Cli",
-      "link": "https://www.airmazing.us"
+      "vendor": "Portfolio Demo",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/11.webp?v=1795717904",
+      "imageAlt": "MensUSA - Men’s Formalwear Shopify Store",
+      "imageSet": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/11.webp?v=1795717904",
+          "alt": "MensUSA - Men’s Formalwear Shopify Store"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/3_cf02cec7-0bcb-4620-9ec9-7568992f6ae8.webp?v=1795718027",
+          "alt": "MensUSA - Men’s Formalwear Shopify Store"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/4_f86af95d-29c9-4d8f-bfed-1e6b2a41cd29.webp?v=1795718145",
+          "alt": "MensUSA - Men’s Formalwear Shopify Store"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/5_f91f0c87-4a82-4837-8f65-a93fa2823cc6.webp?v=1795718214",
+          "alt": "MensUSA - Men’s Formalwear Shopify Store"
+        }
+      ],
+      "description": "Worked on the MensUSA Shopify store migration and customization, with a focus on conversion rate optimization (CRO), custom GA4 tracking, and site performance optimization.",
+      "descriptionFull": "Worked on the MensUSA Shopify store migration and customization, with a focus on conversion rate optimization (CRO), custom GA4 tracking, and site performance optimization.",
+      "technology": "CSS, JavaScript, Liquid, Shopify",
+      "link": "https://www.mensusa.com/"
     },
     {
-      "id": 2,
-      "name": "Stony: Shopify Store for Boards and Gear",
+      "id": "gid://shopify/Product/15551972704628",
+      "name": "Frontend Intelligence Radar UA - Telegram Bot",
+      "category": "Telegram",
+      "vendor": "Telegram",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_f5ecf2f4-cdd1-4b10-9599-f195995c7f21.webp?v=1795720860",
+      "imageAlt": "Frontend Intelligence Radar UA - Telegram Bot",
+      "imageSet": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_f5ecf2f4-cdd1-4b10-9599-f195995c7f21.webp?v=1795720860",
+          "alt": "Frontend Intelligence Radar UA - Telegram Bot"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/111.webp?v=1795719550",
+          "alt": "Frontend Intelligence Radar UA - Telegram Bot"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2_70fd10ad-31ca-4ec8-bc04-1b9218357262.webp?v=1795719728",
+          "alt": "Frontend Intelligence Radar UA - Telegram Bot"
+        }
+      ],
+      "description": "An automated Telegram bot that monitors official frontend ecosystem sources every 15 minutes. It collects updates on Vue, Nuxt, JavaScript, TypeScript, CSS, Vite, Shopify, Cloud…",
+      "descriptionFull": "An automated Telegram bot that monitors official frontend ecosystem sources every 15 minutes. It collects updates on Vue, Nuxt, JavaScript, TypeScript, CSS, Vite, Shopify, Cloudflare, and related tools, then filters and ranks them. Gemini generates concise Ukrainian summaries and practical explanations, while Cloudflare KV stores news and subscriptions.",
+      "technology": "Cloudflare KV, Cloudflare Workers, Gemini API, JavaScript, RSS/Atom, Telegram Bot API, Wrangler",
+      "link": "https://t.me/shopify_radar_ua_bot"
+    },
+    {
+      "id": "gid://shopify/Product/15551972409716",
+      "name": "Title: Family Power Bot- Power Outage Schedule & Alerts",
+      "category": "Telegram",
+      "vendor": "Telegram",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/222.webp?v=1795720324",
+      "imageAlt": "Title: Family Power Bot- Power Outage Schedule & Alerts",
+      "imageSet": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/222.webp?v=1795720324",
+          "alt": "Title: Family Power Bot- Power Outage Schedule & Alerts"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/33_67019f10-8827-4de8-9845-53fc956cb689.webp?v=1795720685",
+          "alt": "Title: Family Power Bot- Power Outage Schedule & Alerts"
+        }
+      ],
+      "description": "A Telegram bot that helps households track power outage schedules by queue and address. Check today’s and tomorrow’s schedules, manage multiple addresses, and receive reminders…",
+      "descriptionFull": "A Telegram bot that helps households track power outage schedules by queue and address. Check today’s and tomorrow’s schedules, manage multiple addresses, and receive reminders and schedule change alerts. For supported providers, the bot also checks emergency outages by exact address and provides a household power availability summary. I built the onboarding and address management flows, schedule retrieval and formatting, scheduled notifications, address-based emergency outage checks, and the API for the companion macOS app and widget.",
+      "technology": "Cloudflare D1 (SQLite), Cloudflare Workers, Swift, SwiftUI, Telegram Bot API, TypeScript, WidgetKit, Wrangler",
+      "link": "https://t.me/family_mp_bot"
+    },
+    {
+      "id": "gid://shopify/Product/15551972082036",
+      "name": "Lemap - Shopify Store Customization & CRO",
       "category": "Shopify",
-      "image": "/images/1ee.png",
+      "vendor": "Shopify",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/333.webp?v=1795721668",
+      "imageAlt": "Lemap - Shopify Store Customization & CRO",
       "imageSet": [
-        "/images/1e.png",
-        "/images/2e.png",
-        "/images/3e.png",
-        "/images/4e.png"
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/333.webp?v=1795721668",
+          "alt": "Lemap - Shopify Store Customization & CRO"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/4_37fe3d80-ec46-4775-b540-4a5c8c59bdbb.webp?v=1795721812",
+          "alt": "Lemap - Shopify Store Customization & CRO"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_2cb6574e-0c97-45bc-97af-b8d4de98eef0.webp?v=1795721921",
+          "alt": "Lemap - Shopify Store Customization & CRO"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2_bd4a693a-2bbf-44fb-be2d-4868731aa10a.webp?v=1795722018",
+          "alt": "Lemap - Shopify Store Customization & CRO"
+        }
       ],
-      "description": "Built a mobile-friendly Shopify store with catalog filtering, variant options, and detailed product pages.",
-      "descriptionFull": "Freelance project, February - March 2024. Built a dynamic product catalog with filtering, variant options, and detailed product pages in Liquid. Implemented a mobile-friendly interface and SEO best practices, including clean URLs, meta tags, and structured data. Launched with a stable checkout flow and a Google PageSpeed score of 90+.",
-      "technology": "Shopify, Liquid, JavaScript, SCSS, SEO",
-      "link": "https://stony.store/"
+      "description": "Customized and optimized Lemap’s Shopify storefront, an ecommerce brand for handcrafted wooden travel maps and decor. Implemented custom features, integrated third-party apps, b…",
+      "descriptionFull": "Customized and optimized Lemap’s Shopify storefront, an ecommerce brand for handcrafted wooden travel maps and decor. Implemented custom features, integrated third-party apps, built responsive sections, and refined the shopping experience to support conversion-focused improvements.",
+      "technology": "CSS, HTML, JavaScript, Liquid, Shopify",
+      "link": "https://lemap.co/"
     },
     {
-      "id": 3,
-      "name": "Discount App Deport E-Commerce",
-      "category": "Vue SPA",
-      "image": "/images/1ttt.png",
-      "imageSet": [
-        "/images/1t.png",
-        "/images/2t.png",
-        "/images/3t.png",
-        "/images/4t.png"
-      ],
-      "description": "Design, development, functionality, marketing, and SEO were created.",
-      "descriptionFull": "He developed an online store on the Shopify platform that combines elegant design, user-friendly interface, high functionality, and efficiency.",
-      "technology": "HTML, CSS, JS, Liquid, Shopify Cli",
-      "link": "https://household-appliances-stores.myshopify.com/"
-    },
-    {
-      "id": 4,
-      "name": "Flampic E-Commerce is a functional wooden things",
+      "id": "gid://shopify/Product/15551971721588",
+      "name": "Lampconcept - Shopify SEO & Multi-Storefront Enhancements",
       "category": "Shopify",
-      "image": "/images/1rrr.png",
+      "vendor": "Shopify",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_aa61c0fe-ce9c-4847-b29d-831d86a5eae6.webp?v=1795722455",
+      "imageAlt": "Lampconcept - Shopify SEO & Multi-Storefront Enhancements",
       "imageSet": [
-        "/images/1r.png",
-        "/images/2r.png",
-        "/images/3r.png",
-        "/images/4r.png"
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/1_aa61c0fe-ce9c-4847-b29d-831d86a5eae6.webp?v=1795722455",
+          "alt": "Lampconcept - Shopify SEO & Multi-Storefront Enhancements"
+        }
       ],
-      "description": "Embodiment of function and design.",
-      "descriptionFull": "Developed a modern online store based on Shopify, using advanced technologies to ensure a pleasant user experience and high sales. He used HTML, CSS, JavaScript, and Liquid to create a dynamic interface with clear navigation and convenient search. The product catalog is equipped with filters and sorting, which allows customers to easily find the items they need. Each product page contains detailed descriptions, specifications, and high-quality images so that customers can make an informed purchase decision. A secure checkout process with Shopify API integration guarantees the reliability of transactions. In addition, the store is optimized for search engines (SEO), which ensures its visibility to potential customers.",
-      "technology": "HTML, CSS, JS, Liquid, Shopify Cli",
-      "link": "https://flampic-stores.myshopify.com/"
+      "description": "Implemented a custom JSON-LD schema and fixed canonical URLs and redirect behavior across Lampconcept’s storefronts. Developed a store switcher to help customers move between re…",
+      "descriptionFull": "Implemented a custom JSON-LD schema and fixed canonical URLs and redirect behavior across Lampconcept’s storefronts. Developed a store switcher to help customers move between regional shops.",
+      "technology": "CSS, HTML, JavaScript, JSON-LD, Liquid, Shopify",
+      "link": "https://lampconcept.no/"
     },
     {
-      "id": 5,
-      "name": "Bella Verde E-Commerce",
+      "id": "gid://shopify/Product/15551971557748",
+      "name": "FormalDressShops - Shopify Migration, Custom Features & CRO",
       "category": "Shopify",
-      "image": "/images/1yyy.png",
+      "vendor": "Shopify",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2_ebe5de18-ef13-403c-b953-b2c22fcf79e2.webp?v=1795722803",
+      "imageAlt": "FormalDressShops - Shopify Migration, Custom Features & CRO",
       "imageSet": [
-        "/images/1y.png",
-        "/images/2y.png",
-        "/images/3y.png",
-        "/images/4y.png"
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/2_ebe5de18-ef13-403c-b953-b2c22fcf79e2.webp?v=1795722803",
+          "alt": "FormalDressShops - Shopify Migration, Custom Features & CRO"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/3_e073c6a5-b60c-41e6-87a9-3a6dff7da0eb.webp?v=1795723070",
+          "alt": "FormalDressShops - Shopify Migration, Custom Features & CRO"
+        }
       ],
-      "description": "Redesigned, added new functionality, changed the look of the gallery.",
-      "descriptionFull": "Each product page contains detailed descriptions, features, and high-quality images so that customers can make an informed purchase decision. A secure checkout process with Shopify API integration ensures that transactions are reliable. In addition, the store is optimized for search engines (SEO), which ensures its visibility to potential customers.",
-      "technology": "HTML, CSS, JS, Liquid, Shopify Cli",
-      "link": "https://bellaverde.us/"
+      "description": "Migrated and customized the Shopify storefront for FormalDressShops, an online retailer of formal, prom, wedding, and evening dresses. Implemented complex custom features, impro…",
+      "descriptionFull": "Migrated and customized the Shopify storefront for FormalDressShops, an online retailer of formal, prom, wedding, and evening dresses. Implemented complex custom features, improved the shopping experience with CRO-focused enhancements, and resolved storefront bugs.",
+      "technology": "CSS, HTML, JavaScript, JSON-LD, Liquid, Shopify",
+      "link": "https://formaldressshops.com/"
     },
     {
-      "id": 6,
-      "name": "Vensa E-Commerce Jewelry",
-      "category": "Vue SPA",
-      "image": "/images/1uuu.png",
+      "id": "gid://shopify/Product/15551970935156",
+      "name": "PAGIO - Personal Library & Reading Tracker PWA",
+      "category": "Nuxt",
+      "vendor": "Nuxt",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/6.webp?v=1795724112",
+      "imageAlt": "PAGIO - Personal Library & Reading Tracker PWA",
       "imageSet": [
-        "/images/1u.png",
-        "/images/2u.png",
-        "/images/3u.png",
-        "/images/4u.png"
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/6.webp?v=1795724112",
+          "alt": "PAGIO - Personal Library & Reading Tracker PWA"
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/33_74a9fb4c-2ddc-4c53-9b35-371a93eeac4a.webp?v=1795724504",
+          "alt": "PAGIO - Personal Library & Reading Tracker PWA"
+        }
       ],
-      "description": "We created design, development, functionality, search, filters, shopping cart.",
-      "descriptionFull": "Developed a modern online store based on Shopify, using advanced technologies to ensure a pleasant user experience and high sales. He used HTML, CSS, JavaScript, and Liquid to create a dynamic interface with clear navigation and easy search.",
-      "technology": "HTML, CSS, JS, Liquid, Shopify Cli",
-      "link": "https://vense-store.myshopify.com/"
+      "description": "A Ukrainian-language, mobile-first PWA for managing a personal library. Add books, track reading progress, plan what to read next, and review your reading statistics. PAGIO is a…",
+      "descriptionFull": "A Ukrainian-language, mobile-first PWA for managing a personal library. Add books, track reading progress, plan what to read next, and review your reading statistics. PAGIO is a reading tracker, not an ebook reader. Books and progress are stored locally, with offline support and cloud sync infrastructure provided through Cloudflare.",
+      "technology": "Cloudflare D1 (SQLite), Dexie, Nitro, Nuxt 4, Nuxt UI v4, Pinia, Tailwind CSS, TypeScript, Vue 3, Workbox, Zod",
+      "link": "https://pagio.pp.ua/"
     }
   ]
 }

@@ -1673,3 +1673,84 @@
 - Module/routes: Nuxt SEO and blog article routes, `/`, `/about`, `/resume`, `/portfolio`, `/blog`, `/contact`, `/game`, not-found and `/blog/:handle`
 - Issue reference: GitHub `#73`
 - Validation: `NUXT_PUBLIC_SITE_URL=https://mykolamud.pp.ua npm run verify` passed all 30 tests and built the Cloudflare Worker artifact. Local Wrangler preview returned 200 for public pages and a real Shopify article; title, description, canonical, robots, Open Graph/Twitter and valid WebSite/Person JSON-LD were present on all public route pages, with valid Article JSON-LD on the article. Missing routes/articles returned 404; a controlled local Shopify failure returned 502 with noindex, article canonical and valid fallback identity JSON-LD. Sitemap/robots used the production domain, excluded `/game` from the sitemap and disallowed it in robots.txt; no `example.com` fallback. Scoped Prettier and `git diff --check` passed. Local preview only; no production deploy.
+
+## 2026-11-29 01:13 EET — Refresh the portfolio fallback from Shopify
+
+- Type: Improvement
+- Title: Keep portfolio fallback records aligned with Shopify
+- Summary: Replaced the stale six-project fallback with the nine records in Shopify's `portfolio` collection. The fallback now carries current titles, product types, vendors, descriptions, technology tags, project URLs and image galleries, so a Storefront API failure does not restore the old catalog.
+- Module/routes: Portfolio data fallback, `public/data/portfolio.json`, `/portfolio`
+- Issue reference: GitHub `#70`
+- Validation: Read-only Shopify query returned nine products. Browser review showed six projects on page 1 and three on page 2, with images loading; visually reviewed Home, About, Resume, Portfolio, Blog and Contact in the canonical Nuxt app. All nine outbound project targets responded to HTTP HEAD requests; DevKit, MensUSA, Lemap and Lampconcept pages were also readable by the web fetcher. JSON shape, scoped Prettier, `git diff --check` and Nuxt Cloudflare production build passed. No deployment performed.
+
+## 2026-11-29 11:47 EET — Remove unused Vite-era dependencies
+
+- Type: Refactor
+- Title: Remove unused direct dependencies and pin Wrangler locally
+- Summary: Removed unused `highlight.js` and `swiper`; moved Wrangler to development dependencies and updated the Worker workflow and deploy script to use the lockfile-installed CLI. Added a direct dependency inventory explaining retained runtime and build packages.
+- Module/routes: Package dependencies, Cloudflare Worker workflow
+- Issue reference: GitHub `#90`
+- Validation: `HUSKY=0 npm ci --no-audit --no-fund` passed (821 packages); `npm run verify` passed all 30 tests and the Nuxt Cloudflare Worker build; Wrangler `deploy --dry-run` bundled 174 public assets and exited successfully without uploading; scoped Prettier and `git diff --check` passed. npm reported an existing optional peer-version warning for Vite 8/esbuild; the production Nuxt build uses Vite 7.3.8. Wrangler also reported it could not write its optional log under the sandbox-protected home directory; the dry-run completed successfully. No commit, push or deploy.
+
+## 2026-11-29 12:13 EET — Separate release verification from production deploy
+
+- Type: Improvement
+- Title: Make manual Cloudflare workflow verify-only by default
+- Summary: Added a boolean `deploy` input to the Nuxt Worker workflow. Manual runs now verify only unless production deployment is explicitly selected. Updated README and release instructions to document the gate.
+- Module/routes: GitHub Actions release workflow and deployment documentation
+- Issue reference: GitHub `#181`
+- Validation: Workflow YAML parsed and confirmed `deploy=false` by default with the deploy job gated by the boolean input. `npm run verify` passed all 30 tests and built the Cloudflare Worker; scoped Prettier and `git diff --check` passed. No deployment performed.
+
+## 2026-11-29 12:21 EET — Deploy Cloudflare Worker automatically from master
+
+- Type: Improvement
+- Title: Automate verified Cloudflare production releases from master
+- Summary: Added pull-request verification for `master`; successful pushes to `master` now deploy the exact verified Nuxt build artifact, serialize production deployments, and smoke-check the homepage and Worker health endpoint. Pushes to `main` remain verification-only; manual workflow runs remain verify-only unless `deploy` is explicitly enabled on `master`.
+- Module/routes: GitHub Actions release workflow, `/`, `/health`
+- Issue reference: GitHub `#181`
+- Validation: `npm run verify` passed all 30 tests and the Cloudflare Worker build. Workflow YAML and deploy gating/artifact/smoke-check conditions parsed and passed assertions; the smoke-check shell passed `bash -n`. Scoped Prettier and `git diff --check` passed. No commit, push or deployment performed.
+
+## 2026-11-29 12:32 EET — Protect production deploy branch
+
+- Type: Improvement
+- Title: Require verified pull requests before updating master
+- Summary: Created and activated the GitHub ruleset `Production deploys require verified PRs` for the default `master` branch. It requires a pull request, the `verify` status check, and an up-to-date branch; no review count or bypass actors were added. Updated issue #181 to record the active protection.
+- Module/routes: GitHub repository settings and release workflow
+- Issue reference: GitHub `#181`
+- Validation: Confirmed the active ruleset and `verify` requirement in GitHub Settings. Actions run #34 on `master` currently fails at `npm ci` because `package.json` and `package-lock.json` are out of sync (missing `@emnapi/core@2.0.0-beta.2`, `@emnapi/runtime@2.0.0-beta.2`, and `commander@14.0.3` from the lockfile). No code commit, push, or deployment performed.
+
+## 2026-11-29 13:00 EET — Repair CI dependency lockfile
+
+- Type: Fix
+- Title: Restore cross-platform npm lockfile consistency
+- Summary: Regenerated the npm lockfile from a clean dependency tree so `npm ci` includes optional Linux packages required by GitHub Actions. Added a pull request template reminding maintainers to set labels, assignee, issue reference, and report CI status.
+- Module/routes: GitHub Actions and dependency installation
+- Issue reference: GitHub `#181`
+- Validation: `npm ci` with npm 10.8.2 passed; `npm run verify` passed all 30 tests and completed the Cloudflare Worker build. GitNexus compare against `origin/master` reported low risk and 0 affected processes before branch synchronization.
+
+## 2026-11-29 13:06 EET — Upload hidden Nuxt build artifact
+
+- Type: Fix
+- Title: Include the hidden Worker build directory in CI artifacts
+- Summary: Enabled hidden-file upload for `.output/`, which GitHub's artifact action had skipped despite a successful Nuxt build. The PR run confirms dependency installation and application verification now pass; artifact upload is the remaining CI step under recheck.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: Prettier and `git diff --check` passed; GitNexus compare against `origin/master` reported low risk and 0 affected processes. No deployment performed.
+
+## 2026-11-29 13:09 EET — Preserve special filenames in the deploy artifact
+
+- Type: Fix
+- Title: Package the Worker build as a tar archive for artifact upload
+- Summary: GitHub's artifact action rejected a public PDF path containing `:` even after hidden files were enabled. The workflow now uploads a tar.gz archive of `.output` and extracts it before deployment, preserving the existing public filename and URL.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: Created and extracted a local archive containing the colon-named PDF; Prettier and `git diff --check` passed. GitNexus compare against `origin/master` reported low risk and 0 affected processes. Awaiting GitHub Actions confirmation; no deployment performed.
+
+## 2026-11-29 13:15 EET — Align CI runtime with Wrangler
+
+- Type: Fix
+- Title: Use Node 22 for Worker verification and deployment
+- Summary: PR review found the workflow was using Node 20 while locked Wrangler 4.169.1 requires Node 22.12 or newer. Updated both verify and deploy jobs to Node 22 to avoid running the release CLI on an unsupported runtime.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: GitHub Actions run #38 passed with no deployment; Prettier and `git diff --check` are being rerun for this review fix. GitNexus impact for the workflow is unresolved because it is not indexed as a symbol; textual search confirmed the workflow and its documented references. No deployment performed.
