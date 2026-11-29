@@ -1736,3 +1736,12 @@
 - Module/routes: GitHub Actions deploy workflow
 - Issue reference: GitHub `#181`
 - Validation: Prettier and `git diff --check` passed; GitNexus compare against `origin/master` reported low risk and 0 affected processes. No deployment performed.
+
+## 2026-11-29 13:09 EET — Preserve special filenames in the deploy artifact
+
+- Type: Fix
+- Title: Package the Worker build as a tar archive for artifact upload
+- Summary: GitHub's artifact action rejected a public PDF path containing `:` even after hidden files were enabled. The workflow now uploads a tar.gz archive of `.output` and extracts it before deployment, preserving the existing public filename and URL.
+- Module/routes: GitHub Actions deploy workflow
+- Issue reference: GitHub `#181`
+- Validation: Created and extracted a local archive containing the colon-named PDF; Prettier and `git diff --check` passed. GitNexus compare against `origin/master` reported low risk and 0 affected processes. Awaiting GitHub Actions confirmation; no deployment performed.
