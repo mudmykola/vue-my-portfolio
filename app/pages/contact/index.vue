@@ -1,11 +1,11 @@
 <script setup>
 import { SITE_CONTENT_KEY } from '@/composables/nuxtDataKeys.js';
-import AboutPage from '@/views/about/AboutPage.vue';
-import { usePortfolioSeo } from '../composables/usePortfolioSeo.js';
-import { routeSeo } from '../utils/routeSeo.js';
+import ContactComponent from '@/components/contact/ContactComponent.vue';
+import { usePortfolioSeo } from '../../composables/usePortfolioSeo.js';
+import { routeSeo } from '../../utils/routeSeo.js';
 
-definePageMeta({ title: routeSeo.about.title });
-usePortfolioSeo(routeSeo.about);
+definePageMeta({ title: routeSeo.contact.title });
+usePortfolioSeo(routeSeo.contact);
 
 const appConfig = useAppConfig();
 const siteContent = useState(
@@ -22,5 +22,5 @@ provide(SITE_CONTENT_KEY, {
 </script>
 
 <template>
-  <AboutPage />
+  <ContactComponent />
 </template>
