@@ -5,6 +5,8 @@ Use this checklist before releasing the Nuxt application to Cloudflare Workers.
 ## 1. Pre-flight
 
 - Confirm the target branch is reviewed and up to date.
+- Require pull requests and the `verify` status check on GitHub `master`; without
+  this branch rule, direct pushes also trigger production deployment.
 - Run `npm ci`.
 - Run `npm run verify` (Node tests and Nuxt production build).
 - Confirm the build output exists in `.output/`.
@@ -22,14 +24,16 @@ build secrets:
 - Optional `NUXT_PUBLIC_OPEN_WEATHER_API_KEY` for the client-side weather widget.
 
 GitHub Actions requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` only
-for the manually triggered deploy job. The verification job builds without
-production credentials.
+for the deploy job. The verification job builds without production credentials.
 
 ## 3. Deploy
 
-- Review the GitHub Actions verification run.
-- Deploy only after explicit release approval. Use the manual workflow or run
-  `npm run deploy:worker` after authenticating Wrangler.
+- Pull requests to `master` run verification without deploying.
+- A push or merge to `master` deploys the exact artifact that passed
+  verification, then checks `/` and `/health`. Deployments run one at a time.
+- The first production rollout still requires explicit release approval. Manual
+  workflow runs verify only by default; enabling `deploy` works only from
+  `master`. `npm run deploy:worker` remains a local, manually controlled path.
 
 ## 4. Post-deploy checks
 

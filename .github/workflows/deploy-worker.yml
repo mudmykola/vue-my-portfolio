@@ -1,11 +1,20 @@
 name: Build Nuxt and deploy Cloudflare Worker
 
 on:
+  pull_request:
+    branches:
+      - master
   push:
     branches:
       - master
       - main
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy the verified build to Cloudflare production
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,10 +40,23 @@ jobs:
       - name: Verify Nuxt application
         run: npm run verify
 
+      - name: Upload verified Nuxt Worker build
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuxt-worker-build
+          path: .output/
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/master') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.deploy)
     needs: verify
     runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare-production-deploy
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,11 +72,32 @@ jobs:
           HUSKY: 0
         run: npm ci
 
-      - name: Build Nuxt Worker
-        run: npm run build
+      - name: Download verified Nuxt Worker build
+        uses: actions/download-artifact@v4
+        with:
+          name: nuxt-worker-build
+          path: .output
 
       - name: Deploy Nuxt Worker with Wrangler CLI
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler --cwd .output deploy
+
+      - name: Smoke test production routes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for url in https://mykolamud.pp.ua/ https://mykolamud.pp.ua/health; do
+            status="$(curl --silent --show-error --location \
+              --retry 10 --retry-delay 5 --retry-all-errors \
+              --output /dev/null --write-out '%{http_code}' "$url")"
+            printf '%s %s\n' "$status" "$url"
+            test "$status" = "200"
+          done
+
+          curl --fail --silent --show-error --location \
+            --retry 10 --retry-delay 5 --retry-all-errors \
+            https://mykolamud.pp.ua/health \
+            | node -e 'let body=""; process.stdin.on("data", chunk => body += chunk).on("end", () => { const health = JSON.parse(body); if (health.success !== true || health.status !== "ok" || health.service !== "vue-my-portfolio-contact") process.exit(1); console.log("Worker health payload is valid"); });'

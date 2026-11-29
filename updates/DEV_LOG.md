@@ -1691,3 +1691,21 @@
 - Module/routes: Package dependencies, Cloudflare Worker workflow
 - Issue reference: GitHub `#90`
 - Validation: `HUSKY=0 npm ci --no-audit --no-fund` passed (821 packages); `npm run verify` passed all 30 tests and the Nuxt Cloudflare Worker build; Wrangler `deploy --dry-run` bundled 174 public assets and exited successfully without uploading; scoped Prettier and `git diff --check` passed. npm reported an existing optional peer-version warning for Vite 8/esbuild; the production Nuxt build uses Vite 7.3.8. Wrangler also reported it could not write its optional log under the sandbox-protected home directory; the dry-run completed successfully. No commit, push or deploy.
+
+## 2026-11-29 12:13 EET — Separate release verification from production deploy
+
+- Type: Improvement
+- Title: Make manual Cloudflare workflow verify-only by default
+- Summary: Added a boolean `deploy` input to the Nuxt Worker workflow. Manual runs now verify only unless production deployment is explicitly selected. Updated README and release instructions to document the gate.
+- Module/routes: GitHub Actions release workflow and deployment documentation
+- Issue reference: GitHub `#181`
+- Validation: Workflow YAML parsed and confirmed `deploy=false` by default with the deploy job gated by the boolean input. `npm run verify` passed all 30 tests and built the Cloudflare Worker; scoped Prettier and `git diff --check` passed. No deployment performed.
+
+## 2026-11-29 12:21 EET — Deploy Cloudflare Worker automatically from master
+
+- Type: Improvement
+- Title: Automate verified Cloudflare production releases from master
+- Summary: Added pull-request verification for `master`; successful pushes to `master` now deploy the exact verified Nuxt build artifact, serialize production deployments, and smoke-check the homepage and Worker health endpoint. Pushes to `main` remain verification-only; manual workflow runs remain verify-only unless `deploy` is explicitly enabled on `master`.
+- Module/routes: GitHub Actions release workflow, `/`, `/health`
+- Issue reference: GitHub `#181`
+- Validation: `npm run verify` passed all 30 tests and the Cloudflare Worker build. Workflow YAML and deploy gating/artifact/smoke-check conditions parsed and passed assertions; the smoke-check shell passed `bash -n`. Scoped Prettier and `git diff --check` passed. No commit, push or deployment performed.
