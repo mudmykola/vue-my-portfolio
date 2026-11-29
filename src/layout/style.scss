@@ -32,6 +32,10 @@
 }
 
 @media (max-width: 640px) {
+  .app-shell {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
   .main {
     padding-bottom: 0;
   }

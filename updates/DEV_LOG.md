@@ -1772,3 +1772,12 @@
 - Module/routes: `/blog`, `/blog?page=2`, Worker deployment script
 - Issue reference: GitHub `#181`
 - Validation: `npm run verify` passed all 30 tests and completed the Cloudflare build. Local Wrangler preview loaded `/blog?page=2` with the correct page state and no hydration errors at desktop and mobile widths. The local contact form displayed the expected service error without contacting Telegram. Production rerun is pending; no live contact message sent.
+
+## 2026-11-29 14:09 EET — Reserve space for the mobile navigation dock
+
+- Type: Fix
+- Title: Keep mobile page content clear of the fixed navigation
+- Summary: Added bottom space to the shared mobile app shell so the fixed navigation dock no longer covers the end of page content or the footer.
+- Module/routes: Shared layout and mobile navigation, all routes at 640px and below
+- Issue reference: GitHub `#181`
+- Validation: `npm run verify` passed all 30 tests and the Cloudflare build. Local Worker preview at 390px and 320px showed no horizontal overflow; at the bottom of `/blog?page=2`, the footer ends above the fixed menu. No production change performed for this fix yet.
