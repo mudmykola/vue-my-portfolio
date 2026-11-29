@@ -14,7 +14,7 @@
     "test:watch": "node --test --watch",
     "verify": "npm run test && npm run build",
     "stage": "npm run verify && git add .",
-    "deploy:worker": "npm run verify && npx wrangler --cwd .output deploy",
+    "deploy:worker": "npm run verify && npx wrangler deploy --config .output/server/wrangler.json",
     "sync:dev": "git checkout feature/VMP_dev && git pull origin feature/VMP_dev && git merge --no-edit origin/master && git push origin feature/VMP_dev"
   },
   "lint-staged": {

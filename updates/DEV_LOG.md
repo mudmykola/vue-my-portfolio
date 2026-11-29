@@ -1763,3 +1763,12 @@
 - Module/routes: GitHub Actions deploy workflow
 - Issue reference: GitHub `#181`
 - Validation: `npx wrangler deploy --config .output/server/wrangler.json --dry-run` read 174 assets and produced the Worker bindings successfully. No live deployment performed.
+
+## 2026-11-29 13:42 EET — Stabilize production blog hydration
+
+- Type: Fix
+- Title: Prevent blog pagination hydration mismatches
+- Summary: Delayed topic-row width measurement until the blog component is mounted and formatted publication dates in UTC so server and browser render the same topic controls and calendar date. Updated the manual Worker deploy script to use Nuxt's generated config path too.
+- Module/routes: `/blog`, `/blog?page=2`, Worker deployment script
+- Issue reference: GitHub `#181`
+- Validation: `npm run verify` passed all 30 tests and completed the Cloudflare build. Local Wrangler preview loaded `/blog?page=2` with the correct page state and no hydration errors at desktop and mobile widths. The local contact form displayed the expected service error without contacting Telegram. Production rerun is pending; no live contact message sent.

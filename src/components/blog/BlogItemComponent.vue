@@ -455,14 +455,18 @@ const handleTopicMenuKeydown = (event) => {
 };
 
 let topicResizeObserver;
+let isBlogComponentMounted = false;
 
 watch(
   [orderedCategories, selectedCategory, searchQuery],
-  measureVisibleTopicCount,
+  () => {
+    if (isBlogComponentMounted) measureVisibleTopicCount();
+  },
   { flush: 'post' }
 );
 
 onMounted(() => {
+  isBlogComponentMounted = true;
   if (typeof ResizeObserver !== 'undefined' && topicFilterRow.value) {
     topicResizeObserver = new ResizeObserver(measureVisibleTopicCount);
     topicResizeObserver.observe(topicFilterRow.value);
@@ -651,6 +655,7 @@ const formatEditorialDate = (date) => {
   if (Number.isNaN(parsedDate.getTime())) return '';
 
   return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'UTC',
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
