@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-11-30 18:25 EET — Extract Resume experience measurement logic
+
+- Type: Refactor
+- Title: Move experience fit measurement into a composable
+- Summary: Extracted Resume experience sidebar-fit measurement, resize observation, expansion state and cleanup from the presentation component into `useResumeExperienceMeasurement`. Preserved automatic compact/expanded behavior and the manual toggle.
+- Module/route: Resume experience, `/resume`
+- Issue reference: GitHub `#197`
+- Validation: `pnpm build`, Prettier formatting and `git diff --check` passed. Browser checks at 1440, 1024, 768, 390 and 320px confirmed the fit behavior, manual expansion and no horizontal overflow. GitNexus impact is LOW; changed tracked symbols show LOW risk. No tests, commit, push or deployment.
+
 ## 2026-11-30 — Fix Home hero technology network styling
 
 - Type: Fix
