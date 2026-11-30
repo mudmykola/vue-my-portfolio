@@ -424,7 +424,7 @@ onBeforeUnmount(() => {
     height: clamp(380px, calc(100svh - 390px), 560px);
   }
 }
-.architecture-board .architecture-board__node {
+.architecture-board :deep(.architecture-board__node) {
   left: var(--node-x) !important;
   top: var(--node-y) !important;
   right: auto !important;
@@ -443,15 +443,17 @@ onBeforeUnmount(() => {
   box-shadow: none !important;
   animation: none;
 }
-.architecture-board__node .architecture-board__icon,
-.architecture-board__node .architecture-board__monogram {
+.architecture-board :deep(.architecture-board__node .architecture-board__icon),
+.architecture-board
+  :deep(.architecture-board__node .architecture-board__monogram) {
   width: 36px;
   height: 36px;
   grid-area: 1 / 1;
   border: 0 !important;
   font-size: 36px;
 }
-.architecture-board__node .architecture-board__monogram {
+.architecture-board
+  :deep(.architecture-board__node .architecture-board__monogram) {
   font-size: 22px;
 }
 .architecture-board .code-window {
@@ -463,29 +465,30 @@ onBeforeUnmount(() => {
   transform: translateX(-50%);
   animation: none;
 }
-.architecture-board__connections,
-.architecture-board__nodes {
+.architecture-board :deep(.architecture-board__connections),
+.architecture-board :deep(.architecture-board__nodes) {
   inset: 0;
 }
-.architecture-board__connections svg {
+.architecture-board :deep(.architecture-board__connections svg) {
   display: block;
 }
-.architecture-board__connections {
+.architecture-board :deep(.architecture-board__connections) {
   z-index: 1;
 }
-.architecture-board__port {
+.architecture-board :deep(.architecture-board__port) {
   fill: var(--color-info);
 }
-.architecture-board[data-flow-phase='launch'] .architecture-board__dot {
+.architecture-board[data-flow-phase='launch'] :deep(.architecture-board__dot) {
   fill: var(--color-info);
 }
-.architecture-board[data-flow-phase='complete'] .architecture-board__port {
+.architecture-board[data-flow-phase='complete']
+  :deep(.architecture-board__port) {
   fill: var(--color-accent);
 }
-.architecture-board[data-flow-phase='sending'] .architecture-board__dot {
+.architecture-board[data-flow-phase='sending'] :deep(.architecture-board__dot) {
   fill: var(--color-info);
 }
-.architecture-board[data-flow-phase='reply'] .architecture-board__dot {
+.architecture-board[data-flow-phase='reply'] :deep(.architecture-board__dot) {
   fill: var(--color-accent);
 }
 @media (max-width: 1120px) {
@@ -512,11 +515,12 @@ onBeforeUnmount(() => {
     width: 68%;
     padding: 10px;
   }
-  .architecture-board .architecture-board__node {
+  .architecture-board :deep(.architecture-board__node) {
     width: 36px;
     height: 36px;
   }
-  .architecture-board__node .architecture-board__icon {
+  .architecture-board
+    :deep(.architecture-board__node .architecture-board__icon) {
     width: 28px;
     height: 28px;
   }

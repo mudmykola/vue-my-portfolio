@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-11-30 — Fix Home hero technology network styling
+
+- Type: Fix
+- Title: Keep Home hero network nodes compact and consistent
+- Summary: Added deep scoped selectors for the technology network rendered by `HomeHeroTechnologyNetwork`. All nine nodes now use the intended icon-only 48px desktop / 36px mobile layout, with icons scaled consistently and the SVG network layers styled through the child component boundary.
+- Module/route: Home hero, `/`
+- Issue reference: GitHub `#207`
+- Validation: Browser inspection at 1440×900 confirmed all 9 nodes at 48×48px with 36px icons; mobile at 390×844 confirmed 36×36px nodes and no horizontal overflow. `pnpm build`, targeted Prettier check and `git diff --check` passed. No tests, push or deployment.
+
 ## 2026-11-29 — Fix Blog article contents responsive styles
 
 - Type: Fix
