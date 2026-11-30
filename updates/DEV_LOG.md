@@ -1820,3 +1820,12 @@
 - Module/routes: Blog listing, `/blog` and `/blog?page=N`
 - Issue reference: GitHub `#194`
 - Validation: `npm run verify` passed 37 tests and the Nuxt Cloudflare production build. Browser checks covered keyboard search selection, topic filtering/counts, the full 22-topic menu, sorting, pagination and 320/390/1440px layouts; no browser errors or horizontal overflow. GitNexus detected 1,240 nodes, 2,852 edges and 34 flows; changed symbols are low risk with 0 affected processes. Existing unrelated warning remains for inconsistent JSON import attributes in `server/utils/shopifyPortfolio.js`.
+
+## 2026-11-30 11:03 EET — Extract the Home hero technology network
+
+- Type: Refactor
+- Title: Separate the Home hero network visualization and geometry
+- Summary: Extracted the technology-node graph, SVG paths and node/edge geometry from `HomeHeroSection.vue` into `HomeHeroTechnologyNetwork.vue` and `homeHeroTechnologyNetwork.js`. The hero still owns the synchronized terminal lifecycle and passes active node, phase and sequence to the network. The network remains decorative to assistive technology; existing layout, motion and reduced-motion CSS selectors are preserved.
+- Module/routes: Home hero, `/`
+- Issue reference: GitHub `#195`
+- Validation: `npm run verify` passed 40 tests and the Nuxt Cloudflare production build. Browser checks at 1440×900 and 390×844 showed 9 graph nodes, 13 SVG paths and no horizontal overflow; the active node advanced during the animation cycle, and the network is hidden from the accessibility tree. GitNexus detected 4 changed files, 18 symbols and 6 geometry/route processes, classified high risk because these graph paths share coordinate helpers; focused tests cover the route outputs and cycle targets.
