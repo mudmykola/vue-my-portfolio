@@ -7,7 +7,7 @@
 - Summary: Added deep scoped selectors for the technology network rendered by `HomeHeroTechnologyNetwork`. All nine nodes now use the intended icon-only 48px desktop / 36px mobile layout, with icons scaled consistently and the SVG network layers styled through the child component boundary.
 - Module/route: Home hero, `/`
 - Issue reference: GitHub `#207`
-- Validation: Browser inspection at 1440×900 confirmed all 9 nodes at 48×48px with 36px icons; mobile at 390×844 confirmed 36×36px nodes and no horizontal overflow. `pnpm build`, targeted Prettier check and `git diff --check` passed. No tests, push or deployment.
+- Validation: Browser inspection at 1440×900 confirmed all 9 nodes at 48×48px with 36px icons; mobile at 390×844 confirmed 36×36px nodes and no horizontal overflow. Local `pnpm build`, targeted Prettier check, and `git diff --check` passed; GitHub `npm run verify` passed. PR deployment job was skipped; no production deployment ran.
 
 ## 2026-11-29 — Fix Blog article contents responsive styles
 
