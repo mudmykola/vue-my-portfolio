@@ -1,6 +1,6 @@
 # Dev Log
 
-## 2026-11-30 — Fix Home hero technology node styling
+## 2026-11-30 — Fix Home hero technology network styling
 
 - Type: Fix
 - Title: Keep Home hero network nodes compact and consistent
