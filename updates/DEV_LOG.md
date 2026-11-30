@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-11-30 19:03 EET — Split Portfolio project modal presentation
+
+- Type: Refactor
+- Title: Separate the project gallery from modal details
+- Summary: Extracted image normalization, selection, thumbnails, and previous/next navigation into `PortfolioProjectGallery.vue`; project category, description, technology tags, and links now live in `PortfolioProjectDetails.vue`. The modal shell retains project selection, focus management, Escape/backdrop close, and body scroll locking. Existing class names and styles are unchanged.
+- Module/route: Portfolio project modal, Home Selected Work and `/portfolio`
+- Issue reference: GitHub `#198`
+- Validation: Root `pnpm build`, targeted Prettier and `git diff --check` passed. The dev server answered HTTP 200 on `/portfolio`. Browser checks covered four-image navigation, thumbnail selection, focus restoration and trapping, Escape/backdrop close, reduced motion, and 390/320px layouts with no horizontal overflow. GitNexus direct impact and change analysis: LOW. No test suite run.
+
 ## 2026-11-30 18:25 EET — Extract Resume experience measurement logic
 
 - Type: Refactor
