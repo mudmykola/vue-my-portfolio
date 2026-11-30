@@ -1,14 +1,13 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import {
-  faCloudflare,
-  faFigma,
-  faGithub,
-  faShopify,
-  faVuejs,
-} from '@fortawesome/free-brands-svg-icons';
-import { faArrowDown, faCodeBranch } from '@fortawesome/free-solid-svg-icons';
+import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import SectionAtmosphere from '@/components/shared/SectionAtmosphere.vue';
+import HomeHeroTechnologyNetwork from './HomeHeroTechnologyNetwork.vue';
+import {
+  getHeroTechnologyTarget,
+  heroTechnologyNodes as architectureNodes,
+  heroTechnologySequence as architectureSequence,
+} from './homeHeroTechnologyNetwork.js';
 
 const props = defineProps({
   hero: { type: Object, required: true },
@@ -22,202 +21,10 @@ const heroKickerItems = computed(() =>
     .map((item) => item.trim())
     .filter(Boolean)
 );
-const architectureNodes = [
-  {
-    id: 'figma',
-    label: 'Figma',
-    role: 'UI source',
-    icon: faFigma,
-    route: 'M420 280L140 110',
-    snippet: [
-      'const design = await getDesign()',
-      'const tokens = design.variables',
-      '<Component :tokens="tokens" />',
-    ],
-  },
-  {
-    id: 'typescript',
-    label: 'TypeScript',
-    role: 'contracts',
-    mark: 'TS',
-    route: 'M500 280V80',
-    snippet: ['type Product = {', '  handle: string', '  price: number', '}'],
-  },
-  {
-    id: 'vue',
-    label: 'Vue',
-    role: 'components',
-    icon: faVuejs,
-    route: 'M400 400L140 350',
-    snippet: [
-      'const props = defineProps<Props>()',
-      'const price = computed(() => props.product.price)',
-      '<ProductCard :product="product" />',
-    ],
-  },
-  {
-    id: 'nuxt',
-    label: 'Nuxt',
-    role: 'SSR / routing',
-    asset: '/images/brands/nuxt.svg',
-    route: 'M580 280L860 110',
-    snippet: [
-      'const product = await getProduct()',
-      'const href = `/products/${product.handle}`',
-      '<NuxtLink :to="href" />',
-    ],
-  },
-  {
-    id: 'api',
-    label: 'REST / GraphQL',
-    role: 'data layer',
-    icon: faCodeBranch,
-    route: 'M600 400L860 350',
-    snippet: [
-      'const query = `query Product {',
-      '  product(handle: $handle) { price }',
-      '}`',
-    ],
-  },
-  {
-    id: 'shopify',
-    label: 'Shopify',
-    role: 'commerce',
-    icon: faShopify,
-    route: 'M500 520V620',
-    snippet: [
-      'const storefront = createClient({',
-      '  domain: shop.myshopify.com,',
-      '  token: runtimeConfig.storefront',
-      '})',
-    ],
-  },
-  {
-    id: 'cloudflare',
-    label: 'Cloudflare',
-    role: 'edge runtime',
-    icon: faCloudflare,
-    route: 'M600 500L760 520',
-    snippet: [
-      'export default {',
-      '  async fetch(request, env) {',
-      '    return handleEdgeRequest(request, env)',
-      '  }',
-      '}',
-    ],
-  },
-];
-
 const processStages = ['component', 'render', 'storefront'];
-architectureNodes.push(
-  {
-    id: 'pinia',
-    label: 'Pinia',
-    role: 'state',
-    mark: 'P',
-    snippet: [
-      'export const useCart = defineStore("cart", {',
-      '  state: () => ({ items: [] })',
-      '})',
-    ],
-  },
-  {
-    id: 'github',
-    label: 'GitHub',
-    role: 'source control',
-    icon: faGithub,
-    snippet: [
-      'git add src/components',
-      'git commit -m "feat: storefront"',
-      'git push origin feature/storefront',
-    ],
-  }
-);
-// One coordinate system drives both HTML icons and SVG connections.
-const boardPositions = [
-  [12, 12],
-  [38, 12],
-  [12, 43],
-  [64, 12],
-  [88, 43],
-  [88, 76],
-  [64, 89],
-  [12, 76],
-  [36, 89],
-];
-architectureNodes.forEach((node, index) => {
-  const [x, y] = boardPositions[index];
-  node.x = x;
-  node.y = y;
-  node.route = `M500 350 L${x * 10} ${y * 7}`;
-});
-const architectureSequence = [
-  'figma',
-  'vue',
-  'typescript',
-  'nuxt',
-  'api',
-  'shopify',
-  'api',
-  'nuxt',
-  'cloudflare',
-  'github',
-  'pinia',
-  'vue',
-];
-function connectionBetween(sourceId, targetId, index) {
-  const source = architectureNodes.find((node) => node.id === sourceId);
-  const target = architectureNodes.find((node) => node.id === targetId);
-  const sx = source.x * 10;
-  const sy = source.y * 7;
-  const tx = target.x * 10;
-  const ty = target.y * 7;
-  const baseLane =
-    sourceId === 'nuxt' && targetId === 'cloudflare'
-      ? 950
-      : sourceId === 'nuxt' || targetId === 'nuxt'
-        ? 880
-        : sx;
-  // Each route owns a lane; reverse requests no longer reuse the same pixels.
-  const offset = ((index % 4) + 1) * 12;
-  const direction = baseLane >= 500 ? 1 : -1;
-  const lane = Math.max(35, Math.min(970, baseLane + direction * offset));
-  const startY = sy + (index % 2 ? 7 : -7);
-  const endY = ty + (index % 2 ? 7 : -7);
-  return `M${sx} ${sy} L${sx + direction * 18} ${startY} H${lane} V${endY} H${tx + direction * 18} L${tx} ${ty}`;
-}
-const communicationRoutes = architectureSequence.map((id, index) =>
-  connectionBetween(
-    id,
-    architectureSequence[(index + 1) % architectureSequence.length],
-    index
-  )
-);
 const communicationStep = ref(0);
-const communicationTarget = computed(
-  () =>
-    architectureSequence[
-      (communicationStep.value + 1) % architectureSequence.length
-    ]
-);
-const consoleRoute = computed(() => {
-  const node = architectureNodes.find(
-    (item) => item.id === architectureSequence[communicationStep.value]
-  );
-  return `M490 217 V163 H${node.x * 10 - 12} V${node.y * 7 - 12} L${node.x * 10} ${node.y * 7}`;
-});
-const responseRoute = computed(() => {
-  const node = architectureNodes.find(
-    (item) => item.id === communicationTarget.value
-  );
-  return `M${node.x * 10} ${node.y * 7} L${node.x * 10 + 12} ${node.y * 7 + 12} H980 V187 H510 V217`;
-});
-const communicationRoute = computed(() =>
-  flowPhase.value === 'launch'
-    ? consoleRoute.value
-    : flowPhase.value === 'reply'
-      ? responseRoute.value
-      : communicationRoutes[communicationStep.value]
+const communicationTarget = computed(() =>
+  getHeroTechnologyTarget(communicationStep.value)
 );
 const activeArchitectureId = ref('nuxt');
 const flowPhase = ref('writing');
@@ -473,90 +280,12 @@ onBeforeUnmount(() => {
               class="architecture-board"
               :data-active-node="activeArchitectureId"
               :data-flow-phase="flowPhase"
-              aria-label="Frontend commerce architecture"
             >
-              <div class="architecture-board__backdrop" aria-hidden="true">
-                <span>LIVE BUILD / 03</span>
-              </div>
-              <div class="architecture-board__connections" aria-hidden="true">
-                <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
-                  <path
-                    :d="consoleRoute"
-                    :class="{ 'is-active': flowPhase === 'launch' }"
-                  />
-                  <path
-                    v-if="flowPhase === 'reply'"
-                    :d="responseRoute"
-                    class="is-active"
-                  />
-                  <circle
-                    cx="500"
-                    cy="217"
-                    r="6"
-                    class="architecture-board__port"
-                  />
-                  <path
-                    v-for="(route, index) in communicationRoutes"
-                    :key="index"
-                    :d="route"
-                    :class="{ 'is-active': index === communicationStep }"
-                  />
-                  <circle
-                    v-if="['launch', 'sending', 'reply'].includes(flowPhase)"
-                    :key="`${activeArchitectureId}-${flowPhase}`"
-                    class="architecture-board__dot"
-                    r="5"
-                  >
-                    <animateMotion
-                      :dur="'1.5s'"
-                      repeatCount="1"
-                      fill="freeze"
-                      :path="communicationRoute"
-                      keyPoints="0;1"
-                      keyTimes="0;1"
-                      calcMode="linear"
-                    />
-                  </circle>
-                </svg>
-              </div>
-              <div class="architecture-board__nodes">
-                <span
-                  v-for="node in architectureNodes"
-                  :key="node.id"
-                  class="architecture-board__node"
-                  :class="`architecture-board__node--${node.id}`"
-                  :style="{
-                    '--node-x': `${node.x}%`,
-                    '--node-y': `${node.y}%`,
-                  }"
-                  :data-active="activeArchitectureId === node.id"
-                  :data-flow-state="
-                    activeArchitectureId === node.id ? flowPhase : 'idle'
-                  "
-                  :aria-label="`${node.label} — ${node.role}`"
-                >
-                  <font-awesome-icon
-                    v-if="node.icon"
-                    :icon="node.icon"
-                    class="architecture-board__icon"
-                    aria-hidden="true"
-                  />
-                  <img
-                    v-else-if="node.asset"
-                    :src="node.asset"
-                    alt=""
-                    class="architecture-board__icon"
-                    aria-hidden="true"
-                  />
-                  <span
-                    v-else
-                    class="architecture-board__monogram"
-                    aria-hidden="true"
-                  >
-                    {{ node.mark }}
-                  </span>
-                </span>
-              </div>
+              <HomeHeroTechnologyNetwork
+                :active-node-id="activeArchitectureId"
+                :flow-phase="flowPhase"
+                :step="communicationStep"
+              />
               <div class="code-window" aria-hidden="true">
                 <div class="code-window__bar" aria-hidden="true">
                   <span></span><span></span><span></span>
