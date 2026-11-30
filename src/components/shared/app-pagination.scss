@@ -1,0 +1,71 @@
+.app-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.app-pagination__step,
+.app-pagination__page {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.app-pagination__status {
+  min-width: 5rem;
+  color: var(--color-text-secondary);
+  font-size: var(--type-supporting, 0.875rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.app-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.app-pagination__ellipsis {
+  display: grid;
+  min-width: 18px;
+  min-height: 44px;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+
+.app-pagination--numbered .app-pagination__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 480px) {
+  .app-pagination--numbered .app-pagination__status {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+  }
+
+  .app-pagination--numbered .app-pagination__pages,
+  .app-pagination--numbered .app-pagination__step-label {
+    display: none;
+  }
+
+  .app-pagination--numbered .app-pagination__step {
+    min-width: 44px;
+    padding-inline: 0.6rem;
+  }
+}

@@ -1,5 +1,24 @@
 # Dev Log
 
+## 2026-11-30 — Fix Home hero technology node styling
+
+- Type: Fix
+- Title: Keep Home hero network nodes compact and consistent
+- Summary: Added deep scoped selectors for the technology network rendered by `HomeHeroTechnologyNetwork`. All nine nodes now use the intended icon-only 48px desktop / 36px mobile layout, with icons scaled consistently and the SVG network layers styled through the child component boundary.
+- Module/route: Home hero, `/`
+- Issue reference: GitHub `#207`
+- Validation: Browser inspection at 1440×900 confirmed all 9 nodes at 48×48px with 36px icons; mobile at 390×844 confirmed 36×36px nodes and no horizontal overflow. Local `pnpm build`, targeted Prettier check, and `git diff --check` passed; GitHub `npm run verify` passed. PR deployment was skipped; production deploy and route smoke checks passed after merge.
+
+## 2026-11-30 — Move Vue component styles into adjacent SCSS files
+
+- Type: Refactor
+- Date/time: 2026-11-30 15:19 Europe/Kyiv
+- Title: Give Vue component styles named colocated files
+- Summary: Extracted all 27 embedded Vue style blocks into adjacent kebab-case SCSS files and converted 13 import-only style blocks to Vue `src` references. Kept each block's existing `scoped` behavior and made no class, selector, declaration or template changes. Added explicit `lang="scss"` to external SCSS sources whose Vue style tags omitted it; browser inspection showed Vite had been treating HomeHero's stylesheet as plain CSS. Feature-level stylesheets remain owned by their route composition components where they coordinate layout across child components.
+- Affected module/route: Shared components and Home, About, Blog, Contact, Design System, Game, Portfolio, Resume, and not-found routes
+- Issue reference: #196
+- Validation: Sass output from all 27 extracted style blocks matches the original blocks. Targeted Prettier, `git diff --check`, and Nuxt production build passed. Browser checks covered `/`, `/about`, `/resume`, `/portfolio`, `/blog` and `/contact` at 1440, 1024, 768, 390 and 320px with no horizontal overflow; mobile menu, portfolio modal close/Escape, route navigation and reduced-motion preference were also checked. HomeHero's formerly inline scoped styles now compile from its adjacent SCSS file. Repository-wide Prettier reports two pre-existing files outside this change (`.github/PULL_REQUEST_TEMPLATE.md`, `public/data/blog-posts.json`). No tests, commit, push or deployment.
+
 ## 2026-11-29 — Fix Blog article contents responsive styles
 
 - Type: Fix

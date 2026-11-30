@@ -50,6 +50,4 @@ onMounted(load);
   </section>
 </template>
 
-<style scoped lang="scss">
-@import 'style';
-</style>
+<style scoped lang="scss" src="./style.scss"></style>

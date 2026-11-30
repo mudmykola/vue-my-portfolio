@@ -87,6 +87,4 @@ onMounted(() => {
   </div>
 </template>
 
-<style lang="scss">
-@import 'style.scss';
-</style>
+<style lang="scss" src="./style.scss"></style>

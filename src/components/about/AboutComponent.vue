@@ -284,6 +284,4 @@ onMounted(load);
   </section>
 </template>
 
-<style lang="scss" scoped>
-@import 'style';
-</style>
+<style lang="scss" scoped src="./style.scss"></style>
