@@ -1,7 +1,8 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { useResumeExperienceMeasurement } from '@/composables/resume/useResumeExperienceMeasurement.js';
 
 const props = defineProps({
   title: { type: String, default: 'Professional experience' },
@@ -21,93 +22,14 @@ const entries = computed(() =>
 
 const experienceSection = ref(null);
 const measureTimeline = ref(null);
-const expanded = ref(true);
-const overflowsSidebar = ref(false);
-const hasManualState = ref(false);
 const initialEntryCount = 2;
-const visibleEntries = computed(() =>
-  expanded.value ? entries.value : entries.value.slice(0, initialEntryCount)
-);
-const showToggle = computed(
-  () =>
-    entries.value.length > initialEntryCount &&
-    (overflowsSidebar.value || hasManualState.value)
-);
-
-let resizeObserver;
-let measureFrame = 0;
-
-const measureExperience = () => {
-  if (measureFrame) {
-    cancelAnimationFrame(measureFrame);
-  }
-
-  measureFrame = requestAnimationFrame(() => {
-    measureFrame = 0;
-
-    const section = experienceSection.value;
-    const timeline = measureTimeline.value;
-    const sidebar = section
-      ?.closest('.resume-content-grid')
-      ?.querySelector('.resume-sidebar');
-    const heading = section?.querySelector('.page-section-head');
-
-    if (!section || !timeline || !sidebar || !heading) {
-      return;
-    }
-
-    const sectionStyle = getComputedStyle(section);
-    const headingStyle = getComputedStyle(heading);
-    const fullHeight =
-      Number.parseFloat(sectionStyle.paddingTop) +
-      Number.parseFloat(sectionStyle.borderTopWidth) +
-      heading.getBoundingClientRect().height +
-      Number.parseFloat(headingStyle.marginBottom) +
-      timeline.getBoundingClientRect().height +
-      Number.parseFloat(sectionStyle.paddingBottom) +
-      Number.parseFloat(sectionStyle.borderBottomWidth);
-    const fitsBesideSidebar =
-      fullHeight <= sidebar.getBoundingClientRect().height + 1;
-
-    overflowsSidebar.value = !fitsBesideSidebar;
-
-    if (!hasManualState.value) {
-      expanded.value = fitsBesideSidebar;
-    }
+const { expanded, visibleEntries, showToggle, toggleExpanded } =
+  useResumeExperienceMeasurement({
+    entries,
+    sectionRef: experienceSection,
+    measureTimelineRef: measureTimeline,
+    initialEntryCount,
   });
-};
-
-const toggleExpanded = () => {
-  hasManualState.value = true;
-  expanded.value = !expanded.value;
-};
-
-watch(entries, measureExperience, { flush: 'post' });
-
-onMounted(() => {
-  measureExperience();
-
-  if (typeof ResizeObserver !== 'undefined') {
-    resizeObserver = new ResizeObserver(measureExperience);
-
-    const section = experienceSection.value;
-    const sidebar = section
-      ?.closest('.resume-content-grid')
-      ?.querySelector('.resume-sidebar');
-
-    if (section) resizeObserver.observe(section);
-    if (sidebar) resizeObserver.observe(sidebar);
-    if (measureTimeline.value) resizeObserver.observe(measureTimeline.value);
-  }
-});
-
-onBeforeUnmount(() => {
-  resizeObserver?.disconnect();
-
-  if (measureFrame) {
-    cancelAnimationFrame(measureFrame);
-  }
-});
 </script>
 
 <template>
