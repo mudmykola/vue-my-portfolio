@@ -1811,3 +1811,12 @@
 - Module/routes: Shared layout and mobile navigation, all routes at 640px and below
 - Issue reference: GitHub `#181`
 - Validation: `npm run verify` passed all 30 tests and the Cloudflare build. Local Worker preview at 390px and 320px showed no horizontal overflow; at the bottom of `/blog?page=2`, the footer ends above the fixed menu. No production change performed for this fix yet.
+
+## 2026-11-30 10:25 EET — Decompose the blog listing
+
+- Type: Refactor
+- Title: Split blog listing into focused components and search helpers
+- Summary: Reduced `BlogItemComponent.vue` to page and filter-state orchestration. Extracted the toolbar, topic filters/menu, search suggestions, featured post, rows, list and pagination presentation into focused components, with shared search and presentation utilities. Kept the shared `AppPagination` and preserved article return-page context.
+- Module/routes: Blog listing, `/blog` and `/blog?page=N`
+- Issue reference: GitHub `#194`
+- Validation: `npm run verify` passed 37 tests and the Nuxt Cloudflare production build. Browser checks covered keyboard search selection, topic filtering/counts, the full 22-topic menu, sorting, pagination and 320/390/1440px layouts; no browser errors or horizontal overflow. GitNexus detected 1,240 nodes, 2,852 edges and 34 flows; changed symbols are low risk with 0 affected processes. Existing unrelated warning remains for inconsistent JSON import attributes in `server/utils/shopifyPortfolio.js`.
