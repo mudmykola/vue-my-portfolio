@@ -68,38 +68,4 @@ const toggle = () => {
   </span>
 </template>
 
-<style scoped lang="scss">
-.clamp {
-  display: block;
-}
-
-.clamp__text {
-  display: block;
-  font: inherit;
-  color: inherit;
-  line-height: inherit;
-}
-
-.clamp__text.is-clamped {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--clamp-lines, 2);
-  overflow: hidden;
-}
-
-.clamp__toggle {
-  margin-top: 0.15rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--app-accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1.2;
-}
-
-.clamp__toggle:hover {
-  text-decoration: underline;
-}
-</style>
+<style scoped lang="scss" src="./clamp-text.scss"></style>

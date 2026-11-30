@@ -250,6 +250,4 @@ onUnmounted(() => {
   </teleport>
 </template>
 
-<style scoped>
-@import 'style.scss';
-</style>
+<style scoped lang="scss" src="./style.scss"></style>

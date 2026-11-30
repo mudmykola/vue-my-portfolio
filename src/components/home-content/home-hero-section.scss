@@ -1,0 +1,143 @@
+.home-hero .hero-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.5rem, 2.4vw, 2.75rem);
+}
+.home-hero .hero-copy {
+  min-width: 0;
+  max-width: none;
+}
+.home-hero .hero-name {
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(3.25rem, 4.2vw, 4.5rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.home-hero .hero-name > span {
+  white-space: normal;
+}
+.home-hero .architecture-board {
+  overflow: clip;
+}
+.home-hero .architecture-board__backdrop {
+  inset: 5% 2% 3%;
+}
+
+.hero-visual .hero-console-stage {
+  width: 100%;
+  margin: 0;
+  height: clamp(520px, 42vw, 660px);
+  contain: none;
+}
+@media (min-width: 1121px) and (max-height: 950px) {
+  .home-hero .hero-visual {
+    min-height: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-visual .hero-console-stage {
+    height: clamp(380px, calc(100svh - 390px), 560px);
+  }
+}
+.architecture-board :deep(.architecture-board__node) {
+  left: var(--node-x) !important;
+  top: var(--node-y) !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  display: grid !important;
+  place-items: center;
+  grid-template: 1fr / 1fr;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  background: var(--color-bg);
+  box-shadow: none !important;
+  animation: none;
+}
+.architecture-board :deep(.architecture-board__node .architecture-board__icon),
+.architecture-board
+  :deep(.architecture-board__node .architecture-board__monogram) {
+  width: 36px;
+  height: 36px;
+  grid-area: 1 / 1;
+  border: 0 !important;
+  font-size: 36px;
+}
+.architecture-board
+  :deep(.architecture-board__node .architecture-board__monogram) {
+  font-size: 22px;
+}
+.architecture-board .code-window {
+  top: 31%;
+  left: 50%;
+  width: 66%;
+  height: 37%;
+  min-height: 190px;
+  transform: translateX(-50%);
+  animation: none;
+}
+.architecture-board :deep(.architecture-board__connections),
+.architecture-board :deep(.architecture-board__nodes) {
+  inset: 0;
+}
+.architecture-board :deep(.architecture-board__connections svg) {
+  display: block;
+}
+.architecture-board :deep(.architecture-board__connections) {
+  z-index: 1;
+}
+.architecture-board :deep(.architecture-board__port) {
+  fill: var(--color-info);
+}
+.architecture-board[data-flow-phase='launch'] :deep(.architecture-board__dot) {
+  fill: var(--color-info);
+}
+.architecture-board[data-flow-phase='complete']
+  :deep(.architecture-board__port) {
+  fill: var(--color-accent);
+}
+.architecture-board[data-flow-phase='sending'] :deep(.architecture-board__dot) {
+  fill: var(--color-info);
+}
+.architecture-board[data-flow-phase='reply'] :deep(.architecture-board__dot) {
+  fill: var(--color-accent);
+}
+@media (max-width: 1120px) {
+  .home-hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-hero .hero-copy {
+    max-width: min(100%, 860px);
+  }
+  .home-hero .hero-visual {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .home-hero .hero-name {
+    font-size: clamp(2.6rem, 10.5vw, 3.5rem);
+    line-height: 1.04;
+  }
+  .hero-visual .hero-console-stage {
+    height: 540px;
+  }
+  .architecture-board .code-window {
+    width: 68%;
+    padding: 10px;
+  }
+  .architecture-board :deep(.architecture-board__node) {
+    width: 36px;
+    height: 36px;
+  }
+  .architecture-board
+    :deep(.architecture-board__node .architecture-board__icon) {
+    width: 28px;
+    height: 28px;
+  }
+}

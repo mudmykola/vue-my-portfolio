@@ -24,6 +24,4 @@ import SiteFooter from '@/components/shared/SiteFooter.vue';
   </div>
 </template>
 
-<style lang="scss">
-@import 'style.scss';
-</style>
+<style lang="scss" src="./style.scss"></style>

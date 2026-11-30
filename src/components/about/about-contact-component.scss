@@ -1,0 +1,96 @@
+.about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  min-width: 0;
+  margin-top: 0.85rem;
+}
+
+.about-contact-list,
+.about-social-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.about-contact-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding-right: 0.8rem;
+  border-right: 1px solid var(--app-border);
+}
+
+.about-contact-list li:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.about-contact-list :deep(svg) {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+
+.about-contact-list a,
+.about-contact-list span {
+  color: var(--app-text);
+  font-size: var(--type-supporting);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.about-contact-list a {
+  text-decoration-color: var(--color-accent-border);
+  text-underline-offset: 0.2em;
+}
+
+.about-social-list {
+  gap: 0.4rem;
+}
+
+.about-social-list a {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--app-text);
+  font-size: 1.15rem;
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+
+.about-social-list a:hover {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.about-contact a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 640px) {
+  .about-contact {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-social-list a {
+    transition: none;
+  }
+}

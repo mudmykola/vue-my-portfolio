@@ -310,6 +310,4 @@ defineExpose({ open, close });
   </Teleport>
 </template>
 
-<style lang="scss">
-@import './project-modal';
-</style>
+<style lang="scss" src="./project-modal.scss"></style>
