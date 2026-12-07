@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getExperienceYears } from '../src/components/resume/experienceYears.js';
+import { getExperienceYears } from '../app/components/resume/experienceYears.js';
 
 test('experience increases at the calendar year boundary from the 2022 start', () => {
   assert.equal(

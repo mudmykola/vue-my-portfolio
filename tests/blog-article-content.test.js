@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { processBlogArticleContent } from '../src/utils/blogArticleContent.js';
+import { processBlogArticleContent } from '../app/utils/blogArticleContent.js';
 
 test('adds stable unique IDs to article headings and extracts the contents list', () => {
   const result = processBlogArticleContent(

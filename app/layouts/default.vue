@@ -1,6 +1,6 @@
 <script setup>
 import { SITE_CONTENT_KEY } from '@/composables/nuxtDataKeys.js';
-import MainLayoutComponent from '@/layout/MainLayoutComponent.vue';
+import MainLayoutComponent from '@/components/layout/MainLayoutComponent.vue';
 
 const appConfig = useAppConfig();
 const siteContent = useState(

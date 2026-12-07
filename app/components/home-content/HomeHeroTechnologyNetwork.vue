@@ -6,7 +6,7 @@ import {
   getHeroTechnologyRoutes,
   getHeroTechnologyTarget,
   heroTechnologyNodes,
-} from './homeHeroTechnologyNetwork.js';
+} from '@/utils/homeHeroTechnologyNetwork.js';
 
 const props = defineProps({
   activeNodeId: { type: String, required: true },

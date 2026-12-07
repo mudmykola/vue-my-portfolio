@@ -5,7 +5,7 @@ const originalError = console.error;
 console.error = () => {};
 
 const importUsePortfolioPage = async (tag) =>
-  import(`../src/components/portfolio/usePortfolioPage.js?${tag}`);
+  import(`../app/components/portfolio/usePortfolioPage.js?${tag}`);
 
 test('usePortfolioPage loads and maps portfolio data', async () => {
   let fetchCalls = 0;

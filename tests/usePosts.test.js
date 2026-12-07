@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nextTick } from 'vue';
-import { usePosts } from '../src/components/blog/usePosts.js';
+import { usePosts } from '../app/components/blog/usePosts.js';
 
 const originalWarn = console.warn;
 console.warn = () => {};

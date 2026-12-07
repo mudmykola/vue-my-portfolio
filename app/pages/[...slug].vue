@@ -1,5 +1,5 @@
 <script setup>
-import NotFoundPage from '@/views/NotFoundPage.vue';
+import NotFoundPage from '@/components/errors/NotFoundPage.vue';
 import { usePortfolioSeo } from '../composables/usePortfolioSeo.js';
 import { routeSeo } from '../utils/routeSeo.js';
 

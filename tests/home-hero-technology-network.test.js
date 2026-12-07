@@ -8,7 +8,7 @@ import {
   getHeroTechnologyTarget,
   heroTechnologyNodes,
   heroTechnologySequence,
-} from '../src/components/home-content/homeHeroTechnologyNetwork.js';
+} from '../app/utils/homeHeroTechnologyNetwork.js';
 
 test('keeps every network step connected to a defined technology node', () => {
   const nodeIds = new Set(heroTechnologyNodes.map(({ id }) => id));

@@ -1,13 +1,15 @@
 # Nuxt static asset inventory
 
-Audit date: 2026-11-29  
+Audit date: 2026-12-07
+
 Scope: tracked static images and the production Nuxt public output.
 
 ## Source-to-output map
 
 | Source                                              | Production output                                | References / handling                                                                                                                                                                                                                                                                                                        |
 | --------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/**`                                         | `.output/public/**` at the same relative path    | Public URLs stay stable. Main references are `public/data/site-content.json`, `public/data/portfolio.json`, `public/data/blog-posts.json`, `nuxt.config.ts`, `app/composables/useArticleSeo.js`, `app/composables/usePortfolioSeo.js`, `src/utils/technologyIcons.js` and `src/components/home-content/HomeHeroSection.vue`. |
+| `public/**`                                         | `.output/public/**` at the same relative path    | Public URLs stay stable. Main references are `public/data/site-content.json`, `public/data/portfolio.json`, `public/data/blog-posts.json`, `nuxt.config.ts`, `app/composables/useArticleSeo.js`, `app/composables/usePortfolioSeo.js`, `app/utils/technologyIcons.js` and `app/components/home-content/HomeHeroSection.vue`. |
+| `app/assets/**`                                     | Compiled into Nuxt client/server assets          | Global stylesheets and imported application assets now live under Nuxt's app source directory. Public URL assets remain under `public/`.                                                                                                                                                                                     |
 | `src/assets/images/**` (79 files, 61,750,785 bytes) | Not emitted                                      | Legacy Vite-era copies. Before removal, every file had a SHA-256 match under `public/images/`, and no app, source, JSON, test or build-script reference/import pointed to this directory. Removed from source.                                                                                                               |
 | `public/images/**`                                  | `.output/public/images/**`, except aliases below | Each retained image keeps its URL and is copied byte-for-byte. Source-backed content references remain in the JSON files listed above.                                                                                                                                                                                       |
 

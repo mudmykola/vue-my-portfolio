@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { remoteEndpoints } from '../../config/remoteEndpoints.js';
+import { remoteEndpoints } from '../../../app/config/remoteEndpoints.js';
 
 export const temperature = ref(null);
 export const weatherDescription = ref(null);

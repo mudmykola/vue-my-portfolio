@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-07 10:36 EET — Move shared application code into Nuxt app
+
+- Type: Refactor
+- Title: Complete the shared-code migration to Nuxt directories
+- Summary: Moved active Vue components, composables, layout presentation, configuration, services, stores, utilities and app-owned assets from `src/` into `app/`; updated routes, tests, stylesheet entry points and the weather widget's retained config import. Removed the custom `@` alias to `src` and documented Nuxt's canonical structure. `src/layouts/`, `src/pages/` and `src/plugins/` are empty untracked local directories; only dormant clock and weather widgets remain in tracked `src/` under their separate follow-up issues.
+- Module/route: Nuxt app structure, all routes
+- Issue reference: GitHub `#199`
+- Validation: `pnpm test` (40/40), `pnpm build`, Wrangler `deploy --dry-run` and `git diff --check` passed. Nuxt build reports an existing non-blocking mixed JSON import-attributes warning for the Shopify portfolio fallback.
+
 ## 2026-11-30 19:03 EET — Split Portfolio project modal presentation
 
 - Type: Refactor
