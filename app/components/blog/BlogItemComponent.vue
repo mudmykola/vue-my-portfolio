@@ -10,6 +10,8 @@ import { getArticleHref } from '@/utils/blogPresentation.js';
 const props = defineProps({
   initialPosts: { type: Array, default: null },
   initialPage: { type: Number, default: null },
+  initialLoading: { type: Boolean, default: false },
+  initialError: { type: String, default: '' },
 });
 
 const route = useRoute();
@@ -34,9 +36,32 @@ const {
   categories,
   topicCounts,
 } = usePosts({
-  initialPosts: props.initialPosts,
-  initialLoading: !Array.isArray(props.initialPosts),
+  initialPosts: Array.isArray(props.initialPosts) ? props.initialPosts : [],
+  initialLoading: props.initialLoading,
 });
+
+watch(
+  () => props.initialPosts,
+  (nextPosts) => {
+    if (Array.isArray(nextPosts)) allPosts.value = nextPosts;
+  }
+);
+
+watch(
+  () => props.initialLoading,
+  (isLoading) => {
+    loading.value = isLoading;
+  },
+  { immediate: true }
+);
+
+watch(
+  () => props.initialError,
+  (message) => {
+    error.value = message;
+  },
+  { immediate: true }
+);
 
 const pageFromQuery = (value) => {
   const parsed = Number(Array.isArray(value) ? value[0] : value);

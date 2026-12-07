@@ -37,7 +37,7 @@ onMounted(() => {
 
 <template>
   <div class="header-nav">
-    <router-link class="brand" to="/" @click="playNavSound">
+    <NuxtLink class="brand" to="/" @click="playNavSound">
       <img
         v-if="avatar?.image"
         class="brand__avatar"
@@ -49,12 +49,12 @@ onMounted(() => {
         <p>{{ firstName }} {{ lastName }}</p>
         <span>Front-End Engineer</span>
       </div>
-    </router-link>
+    </NuxtLink>
 
     <nav class="header-nav__menu" aria-label="Main navigation">
       <ul>
         <li v-for="item in menuItems" :key="item.id">
-          <router-link
+          <NuxtLink
             :to="item.link"
             class="header-link"
             :class="{ 'header-link--active': isCurrentRoute(item.link) }"
@@ -62,7 +62,7 @@ onMounted(() => {
             @click="playNavSound"
           >
             <span>{{ item.name }}</span>
-          </router-link>
+          </NuxtLink>
         </li>
       </ul>
     </nav>

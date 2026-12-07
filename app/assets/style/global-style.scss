@@ -150,12 +150,12 @@ h6 {
 
 .route-content-enter-active {
   transition:
-    opacity var(--motion-ui) var(--ease-enter),
-    transform var(--motion-ui) var(--ease-enter);
+    opacity var(--motion-fast) var(--ease-enter),
+    transform var(--motion-fast) var(--ease-enter);
 }
 
 .route-content-leave-active {
-  transition: opacity 120ms var(--ease-exit);
+  transition: opacity 100ms var(--ease-exit);
 }
 
 .route-content-enter-from {

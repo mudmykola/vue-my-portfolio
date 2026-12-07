@@ -1875,3 +1875,12 @@
 - Module/routes: Home hero, `/`
 - Issue reference: GitHub `#195`
 - Validation: `npm run verify` passed 40 tests and the Nuxt Cloudflare production build. Browser checks at 1440×900 and 390×844 showed 9 graph nodes, 13 SVG paths and no horizontal overflow; the active node advanced during the animation cycle, and the network is hidden from the accessibility tree. GitNexus detected 4 changed files, 18 symbols and 6 geometry/route processes, classified high risk because these graph paths share coordinate helpers; focused tests cover the route outputs and cycle targets.
+
+## 2026-12-07 — Improvement: Speed up Nuxt route navigation
+
+- Type: Improvement
+- Title: Reduce delay when switching between site sections
+- Summary: Converted desktop and mobile navigation to `NuxtLink` for route prefetching, made Blog navigation non-blocking while its API request loads into the existing skeleton, prevented a duplicate legacy blog request, and shortened the page transition to 100 ms out / 140 ms in.
+- Module/route: Shared navigation, Blog, app shell; all routes and `/blog`
+- Issue reference: GitHub `#214`
+- Validation: `npm run verify` passed 40 tests and the Nuxt Cloudflare production build. On the local Wrangler preview, navigation assets were prefetched before click; `/blog` showed its skeleton while the initial `/api/blog` request completed (about 200–240 ms). Reopening Blog used a conditional `304 Not Modified` response, and offline mode showed the error state without leaving the skeleton stuck. Browser checks covered desktop and mobile navigation, active state, menu close, Back/Forward, `/blog?page=2` article return context, reduced motion, and widths 1440/1024/768/390/320px with no horizontal overflow. No browser errors were reported. Firefox was not exercised in this run.

@@ -12,7 +12,7 @@
     </button>
 
     <div v-if="isOpen" id="mobile-menu-panel" class="mobile-menu-panel">
-      <router-link
+      <NuxtLink
         v-for="item in menuItems"
         :key="item.id"
         :to="item.link"
@@ -23,7 +23,7 @@
       >
         <font-awesome-icon :icon="item.icon" aria-hidden="true" />
         <span>{{ item.name }}</span>
-      </router-link>
+      </NuxtLink>
     </div>
   </nav>
 </template>
