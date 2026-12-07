@@ -119,7 +119,7 @@ export const heroTechnologyNodes = [
     x: 36,
     y: 89,
     snippet: [
-      'git add src/components',
+      'git add app/components',
       'git commit -m "feat: storefront"',
       'git push origin feature/storefront',
     ],

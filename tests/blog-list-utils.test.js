@@ -7,8 +7,8 @@ import {
   postNumber,
   readTime,
   topicToneClass,
-} from '../src/utils/blogPresentation.js';
-import { createBlogSearchSuggestionGroups } from '../src/utils/blogSearch.js';
+} from '../app/utils/blogPresentation.js';
+import { createBlogSearchSuggestionGroups } from '../app/utils/blogSearch.js';
 
 test('preserves title text while highlighting terms from the article topic', () => {
   const parts = featuredTitleParts({

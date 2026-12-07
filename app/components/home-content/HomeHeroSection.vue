@@ -7,7 +7,7 @@ import {
   getHeroTechnologyTarget,
   heroTechnologyNodes as architectureNodes,
   heroTechnologySequence as architectureSequence,
-} from './homeHeroTechnologyNetwork.js';
+} from '@/utils/homeHeroTechnologyNetwork.js';
 
 const props = defineProps({
   hero: { type: Object, required: true },

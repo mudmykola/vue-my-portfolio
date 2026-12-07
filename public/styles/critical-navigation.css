@@ -168,7 +168,7 @@ body {
   }
 }
 
-/* Static Vite boot state stays styled while the initial lazy route loads. */
+/* Critical navigation styles remain available during the initial Nuxt load. */
 .app-boot-loader {
   min-height: 100vh;
   min-height: 100svh;

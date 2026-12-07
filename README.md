@@ -90,13 +90,13 @@ For Shopify portfolio products, fill in the title, description, product type, ve
 ## Repository structure
 
 ```text
-app/       Nuxt pages and layouts
-server/    Nuxt API routes and Shopify server utilities
-src/       shared Vue components, composables, services and stores
-public/    static assets and local content fallbacks
-worker/    contact Worker and its legacy configuration
-tests/     Node.js test suite
-docs/      design system and project documentation
+app/        Nuxt pages, layouts, components, composables, plugins, config, services, stores, utilities and assets
+server/     Nuxt API routes and Shopify server utilities
+public/     static assets and local content fallbacks
+worker/     contact Worker and its legacy configuration
+src/widget/ dormant legacy widgets tracked by follow-up issues
+tests/      Node.js test suite
+docs/       design system and project documentation
 ```
 
 Nuxt on Cloudflare Workers is the canonical application, build, preview and deployment runtime.

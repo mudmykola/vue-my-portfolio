@@ -1,8 +1,3 @@
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const projectRoot = dirname(fileURLToPath(import.meta.url));
-
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-26',
   nitro: {
@@ -138,14 +133,11 @@ export default defineNuxtConfig({
       redirect: { to: '/images/user-reviews/8.jpg', statusCode: 301 },
     },
   },
-  alias: {
-    '@': resolve(projectRoot, 'src'),
-  },
   css: [
     '@fortawesome/fontawesome-svg-core/styles.css',
-    '@/assets/tailwindCSS/main.css',
-    '@/assets/style/global-style.scss',
-    '@/assets/style/media.scss',
+    '~/assets/tailwindCSS/main.css',
+    '~/assets/style/global-style.scss',
+    '~/assets/style/media.scss',
   ],
   runtimeConfig: {
     telegramBotToken: '',

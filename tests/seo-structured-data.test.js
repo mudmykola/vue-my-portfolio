@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { buildIdentityNodes } from '../src/config/structuredData.js';
+import { buildIdentityNodes } from '../app/config/structuredData.js';
 import { buildStructuredDataScript } from '../app/utils/structuredDataScript.js';
 
 const origin = 'https://mykolamud.pp.ua';
