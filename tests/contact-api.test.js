@@ -28,25 +28,55 @@ function createEvent({
   body = '',
   contentType = 'application/json',
   runtimeConfig = {},
-  cloudflareEnv = {},
+  cloudflareEnv = {
+    CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) },
+  },
+  contentLength = Buffer.byteLength(body),
+  sourceIp = '203.0.113.10',
+  chunks,
+  webBody,
+  requestStream,
 } = {}) {
   const requestBody = Buffer.from(body);
-  const req = Readable.from([requestBody]);
+  const req = requestStream || Readable.from(chunks ?? [requestBody]);
   req.method = 'POST';
   req.headers = {
     'content-type': contentType,
-    'content-length': String(requestBody.length),
+    'cf-connecting-ip': sourceIp,
+    ...(contentLength == null
+      ? {}
+      : { 'content-length': String(contentLength) }),
   };
-  const res = { statusCode: 200 };
+  const responseHeaders = new Headers();
+  const responseListeners = new Map();
+  const res = {
+    statusCode: 200,
+    setHeader(name, value) {
+      responseHeaders.set(name, String(value));
+    },
+    getHeader(name) {
+      return responseHeaders.get(name);
+    },
+    once(name, callback) {
+      responseListeners.set(name, callback);
+    },
+    finish() {
+      responseListeners.get('finish')?.();
+    },
+  };
 
-  return {
+  const event = {
     method: 'POST',
     node: { req, res },
+    responseHeaders,
+    bodyWasRead: () => req.readableDidRead,
     context: {
       runtimeConfig,
       cloudflare: { env: cloudflareEnv },
     },
   };
+  if (webBody) event.web = { request: { body: webBody } };
+  return event;
 }
 
 function validPayload(overrides = {}) {
@@ -104,6 +134,233 @@ test('Nitro contact API rejects malformed JSON and invalid payloads', async () =
   });
 });
 
+test('Nitro contact API rejects declared oversized bodies before reading them', async (t) => {
+  const originalFetch = globalThis.fetch;
+  let telegramCalls = 0;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => {
+    telegramCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+
+  const body = validPayload();
+  const event = createEvent({ body, contentLength: 16 * 1024 + 1 });
+  const result = await contactApiHandler(event);
+
+  assert.equal(event.node.res.statusCode, 413);
+  assert.equal(event.bodyWasRead(), false);
+  assert.deepEqual(result, {
+    success: false,
+    error: 'Request body is too large',
+  });
+  assert.equal(telegramCalls, 0);
+});
+
+test('Nitro contact API caps streamed bodies without trusting Content-Length', async (t) => {
+  const originalFetch = globalThis.fetch;
+  let telegramCalls = 0;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => {
+    telegramCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+
+  const body = `${validPayload()}${' '.repeat(16 * 1024 + 1)}`;
+  const bytes = Buffer.from(body);
+  const event = createEvent({
+    body,
+    contentLength: 1,
+    chunks: [bytes.subarray(0, 8192), bytes.subarray(8192)],
+  });
+  const result = await contactAliasHandler(event);
+
+  assert.equal(event.node.res.statusCode, 413);
+  assert.deepEqual(result, {
+    success: false,
+    error: 'Request body is too large',
+  });
+  assert.equal(telegramCalls, 0);
+});
+
+test('Node contact streams stop reading after the byte limit', async () => {
+  let nextCalls = 0;
+  let destroyed = false;
+  const requestStream = {
+    headers: {},
+    [Symbol.asyncIterator]() {
+      return {
+        async next() {
+          nextCalls += 1;
+          return nextCalls === 1
+            ? { done: false, value: Buffer.alloc(16 * 1024 + 1) }
+            : { done: false, value: Buffer.from('unread') };
+        },
+      };
+    },
+    pause() {},
+    destroy() {
+      destroyed = true;
+    },
+  };
+  const event = createEvent({
+    contentLength: null,
+    requestStream,
+  });
+
+  const result = await contactApiHandler(event);
+
+  assert.equal(event.node.res.statusCode, 413);
+  assert.deepEqual(result, {
+    success: false,
+    error: 'Request body is too large',
+  });
+  assert.equal(nextCalls, 1);
+  assert.equal(event.responseHeaders.get('connection'), 'close');
+  assert.equal(destroyed, false);
+
+  event.node.res.finish();
+  assert.equal(destroyed, true);
+});
+
+test('Cloudflare Web request streams are capped and cancelled at the byte limit', async (t) => {
+  const originalFetch = globalThis.fetch;
+  let telegramCalls = 0;
+  let streamCancelled = false;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => {
+    telegramCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+
+  const body = `${validPayload()}${' '.repeat(16 * 1024 + 1)}`;
+  const bytes = Buffer.from(body);
+  const chunks = [bytes.subarray(0, 8192), bytes.subarray(8192)];
+  let chunkIndex = 0;
+  const webBody = new ReadableStream(
+    {
+      pull(controller) {
+        if (chunkIndex < chunks.length) {
+          controller.enqueue(chunks[chunkIndex]);
+          chunkIndex += 1;
+        }
+      },
+      cancel() {
+        streamCancelled = true;
+      },
+    },
+    { highWaterMark: 0 }
+  );
+  const event = createEvent({
+    contentLength: null,
+    webBody,
+  });
+  const result = await contactApiHandler(event);
+
+  assert.equal(event.node.res.statusCode, 413);
+  assert.deepEqual(result, {
+    success: false,
+    error: 'Request body is too large',
+  });
+  assert.equal(streamCancelled, true);
+  assert.equal(telegramCalls, 0);
+});
+
+test('Nitro contact API accepts a body exactly at the byte limit', async (t) => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => new Response('{}', { status: 200 });
+
+  const validBody = validPayload();
+  const body = `${validBody}${' '.repeat(16 * 1024 - Buffer.byteLength(validBody))}`;
+  const event = createEvent({
+    body,
+    runtimeConfig: {
+      telegramBotToken: 'test-token',
+      telegramChatId: 'test-chat',
+    },
+  });
+  const result = await contactApiHandler(event);
+
+  assert.equal(Buffer.byteLength(body), 16 * 1024);
+  assert.equal(event.node.res.statusCode, 200);
+  assert.deepEqual(result, { success: true });
+});
+
+test('both contact routes share a per-IP Cloudflare rate limit', async (t) => {
+  const originalFetch = globalThis.fetch;
+  const rateLimitKeys = [];
+  let telegramCalls = 0;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => {
+    telegramCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+
+  const cloudflareEnv = {
+    CONTACT_RATE_LIMITER: {
+      async limit({ key }) {
+        rateLimitKeys.push(key);
+        return { success: rateLimitKeys.length === 1 };
+      },
+    },
+    TELEGRAM_BOT_TOKEN: 'test-token',
+    TELEGRAM_CHAT_ID: 'test-chat',
+  };
+  const acceptedEvent = createEvent({
+    body: validPayload(),
+    cloudflareEnv,
+  });
+  const limitedEvent = createEvent({
+    body: validPayload(),
+    cloudflareEnv,
+  });
+
+  assert.deepEqual(await contactApiHandler(acceptedEvent), { success: true });
+  assert.deepEqual(await contactAliasHandler(limitedEvent), {
+    success: false,
+    error: 'Too many requests',
+  });
+  assert.equal(limitedEvent.node.res.statusCode, 429);
+  assert.equal(limitedEvent.responseHeaders.get('retry-after'), '60');
+  assert.deepEqual(rateLimitKeys, [
+    'contact:203.0.113.10',
+    'contact:203.0.113.10',
+  ]);
+  assert.equal(telegramCalls, 1);
+});
+
+test('Cloudflare contact route fails closed when the rate-limit binding is missing', async (t) => {
+  const originalFetch = globalThis.fetch;
+  let telegramCalls = 0;
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+  });
+  globalThis.fetch = async () => {
+    telegramCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+
+  const event = createEvent({ body: validPayload(), cloudflareEnv: {} });
+  const result = await contactApiHandler(event);
+
+  assert.equal(event.node.res.statusCode, 503);
+  assert.deepEqual(result, {
+    success: false,
+    error: 'Contact service is temporarily unavailable',
+  });
+  assert.equal(telegramCalls, 0);
+});
+
 test('Nitro contact API requires Telegram runtime configuration', async () => {
   const event = createEvent({ body: validPayload() });
   const result = await contactApiHandler(event);
@@ -138,6 +395,7 @@ test('Nitro /contact alias sends a validated message to Telegram', async (t) => 
   const event = createEvent({
     body: validPayload(),
     cloudflareEnv: {
+      CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) },
       TELEGRAM_BOT_TOKEN: 'test-token',
       TELEGRAM_CHAT_ID: 'test-chat',
     },
@@ -159,6 +417,7 @@ test('Nitro contact API reports Telegram failures', async (t) => {
   const event = createEvent({
     body: validPayload(),
     cloudflareEnv: {
+      CONTACT_RATE_LIMITER: { limit: async () => ({ success: true }) },
       TELEGRAM_BOT_TOKEN: 'test-token',
       TELEGRAM_CHAT_ID: 'test-chat',
     },

@@ -6,4 +6,14 @@
   "vars": {
     "NUXT_PUBLIC_SITE_URL": "https://mykolamud.pp.ua",
   },
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "771744330",
+      "simple": {
+        "limit": 5,
+        "period": 60,
+      },
+    },
+  ],
 }
