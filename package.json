@@ -7,12 +7,13 @@
     "dev": "nuxt dev",
     "build": "nuxt build && NUXT_SEO_OUTPUT_DIR=.output/public node scripts/generate-seo-assets.mjs",
     "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
     "prepare": "husky install",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test",
     "test:watch": "node --test --watch",
-    "verify": "npm run test && npm run build",
+    "verify": "npm run test && npm run typecheck && npm run build",
     "stage": "npm run verify && git add .",
     "deploy:worker": "npm run verify && npx wrangler deploy --config .output/server/wrangler.json",
     "sync:dev": "git checkout feature/VMP_dev && git pull origin feature/VMP_dev && git merge --no-edit origin/master && git push origin feature/VMP_dev"
@@ -44,6 +45,7 @@
     "sass": "^1.72.0",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.1",
     "wrangler": "^4.169.1"
   }
 }

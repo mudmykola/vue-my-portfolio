@@ -1,12 +1,19 @@
+import type { NitroConfig } from 'nitropack/types';
+import type { NuxtConfig } from 'nuxt/schema';
+
+const nitroConfig = {
+  preset: 'cloudflare_module',
+  cloudflare: {
+    deployConfig: true,
+    nodeCompat: true,
+  },
+} satisfies NitroConfig;
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-26',
-  nitro: {
-    preset: 'cloudflare_module',
-    cloudflare: {
-      deployConfig: true,
-      nodeCompat: true,
-    },
-  },
+  // Nuxt's fallback config omits builder-specific Nitro keys; validate the
+  // object against NitroConfig above, then pass it through the Nuxt boundary.
+  nitro: nitroConfig as unknown as NuxtConfig['nitro'],
   devtools: {
     enabled: false,
   },
@@ -23,7 +30,7 @@ export default defineNuxtConfig({
       meta: [{ name: 'freelancehunt', content: 'bc4842d34e0ac23' }],
       style: [
         {
-          children:
+          textContent:
             '.mobile-navigation{display:none!important}@media(max-width:640px){.header-nav__menu{display:none!important}.mobile-navigation{display:block!important}}',
         },
       ],
@@ -132,7 +139,9 @@ export default defineNuxtConfig({
     '/images/testimonials/8.jpg': {
       redirect: { to: '/images/user-reviews/8.jpg', statusCode: 301 },
     },
-  },
+  } satisfies NonNullable<
+    NitroConfig['routeRules']
+  > as unknown as NuxtConfig['routeRules'],
   css: [
     '@fortawesome/fontawesome-svg-core/styles.css',
     '~/assets/tailwindCSS/main.css',
@@ -167,6 +176,7 @@ export default defineNuxtConfig({
   },
   typescript: {
     strict: false,
+    // The verify script runs `nuxt typecheck` explicitly before building.
     typeCheck: false,
   },
 });

@@ -58,3 +58,8 @@ CLAUDE.md
 .playwright-mcp/
 docs/session-handoff.md
 .resume-overview-card
+
+# MYMU AI Development Team
+/.mymu/
+/.codex/agents/
+/.agents/skills/
