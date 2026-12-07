@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 00:57 EET — Bound public contact submissions
+
+- Type: Fix
+- Title: Limit contact request size and rate
+- Summary: Added a 16 KiB streamed request-body cap with early `Content-Length` rejection, cancellation/connection shutdown on overflow, and a shared Cloudflare Rate Limiting binding for both contact routes (5 requests per IP per 60 seconds). The handler fails closed if the production binding or trusted client IP is unavailable; Telegram is called only after the request passes both guards. Rate counters are Cloudflare-location scoped and approximate, not a strict global quota. Account-level uniqueness of the configured namespace and live dashboard edge rules remain unverified.
+- Module/route: Contact API, `/api/contact`, `/contact`, Cloudflare Worker
+- Issue reference: GitHub `#219`
+- Validation: `npm run verify` passed (51 tests, Nuxt typecheck and production build); Wrangler deploy dry-run passed and confirmed `CONTACT_RATE_LIMITER` (5 requests/60s); changed-file Prettier and `git diff --check` passed. GitNexus change analysis: 3 files, 18 symbols, 2 affected contact flows, medium risk. Build retains the pre-existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`. No production requests or deployment were made.
+
 ## 2026-12-08 00:20 EET — Preserve Blog page on article return
 
 - Type: Fix
