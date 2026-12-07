@@ -5,6 +5,8 @@ import SectionAtmosphere from '@/components/shared/SectionAtmosphere.vue';
 defineProps({
   initialPosts: { type: Array, default: null },
   initialPage: { type: Number, default: null },
+  initialLoading: { type: Boolean, default: false },
+  initialError: { type: String, default: '' },
 });
 </script>
 
@@ -15,6 +17,8 @@ defineProps({
       <BlogItemComponent
         :initial-posts="initialPosts"
         :initial-page="initialPage"
+        :initial-loading="initialLoading"
+        :initial-error="initialError"
       />
     </div>
 

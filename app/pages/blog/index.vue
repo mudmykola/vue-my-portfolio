@@ -7,8 +7,18 @@ import { routeSeo } from '../../utils/routeSeo.js';
 definePageMeta({ title: routeSeo.blog.title });
 usePortfolioSeo(routeSeo.blog);
 
-const { data } = await useAsyncData('shopify-blog', () => $fetch('/api/blog'));
-const initialPosts = computed(() => data.value?.articles || []);
+const { data, status, error } = await useAsyncData(
+  'shopify-blog',
+  () => $fetch('/api/blog'),
+  { lazy: true }
+);
+const initialPosts = computed(() => data.value?.articles ?? null);
+const initialLoading = computed(
+  () => status.value === 'idle' || status.value === 'pending'
+);
+const initialError = computed(() =>
+  error.value ? 'Unable to load blog posts.' : ''
+);
 const route = useRoute();
 const initialPage = computed(() => {
   const value = Array.isArray(route.query.page)
@@ -21,5 +31,10 @@ const initialPage = computed(() => {
 </script>
 
 <template>
-  <BlogComponent :initial-posts="initialPosts" :initial-page="initialPage" />
+  <BlogComponent
+    :initial-posts="initialPosts"
+    :initial-page="initialPage"
+    :initial-loading="initialLoading"
+    :initial-error="initialError"
+  />
 </template>
