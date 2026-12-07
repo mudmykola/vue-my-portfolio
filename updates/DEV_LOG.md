@@ -1884,3 +1884,12 @@
 - Module/route: Shared navigation, Blog, app shell; all routes and `/blog`
 - Issue reference: GitHub `#214`
 - Validation: `npm run verify` passed 40 tests and the Nuxt Cloudflare production build. On the local Wrangler preview, navigation assets were prefetched before click; `/blog` showed its skeleton while the initial `/api/blog` request completed (about 200–240 ms). Reopening Blog used a conditional `304 Not Modified` response, and offline mode showed the error state without leaving the skeleton stuck. Browser checks covered desktop and mobile navigation, active state, menu close, Back/Forward, `/blog?page=2` article return context, reduced motion, and widths 1440/1024/768/390/320px with no horizontal overflow. No browser errors were reported. Firefox was not exercised in this run.
+
+## 2026-12-07 21:13 EET — Add Nuxt type checking to CI
+
+- Type: Improvement
+- Title: Add a repeatable Nuxt type-check gate
+- Summary: Added `vue-tsc`, a root Nuxt TypeScript config, and a `typecheck` script. `npm run verify` now runs tests, the Nuxt app/server type check, and the Cloudflare production build. Kept Nuxt's build-time checker disabled so CI runs the dedicated check once before building. Corrected existing Nuxt config typing for inline style content and route redirect status, and typed the Nitro config against Nitro's own config type.
+- Module/routes: Nuxt config, app/server type-check setup, CI verification
+- Issue reference: GitHub `#202`
+- Validation: `npm ci` completed from the updated lockfile. `npm run typecheck` passed; `npm run verify` passed all 40 tests and built the Cloudflare Worker. The repository's all-files Prettier check still reports pre-existing formatting warnings in `.github/PULL_REQUEST_TEMPLATE.md` and `public/data/blog-posts.json`; changed files are checked separately.
