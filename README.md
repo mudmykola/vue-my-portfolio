@@ -13,7 +13,7 @@ Personal portfolio and technical blog for **Mykola Mud, Front-End Engineer**. Th
 - Shopify-backed portfolio projects and articles, with local JSON fallback content for development and recovery.
 - Portfolio filters, project galleries and detail modals; searchable, filterable and paginated blog listings.
 - Server-rendered Nuxt pages with route metadata, canonical URLs, sitemap, robots directives and structured data.
-- A Cloudflare Worker contact endpoint that validates form submissions and forwards them to Telegram.
+- Nuxt/Nitro contact and health endpoints running in the Cloudflare Worker application.
 - Responsive layouts, keyboard-accessible navigation and reduced-motion support.
 
 ## Tech stack
@@ -93,10 +93,9 @@ For Shopify portfolio products, fill in the title, description, product type, ve
 app/        Nuxt pages, layouts, components, composables, plugins, config, services, stores, utilities and assets
 server/     Nuxt API routes and Shopify server utilities
 public/     static assets and local content fallbacks
-worker/     contact Worker and its legacy configuration
 src/widget/ dormant legacy widgets tracked by follow-up issues
 tests/      Node.js test suite
 docs/       design system and project documentation
 ```
 
-Nuxt on Cloudflare Workers is the canonical application, build, preview and deployment runtime.
+Nuxt on Cloudflare Workers is the canonical application, contact API, build, preview and deployment runtime.

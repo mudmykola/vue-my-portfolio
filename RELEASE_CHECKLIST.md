@@ -20,7 +20,7 @@ build secrets:
   declared in `wrangler.jsonc`).
 - `NUXT_SHOPIFY_STORE_DOMAIN`, `NUXT_SHOPIFY_STOREFRONT_TOKEN`, and any required
   Shopify blog/portfolio settings. Keep private Storefront tokens secret.
-- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for the contact Worker.
+- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for the Nitro contact API.
 - Optional `NUXT_PUBLIC_OPEN_WEATHER_API_KEY` for the client-side weather widget.
 
 GitHub Actions requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` only

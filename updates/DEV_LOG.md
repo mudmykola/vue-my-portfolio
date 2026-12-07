@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-07 23:29 EET — Retire the standalone contact Worker
+
+- Type: Refactor
+- Title: Keep contact and health handling in the Nuxt Worker
+- Summary: Replaced tests of the obsolete standalone Worker with tests against the Nitro contact API, `/contact` compatibility alias, and `/health` route. Removed the legacy Worker entry point, standalone Wrangler config and unused wildcard `ALLOWED_ORIGIN` variable; updated runtime, release, dependency-audit and project documentation. The production worker name and existing contact paths remain unchanged.
+- Module/route: Nitro contact API, `/api/contact`, `/contact`, `/health`, Cloudflare Worker
+- Issue reference: GitHub `#186`
+- Validation: `npm run verify` passed all 40 tests, Nuxt typecheck and production build. Wrangler deploy dry-run passed using `.output/server/wrangler.json`; changed-file Prettier and `git diff --check` passed. GitNexus impact of the active submission handler is LOW; final change analysis reports 9 files, 11 symbols, 0 affected processes and LOW risk. Read-only Wrangler deployment history shows the named production Worker has a latest version receiving 100% traffic; the repo's deployment workflow targets the Nuxt build with this same Worker name. No contact requests or production changes were made. External third-party consumers cannot be established from repository references alone. Build retains the pre-existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-07 10:36 EET — Move shared application code into Nuxt app
 
 - Type: Refactor

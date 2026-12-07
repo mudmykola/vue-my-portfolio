@@ -13,9 +13,9 @@ export async function sendTelegramMessage({ fullName, email, message }) {
       }
     );
 
-    // The contact Worker always confirms with { success: true }. Anything
+    // The Nitro contact API confirms with { success: true }. Anything
     // otherwise, a fallback HTML response with status 200 would mean
-    // the request never reached the Worker — treat it as a failure instead
+    // the request never reached Nitro — treat it as a failure instead
     // of reporting a false success.
     if (data && data.success === true) {
       return { success: true, data };
