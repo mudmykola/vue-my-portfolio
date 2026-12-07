@@ -13,8 +13,9 @@ or replacing an application integration.
   `pinia` are imported by the site UI, API integrations, or state store.
 - **Tests:** the test suite uses Node.js's built-in test runner, so it needs no
   separate direct test framework dependency.
-- **Worker:** `wrangler` is the local CLI used to preview and deploy the Nuxt
-  Cloudflare Worker. Nuxt generates the Worker runtime bundle during build.
+- **Cloudflare runtime:** `wrangler` is the local CLI used to preview and deploy
+  the Nuxt application Worker. Nitro owns the contact and health routes; the
+  removed standalone contact Worker had no active build or deployment references.
 - **Build/development:** PostCSS, Tailwind, Autoprefixer, Sass, TypeScript,
   Prettier, Husky, and lint-staged support styles, type/build configuration,
   formatting, and repository hooks.
