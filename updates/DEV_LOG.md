@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 00:20 EET — Preserve Blog page on article return
+
+- Type: Fix
+- Title: Keep the requested Blog page while lazy articles load
+- Summary: Prevented an empty pending post list from clamping `?page=2` to page one. The page query now remains intact during loading or an API error and is clamped only after article data is available. Added focused page-resolution tests.
+- Module/route: Blog pagination, `/blog?page=N`, article breadcrumbs
+- Issue reference: GitHub `#169`
+- Validation: `npm run verify` passed (44 tests, Nuxt typecheck and production build). Isolated Wrangler preview using local fallback data passed cold article load, delayed page-two return, page-one and invalid-query normalization, out-of-range clamping, filter reset, and browser Back/Forward. No browser JavaScript errors. Shopify-backed timing was not exercised. Existing JSON import-attributes warning remains unchanged.
+
 ## 2026-12-07 23:29 EET — Retire the standalone contact Worker
 
 - Type: Refactor
