@@ -6,6 +6,7 @@ import BlogFeaturedPost from './list/BlogFeaturedPost.vue';
 import BlogPostList from './list/BlogPostList.vue';
 import BlogToolbar from './list/BlogToolbar.vue';
 import { getArticleHref } from '@/utils/blogPresentation.js';
+import { resolveBlogPage } from '@/utils/blogPagination.js';
 
 const props = defineProps({
   initialPosts: { type: Array, default: null },
@@ -63,44 +64,68 @@ watch(
   { immediate: true }
 );
 
-const pageFromQuery = (value) => {
-  const parsed = Number(Array.isArray(value) ? value[0] : value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+const canNormalizePage = computed(() => !loading.value && !error.value);
+let routeQueryHistoryMode = 'push';
+
+const pageFromQuery = (value) =>
+  resolveBlogPage(value, totalPages.value, {
+    dataReady: canNormalizePage.value,
+  });
+
+const pageQueryValue = (page) => (page > 1 ? String(page) : undefined);
+
+const syncRoutePage = (page, method = 'replace') => {
+  const queryPage = pageQueryValue(page);
+  if (route.query.page === queryPage) return;
+
+  router[method]({ query: { ...route.query, page: queryPage } });
 };
 
-currentPage.value = Math.min(
-  pageFromQuery(props.initialPage ?? route.query.page),
-  totalPages.value
-);
+const normalizeCurrentPage = () => {
+  if (!canNormalizePage.value) return;
 
-watch(currentPage, (page) => {
-  const nextPage = Math.min(Math.max(page, 1), totalPages.value);
-  if (nextPage !== page) {
+  const nextPage = resolveBlogPage(currentPage.value, totalPages.value);
+  if (nextPage !== currentPage.value) {
+    routeQueryHistoryMode = 'replace';
     currentPage.value = nextPage;
     return;
   }
 
-  const queryPage = page > 1 ? String(page) : undefined;
-  if (route.query.page === queryPage) return;
+  syncRoutePage(nextPage);
+  routeQueryHistoryMode = 'push';
+};
 
-  router.push({ query: { ...route.query, page: queryPage } });
+currentPage.value = pageFromQuery(props.initialPage ?? route.query.page);
+
+watch(currentPage, (page) => {
+  if (!canNormalizePage.value) return;
+
+  const nextPage = resolveBlogPage(page, totalPages.value);
+  if (nextPage !== page) {
+    routeQueryHistoryMode = 'replace';
+    currentPage.value = nextPage;
+    return;
+  }
+
+  const method = routeQueryHistoryMode;
+  routeQueryHistoryMode = 'push';
+  syncRoutePage(page, method);
 });
 
 watch(
   () => route.query.page,
   (queryPage) => {
-    const nextPage = Math.min(pageFromQuery(queryPage), totalPages.value);
-    if (currentPage.value !== nextPage) currentPage.value = nextPage;
+    const nextPage = pageFromQuery(queryPage);
+    if (currentPage.value === nextPage) return;
+
+    routeQueryHistoryMode = 'replace';
+    currentPage.value = nextPage;
   }
 );
 
-onMounted(() => {
-  const normalizedPage =
-    currentPage.value > 1 ? String(currentPage.value) : undefined;
-  if (route.query.page === normalizedPage) return;
+watch([loading, error, totalPages], normalizeCurrentPage);
 
-  router.replace({ query: { ...route.query, page: normalizedPage } });
-});
+onMounted(normalizeCurrentPage);
 
 const posts = computed(() => paginatedPosts.value ?? []);
 const featuredPost = computed(() =>
