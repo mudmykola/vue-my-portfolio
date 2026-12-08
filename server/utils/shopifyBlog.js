@@ -27,6 +27,9 @@ export const SHOPIFY_BLOG_QUERY = `#graphql
   }
 `;
 
+export const SHOPIFY_BLOG_CATALOG_PAGE_SIZE = 100;
+export const SHOPIFY_BLOG_CATALOG_MAX_PAGES = 25;
+
 export const SHOPIFY_ARTICLE_QUERY = `#graphql
   query BlogArticle($blogHandle: String!, $articleHandle: String!) {
     blog(handle: $blogHandle) {
@@ -208,6 +211,104 @@ export async function shopifyRequest(config, query, variables) {
   }
 
   return response?.data || {};
+}
+
+export async function fetchShopifyBlogCatalog(
+  config,
+  blogHandle,
+  request = shopifyRequest
+) {
+  const articles = [];
+  const articleIds = new Set();
+  const cursors = new Set();
+  let cursor = null;
+  let blog = null;
+  let pagesFetched = 0;
+
+  for (let page = 0; page < SHOPIFY_BLOG_CATALOG_MAX_PAGES; page += 1) {
+    let data;
+
+    try {
+      data = await request(config, SHOPIFY_BLOG_QUERY, {
+        blogHandle,
+        first: SHOPIFY_BLOG_CATALOG_PAGE_SIZE,
+        after: cursor,
+      });
+    } catch (error) {
+      const paginationError = new Error(
+        'Shopify blog catalog request failed.',
+        { cause: error }
+      );
+      paginationError.pagesFetched = pagesFetched;
+      throw paginationError;
+    }
+
+    const responseBlog = data?.blog;
+    const connection = responseBlog?.articles;
+
+    if (!responseBlog || !connection) {
+      const paginationError = new Error(
+        'Shopify blog catalog response is incomplete.'
+      );
+      paginationError.pagesFetched = pagesFetched;
+      throw paginationError;
+    }
+
+    pagesFetched += 1;
+    blog ||= { handle: responseBlog.handle, title: responseBlog.title };
+
+    for (const rawArticle of connection.nodes || []) {
+      const article = normalizeShopifyArticle(rawArticle, responseBlog);
+      if (article && !articleIds.has(article.id)) {
+        articleIds.add(article.id);
+        articles.push(article);
+      }
+    }
+
+    const pageInfo = connection.pageInfo;
+    if (!pageInfo || typeof pageInfo.hasNextPage !== 'boolean') {
+      const paginationError = new Error(
+        'Shopify blog catalog response is missing pagination information.'
+      );
+      paginationError.pagesFetched = pagesFetched;
+      throw paginationError;
+    }
+
+    if (!pageInfo.hasNextPage) {
+      return {
+        blog,
+        articles,
+        pageInfo: {
+          hasNextPage: false,
+          endCursor: pageInfo.endCursor || cursor,
+        },
+        complete: true,
+      };
+    }
+
+    const nextCursor = String(pageInfo.endCursor || '');
+    if (
+      !nextCursor ||
+      nextCursor === cursor ||
+      cursors.has(nextCursor) ||
+      nextCursor.length > 4096
+    ) {
+      const paginationError = new Error(
+        'Shopify blog catalog returned an invalid pagination cursor.'
+      );
+      paginationError.pagesFetched = pagesFetched;
+      throw paginationError;
+    }
+
+    cursors.add(nextCursor);
+    cursor = nextCursor;
+  }
+
+  const paginationError = new Error(
+    `Shopify blog catalog exceeded the ${SHOPIFY_BLOG_CATALOG_MAX_PAGES}-page limit.`
+  );
+  paginationError.pagesFetched = pagesFetched;
+  throw paginationError;
 }
 
 export function fallbackArticleByHandle(handle) {

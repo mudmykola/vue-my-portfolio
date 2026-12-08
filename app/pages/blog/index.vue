@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import BlogComponent from '@/components/blog/BlogComponent.vue';
+import { BLOG_CATALOG_DATA_KEY } from '../../composables/nuxtDataKeys.js';
 import { usePortfolioSeo } from '../../composables/usePortfolioSeo.js';
 import { routeSeo } from '../../utils/routeSeo.js';
 
@@ -8,8 +9,8 @@ definePageMeta({ title: routeSeo.blog.title });
 usePortfolioSeo(routeSeo.blog);
 
 const { data, status, error } = await useAsyncData(
-  'shopify-blog',
-  () => $fetch('/api/blog'),
+  BLOG_CATALOG_DATA_KEY,
+  () => $fetch('/api/blog/catalog'),
   { lazy: true }
 );
 const initialPosts = computed(() => data.value?.articles ?? null);
