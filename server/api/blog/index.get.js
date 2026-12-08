@@ -11,14 +11,38 @@ export default defineCachedEventHandler(
     const config = useRuntimeConfig(event);
     const query = getQuery(event);
     const blogHandle = String(config.shopifyBlogHandle || '');
-    const first = Math.min(Math.max(Number(query.first) || 50, 1), 100);
-    const after = query.after ? String(query.after) : null;
+    const first = Math.min(
+      Math.max(Math.floor(Number(query.first) || 50), 1),
+      100
+    );
+    const rawAfter = query.after;
+    const after = rawAfter ? String(rawAfter) : null;
     const fallbackPage = () => {
       const fallback = getFallbackArticles();
       return { ...fallback, articles: fallback.articles.slice(0, first) };
     };
 
-    if (!hasShopifyConfig(config) || !blogHandle) return fallbackPage();
+    if (
+      Object.keys(query).some((key) => !['after', 'first'].includes(key)) ||
+      (Array.isArray(query.first) && query.first.length > 0) ||
+      (Array.isArray(rawAfter) && rawAfter.length > 0) ||
+      (after && (after.trim().length === 0 || after.length > 4096))
+    ) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Invalid blog pagination parameters.',
+      });
+    }
+
+    if (!hasShopifyConfig(config) || !blogHandle) {
+      if (after) {
+        throw createError({
+          statusCode: 503,
+          statusMessage: 'Shopify blog pagination is unavailable.',
+        });
+      }
+      return fallbackPage();
+    }
 
     try {
       const data = await shopifyRequest(config, SHOPIFY_BLOG_QUERY, {
@@ -29,12 +53,20 @@ export default defineCachedEventHandler(
       const blog = data.blog;
       const connection = blog?.articles;
 
-      if (!blog || !connection) return fallbackPage();
+      if (!blog || !connection) {
+        if (after) {
+          throw createError({
+            statusCode: 502,
+            statusMessage: 'Unable to load this blog page.',
+          });
+        }
+        return fallbackPage();
+      }
 
       const articles = (connection.nodes || []).map((article) =>
         normalizeShopifyArticle(article, blog)
       );
-      if (!articles.length) {
+      if (!articles.length && !after) {
         return fallbackPage();
       }
 
@@ -44,6 +76,13 @@ export default defineCachedEventHandler(
         pageInfo: connection.pageInfo,
       };
     } catch (error) {
+      if (after) {
+        throw createError({
+          statusCode: 502,
+          statusMessage: 'Unable to load this blog page.',
+        });
+      }
+
       console.error(
         '[blog] Shopify Storefront request failed; using local fallback.'
       );

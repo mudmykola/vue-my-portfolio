@@ -8,8 +8,8 @@ definePageMeta({ title: routeSeo.blog.title });
 usePortfolioSeo(routeSeo.blog);
 
 const { data, status, error } = await useAsyncData(
-  'shopify-blog',
-  () => $fetch('/api/blog'),
+  'shopify-blog-catalog',
+  () => $fetch('/api/blog/catalog'),
   { lazy: true }
 );
 const initialPosts = computed(() => data.value?.articles ?? null);

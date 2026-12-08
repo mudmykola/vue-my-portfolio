@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 13:09 EET — Load the full Shopify Blog catalog
+
+- Type: Fix
+- Title: Paginate Shopify Blog data for global search and filters
+- Summary: Added a cached catalog endpoint that follows Shopify cursors sequentially, deduplicates article IDs, validates cursor progress and stops at 25 pages (2,500 articles). `/blog` now receives the complete catalog for search, topic counts, filters and six-article UI pagination. The existing one-page cursor endpoint remains available; invalid cursors and incomplete later pages return explicit errors instead of mixed fallback data. The catalog uses a fixed Nitro cache key with 5-minute freshness and a 1-hour stale window; the local fallback is returned as a complete catalog when Shopify is unavailable before the first page.
+- Module/route: Blog data, `/blog`, `/api/blog/catalog`, `/api/blog?after=…`
+- Issue reference: GitHub `#221`
+- Validation: `npm run verify` passed (63 tests, Nuxt typecheck and Cloudflare Worker production build); targeted pagination/API tests and `git diff --check` passed. Independent QA, security and code reviews passed. Live Shopify latency, payload size, catalog count beyond the 2,500-article bound, and production cache behavior were not measured. Build reports the existing inconsistent JSON import-attributes warning in `server/utils/shopifyPortfolio.js`; no live store or production requests were made.
+
 ## 2026-12-08 12:10 EET — Render Shopify portfolio data during SSR
 
 - Type: Fix
