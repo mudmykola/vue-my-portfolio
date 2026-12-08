@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 19:19 EET — Prioritize and resize Portfolio card images
+
+- Type: Improvement
+- Title: Load the first Portfolio preview at the right priority and size
+- Summary: Made the first visible portfolio card image eager/high priority and added responsive Shopify CDN image candidates. On a local production-like Worker preview at 390 × 844, DPR 3, 4× CPU slowdown and Slow 4G, median LCP improved from 6.138 s to 2.201 s across three cold runs; CLS remained 0.04. Full measurements and limits are in `docs/performance/issue-72-mobile.md`.
+- Module/route: Portfolio cards, `/portfolio`
+- Issue reference: GitHub `#72`
+- Validation: `npm run verify` passed (67 tests, typecheck and production build); scoped Prettier check passed. Responsive widths 1440/1024/768/390/320 showed no horizontal overflow; filter, pagination and project modal interactions were smoke-checked. CrUX/field INP and Firefox were not verified.
+
 ## 2026-12-08 13:48 EET — Reuse cached Blog articles during navigation
 
 - Type: Fix
