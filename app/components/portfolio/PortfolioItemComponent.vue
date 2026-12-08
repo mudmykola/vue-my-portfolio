@@ -78,6 +78,43 @@ const imageFromSet = (imageEntry) => {
   return '';
 };
 
+const cardImageUrl = (imageEntry, width = 1200) => {
+  const source = imageFromSet(imageEntry);
+  if (!source) return '';
+
+  try {
+    const url = new URL(source);
+    if (url.hostname === 'cdn.shopify.com') {
+      url.searchParams.set('width', String(width));
+      return url.toString();
+    }
+  } catch {
+    // Local and relative assets keep their original URL.
+  }
+
+  return source;
+};
+
+const cardImageSrcset = (imageEntry) => {
+  const source = imageFromSet(imageEntry);
+  if (!source) return '';
+
+  try {
+    const url = new URL(source);
+    if (url.hostname !== 'cdn.shopify.com') return '';
+
+    return [480, 768, 1200]
+      .map((width) => {
+        const candidate = new URL(url);
+        candidate.searchParams.set('width', String(width));
+        return `${candidate.toString()} ${width}w`;
+      })
+      .join(', ');
+  } catch {
+    return '';
+  }
+};
+
 const projectDomain = (link) => {
   if (!link) return '';
 
@@ -198,7 +235,7 @@ const showModal = (project, event) => {
 
       <div v-if="pageProjects.length" class="portfolio-grid">
         <article
-          v-for="project in pageProjects"
+          v-for="(project, index) in pageProjects"
           :key="project.id"
           class="portfolio-card"
           role="button"
@@ -232,9 +269,12 @@ const showModal = (project, event) => {
               <img
                 v-if="imageFromSet(project.image)"
                 class="portfolio-preview-window__image"
-                :src="imageFromSet(project.image)"
+                :src="cardImageUrl(project.image)"
+                :srcset="cardImageSrcset(project.image) || undefined"
+                sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1100px) calc((100vw - 4rem) / 2), calc((100vw - 8rem) / 3)"
                 :alt="project.imageAlt || project.name"
-                loading="lazy"
+                :loading="index === 0 ? 'eager' : 'lazy'"
+                :fetchpriority="index === 0 ? 'high' : 'auto'"
                 decoding="async"
               />
               <div
