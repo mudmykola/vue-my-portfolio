@@ -1,27 +1,31 @@
 <script setup>
 import { computed } from 'vue';
 import BlogArticlePageComponent from '@/components/blog/article/BlogArticlePageComponent.vue';
+import { BLOG_CATALOG_DATA_KEY } from '../../composables/nuxtDataKeys.js';
+import {
+  findCachedBlogArticle,
+  loadBlogArticleData,
+} from '../../utils/blogArticleData.js';
 import { useArticleSeo } from '../../composables/useArticleSeo.js';
 import { usePortfolioSeo } from '../../composables/usePortfolioSeo.js';
 import { routeSeo } from '../../utils/routeSeo.js';
 
 const route = useRoute();
 const articleHandle = computed(() => String(route.params.handle || ''));
-const { data: cachedBlog } = useNuxtData('shopify-blog');
-const cachedArticle = computed(
-  () =>
-    cachedBlog.value?.articles?.find(
-      ({ handle }) => handle === articleHandle.value
-    ) || null
+const { data: cachedBlog } = useNuxtData(BLOG_CATALOG_DATA_KEY);
+const cachedArticle = computed(() =>
+  findCachedBlogArticle(cachedBlog.value?.articles, articleHandle.value)
 );
 
 const { data, error, status } = await useAsyncData(
   () => `blog-article-${articleHandle.value}`,
-  () => {
-    if (cachedArticle.value) return { article: cachedArticle.value };
-
-    return $fetch(`/api/blog/${encodeURIComponent(articleHandle.value)}`);
-  },
+  () =>
+    loadBlogArticleData({
+      articles: cachedBlog.value?.articles,
+      handle: articleHandle.value,
+      fetchArticle: () =>
+        $fetch(`/api/blog/${encodeURIComponent(articleHandle.value)}`),
+    }),
   {
     default: () =>
       cachedArticle.value ? { article: cachedArticle.value } : null,

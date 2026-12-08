@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 13:48 EET — Reuse cached Blog articles during navigation
+
+- Type: Fix
+- Title: Reuse the loaded Shopify catalog on article routes
+- Summary: Unified the Nuxt async-data key used by the Blog index and article route. Article navigation now reads the requested post from the already-loaded catalog and calls the per-article API only when that post is not present. Added regression coverage for cached navigation while the remote article endpoint is unavailable.
+- Module/route: Blog catalog and article route, `/blog` and `/blog/:handle`
+- Issue reference: GitHub `#228` (follow-up to `#221`)
+- Validation: `npm run verify` passed (67 tests, Nuxt typecheck and Cloudflare Worker production build); the final focused Blog API, pagination and article-data suite passed (18/18). Prettier and `git diff --check` passed. Independent QA and code review passed. Full Nuxt router/SSR browser navigation was not run.
+
 ## 2026-12-08 13:09 EET — Load the full Shopify Blog catalog
 
 - Type: Fix
