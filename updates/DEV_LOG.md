@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 19:51 EET — Close mobile navigation with Escape
+
+- Type: Fix
+- Title: Close the mobile navigation with Escape and restore focus
+- Summary: Added Escape-key dismissal for the mobile navigation while it is open, with focus returned to the menu trigger. Escape leaves the closed menu unchanged.
+- Module/route: Shared mobile navigation, all routes at mobile widths
+- Issue reference: GitHub `#222`
+- Validation: `npm run verify` passed (67 tests, Nuxt typecheck and Cloudflare Worker production build). Playwright at 500px verified Escape closes the menu, removes its panel, sets `aria-expanded="false"` and restores focus to the trigger; repeated Escape while closed leaves it closed. Independent QA also verified the trigger and menu-link focus paths at 500px and 390px.
+
 ## 2026-12-08 19:19 EET — Prioritize and resize Portfolio card images
 
 - Type: Improvement
