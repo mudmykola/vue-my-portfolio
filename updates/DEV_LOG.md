@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-08 12:10 EET — Render Shopify portfolio data during SSR
+
+- Type: Fix
+- Title: Load portfolio data before rendering Home and Portfolio
+- Summary: Home and `/portfolio` now fetch the normalized portfolio endpoint through a shared Nuxt `useAsyncData` key, so Shopify projects are present in server-rendered HTML and reused during hydration. The local JSON fallback remains available for API failures or invalid responses. Removed the module-scoped client fetch state and duplicate post-mount requests. Added stale-while-revalidate response caching to the public portfolio API (5-minute max age, 1-hour stale window).
+- Module/route: Portfolio data loading, Home `/`, Portfolio `/portfolio`, `/api/portfolio`
+- Issue reference: GitHub `#220`
+- Validation: `npm run verify` passed (52 tests, Nuxt typecheck and Cloudflare Worker production build); scoped Prettier, `git diff --check`, and targeted SSR/fallback tests passed. GitNexus change analysis reports 7 files, 14 symbols, 2 affected flows, medium risk. Live Shopify credentials, cold/warm production latency, browser hydration and cross-isolate cache behavior were not verified. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`; no production requests or deployment were made.
+
 ## 2026-12-08 00:57 EET — Bound public contact submissions
 
 - Type: Fix

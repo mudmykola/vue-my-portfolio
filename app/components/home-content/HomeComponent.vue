@@ -12,7 +12,7 @@ import { useSiteContent } from '@/composables/useSiteContent.js';
 import { usePortfolioPage } from '@/components/portfolio/usePortfolioPage.js';
 
 const { data, load } = useSiteContent();
-const { projects, imageBase, load: loadProjects } = usePortfolioPage();
+const { projects, imageBase } = usePortfolioPage();
 
 const homeContent = computed(() => data.value?.homePage ?? {});
 
@@ -94,7 +94,6 @@ const aboutTechnologies = computed(() => {
 
 onMounted(() => {
   load();
-  loadProjects();
 });
 </script>
 
