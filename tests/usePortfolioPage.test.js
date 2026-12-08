@@ -1,79 +1,94 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createSSRApp, defineComponent, h, provide, ref } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import { PORTFOLIO_DATA_KEY } from '../app/composables/nuxtDataKeys.js';
+import {
+  fetchPortfolioPageData,
+  PORTFOLIO_ASYNC_DATA_KEY,
+  usePortfolioData,
+} from '../app/composables/usePortfolioData.js';
+import { usePortfolioPage } from '../app/components/portfolio/usePortfolioPage.js';
 
-const originalError = console.error;
-console.error = () => {};
-
-const importUsePortfolioPage = async (tag) =>
-  import(`../app/components/portfolio/usePortfolioPage.js?${tag}`);
-
-test('usePortfolioPage loads and maps portfolio data', async () => {
-  let fetchCalls = 0;
-  global.fetch = async () => {
-    fetchCalls += 1;
-    return {
-      ok: true,
-      async json() {
-        return {
-          portfolioCard: [{ id: 1, name: 'Project A' }],
-        };
-      },
-    };
+test('portfolio page data uses the shared Nuxt key and returns Shopify data', async (t) => {
+  const originalUseAppConfig = globalThis.useAppConfig;
+  const originalUseAsyncData = globalThis.useAsyncData;
+  const originalFetch = globalThis.$fetch;
+  const fallback = { portfolioCard: [{ id: 'fallback' }], source: 'fallback' };
+  const shopifyData = {
+    portfolioCard: [{ id: 'shopify', name: 'Shopify Project' }],
+    source: 'shopify',
   };
+  let requestedUrl;
 
-  const { usePortfolioPage } = await importUsePortfolioPage(`ok-${Date.now()}`);
-  const state = usePortfolioPage();
-  await state.load();
-
-  assert.equal(fetchCalls, 1);
-  assert.equal(state.loading.value, false);
-  assert.equal(state.error.value, '');
-  assert.equal(state.projects.value.length, 1);
-  assert.equal(state.projects.value[0].name, 'Project A');
-});
-
-test('usePortfolioPage reports error when request fails', async () => {
-  global.fetch = async () => ({
-    ok: false,
-    status: 500,
-    async json() {
-      return {};
-    },
+  t.after(() => {
+    globalThis.useAppConfig = originalUseAppConfig;
+    globalThis.useAsyncData = originalUseAsyncData;
+    globalThis.$fetch = originalFetch;
   });
 
-  const { usePortfolioPage } = await importUsePortfolioPage(
-    `error-${Date.now()}`
-  );
-  const state = usePortfolioPage();
-  await state.load();
-
-  assert.equal(state.loading.value, false);
-  assert.equal(state.projects.value.length, 0);
-  assert.equal(state.error.value, 'Unable to load portfolio projects.');
-});
-
-test('usePortfolioPage prevents duplicate fetch after first successful load', async () => {
-  let fetchCalls = 0;
-  global.fetch = async () => {
-    fetchCalls += 1;
-    return {
-      ok: true,
-      async json() {
-        return { portfolioCard: [{ id: 2, name: 'Project B' }] };
-      },
-    };
+  globalThis.useAppConfig = () => ({
+    content: { portfolioFallback: fallback },
+  });
+  globalThis.$fetch = async (url) => {
+    requestedUrl = url;
+    return shopifyData;
   };
+  globalThis.useAsyncData = async (key, handler, options) => ({
+    key,
+    data: { value: await handler() },
+    defaultData: options.default(),
+  });
 
-  const { usePortfolioPage } = await importUsePortfolioPage(
-    `once-${Date.now()}`
-  );
-  const state = usePortfolioPage();
-  await state.load();
-  await state.load();
+  const result = await usePortfolioData();
 
-  assert.equal(fetchCalls, 1);
+  assert.equal(requestedUrl, '/api/portfolio');
+  assert.equal(result.key, PORTFOLIO_ASYNC_DATA_KEY);
+  assert.equal(result.key, 'portfolio-projects');
+  assert.deepEqual(result.data.value, shopifyData);
+  assert.deepEqual(result.defaultData, fallback);
 });
 
-process.on('exit', () => {
-  console.error = originalError;
+test('portfolio data falls back when the API request fails or returns an invalid shape', async () => {
+  const fallback = { portfolioCard: [{ id: 'fallback' }], source: 'fallback' };
+
+  assert.deepEqual(
+    await fetchPortfolioPageData(async () => {
+      throw new Error('API unavailable');
+    }, fallback),
+    fallback
+  );
+
+  assert.deepEqual(
+    await fetchPortfolioPageData(async () => ({ products: [] }), fallback),
+    fallback
+  );
+});
+
+test('portfolio page projects render from the SSR-provided data payload', async () => {
+  const app = createSSRApp(
+    defineComponent({
+      setup() {
+        provide(
+          PORTFOLIO_DATA_KEY,
+          ref({
+            portfolioCard: [{ id: 'project-1', name: 'SSR Shopify Project' }],
+            source: 'shopify',
+          })
+        );
+
+        return () =>
+          h(
+            defineComponent({
+              setup() {
+                const { projects } = usePortfolioPage();
+                return () => h('h1', projects.value[0]?.name || 'No projects');
+              },
+            })
+          );
+      },
+    })
+  );
+
+  assert.equal(await renderToString(app), '<h1>SSR Shopify Project</h1>');
 });

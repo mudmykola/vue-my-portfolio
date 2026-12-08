@@ -1,14 +1,10 @@
 <script setup>
-import { computed, onMounted } from 'vue';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
 import HomeArtifactField from '@/components/home-content/HomeArtifactField.vue';
 import PortfolioItemComponent from '@/components/portfolio/PortfolioItemComponent.vue';
 import { usePortfolioPage } from '@/components/portfolio/usePortfolioPage.js';
 
-const { projects, loading, error, imageBase, load } = usePortfolioPage();
-const isLoading = computed(() => loading.value && projects.value.length === 0);
-
-onMounted(load);
+const { projects, imageBase } = usePortfolioPage();
 </script>
 
 <template>
@@ -23,12 +19,7 @@ onMounted(load);
         subtitle="Front-end projects with architecture and implementation details."
       />
 
-      <PortfolioItemComponent
-        :projects="projects"
-        :loading="isLoading"
-        :error="error"
-        :imageBase="imageBase"
-      />
+      <PortfolioItemComponent :projects="projects" :imageBase="imageBase" />
 
       <section
         class="portfolio-cta home-section section-cta"
