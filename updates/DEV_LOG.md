@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-11 12:01 EET — Align the lockfile with CI npm
+
+- Type: Fix
+- Title: Restore clean installs in the GitHub Actions runner
+- Summary: Regenerated `package-lock.json` with npm 10.9.4 after the first hosted run exposed missing optional dependency and nested peer entries; the workflow uses Node 22's npm 10 and `npm ci` now completes locally with the same npm version.
+- Module/routes: Dependency lockfile, E2E CI
+- Issue reference: GitHub #231
+- Validation: `npx --yes npm@10.9.4 ci` and `npm run verify` passed; `npm run test:e2e` passed 18/18 in Chromium and Firefox. Hosted rerun is pending.
+
 ## 2026-12-11 11:50 EET — Add browser coverage for critical journeys
 
 - Type: Improvement
