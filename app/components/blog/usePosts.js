@@ -16,9 +16,13 @@ export function usePosts(options = {}) {
   const posts = ref(options.initialPosts || []);
   const currentPage = ref(1);
   const postsPerPage = 6;
-  const searchQuery = ref('');
-  const sortBy = ref('date');
-  const selectedCategory = ref('');
+  const searchQuery = ref(String(options.initialSearchQuery || ''));
+  const sortBy = ref(
+    ['date', 'title', 'category'].includes(options.initialSortBy)
+      ? options.initialSortBy
+      : 'date'
+  );
+  const selectedCategory = ref(String(options.initialSelectedCategory || ''));
   const loading = ref(Boolean(options.initialLoading));
   const error = ref('');
 

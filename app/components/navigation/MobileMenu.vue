@@ -44,13 +44,13 @@ const isOpen = ref(false);
 const menuTrigger = ref(null);
 
 const isActive = (link) => route.path === link;
-
-const closeOnEscape = (event) => {
+const closeOnEscape = async (event) => {
   if (!isOpen.value) return;
 
   event.preventDefault();
   isOpen.value = false;
-  nextTick(() => menuTrigger.value?.focus());
+  await nextTick();
+  menuTrigger.value?.focus();
 };
 </script>
 

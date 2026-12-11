@@ -40,6 +40,23 @@ jobs:
       - name: Verify Nuxt application
         run: npm run verify
 
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Run browser regression tests
+        run: npm run test:e2e
+
+      - name: Upload browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failures
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Package verified Nuxt Worker build
         run: tar -czf nuxt-worker-build.tar.gz -C .output .
 

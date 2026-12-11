@@ -9,6 +9,7 @@ defineProps({
   currentPage: { type: Number, default: 1 },
   totalPages: { type: Number, default: 1 },
   hasFeaturedPost: { type: Boolean, default: false },
+  returnContext: { type: Object, default: () => ({}) },
   previousLabel: { type: String, default: 'Previous' },
   nextLabel: { type: String, default: 'Next' },
 });
@@ -47,6 +48,7 @@ const emit = defineEmits(['update:currentPage']);
         :index="index + (hasFeaturedPost ? 1 : 0)"
         :current-page="currentPage"
         :page-offset="(currentPage - 1) * 6"
+        :return-context="returnContext"
       />
     </div>
 

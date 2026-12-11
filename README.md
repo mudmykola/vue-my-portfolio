@@ -61,6 +61,15 @@ npm run verify    # run tests and the production build
 npm run preview   # preview the Nuxt build locally
 ```
 
+Browser regression tests cover Portfolio, Blog, Contact, and mobile navigation
+in Chromium and Firefox. They use local fallback content, block browser requests
+to other origins, and mock contact submissions. To run them locally, install
+the browsers once with npm run test:e2e:install, build with npm run build, then
+run npm run test:e2e. The suite records traces and screenshots only on failure;
+CI uploads those artifacts for seven days. No coverage threshold is set before
+a measured baseline exists; the browser suite does not currently instrument or
+report code-coverage percentages.
+
 ## Deploy to Cloudflare Workers
 
 The production deployment target is Cloudflare Workers. GitHub Actions runs verification for pull requests to `master` and pushes to `master` or `main`. A successful verification on `master` automatically deploys the same build artifact that passed verification, then smoke-checks `/` and `/health`; pushes to `main` verify only. Production deploys are serialized. A manual **Build Nuxt and deploy Cloudflare Worker** run verifies by default; its `deploy` input can deploy only when run from `master`. The deploy job requires the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
