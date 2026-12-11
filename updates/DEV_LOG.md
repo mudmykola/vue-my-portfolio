@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-11 11:50 EET — Add browser coverage for critical journeys
+
+- Type: Improvement
+- Title: Add cross-browser regression coverage for critical user flows
+- Summary: Added Playwright browser tests for Portfolio filtering/pagination/gallery modal, Blog page-two reload and article return with topic/search/sort context, Contact validation and mocked success/error states, and mobile menu Escape/focus behavior. CI runs the suite against the verified Nuxt preview with no production credentials and keeps failure traces/screenshots for seven days.
+- Module/routes: Portfolio /portfolio; Blog /blog and /blog/:handle; Contact /contact; mobile navigation; CI
+- Issue reference: GitHub #231
+- Validation: `npm run verify` passed (67 unit tests, Nuxt typecheck and Cloudflare Worker production build); `npm run test:e2e` passed 18/18 in Chromium and Firefox across the critical Portfolio, Blog, Contact and mobile menu journeys. Changed-file Prettier and `git diff --check` passed. Browser tests used local fallback fixtures, blocked external origins and mocked contact submissions; no live Shopify or contact services were called. The build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-08 19:19 EET — Prioritize and resize Portfolio card images
 
 - Type: Improvement

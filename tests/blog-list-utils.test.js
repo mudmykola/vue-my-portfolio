@@ -72,6 +72,22 @@ test('keeps article navigation context and editorial presentation helpers', () =
     path: '/blog/article-one',
     query: { fromPage: '2' },
   });
+  assert.deepEqual(
+    getArticleHref({ handle: 'article-one' }, 2, {
+      topic: 'Shopify',
+      search: 'headless stores',
+      sort: 'title',
+    }),
+    {
+      path: '/blog/article-one',
+      query: {
+        fromPage: '2',
+        fromTopic: 'Shopify',
+        fromSearch: 'headless stores',
+        fromSort: 'title',
+      },
+    }
+  );
   assert.equal(postNumber(0, 6), '07');
   assert.equal(
     getExcerpt({ excerpt: '<p>A concise <strong>summary</strong>.</p>' }),

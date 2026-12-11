@@ -18,6 +18,8 @@ dist-ssr
 .dev.vars*
 coverage
 *.local
+/test-results/
+/playwright-report/
 
 /cypress/videos/
 /cypress/screenshots/

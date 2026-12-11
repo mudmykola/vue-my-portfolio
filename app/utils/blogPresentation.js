@@ -168,7 +168,7 @@ export const formatEditorialDate = (date) => {
     .replaceAll('/', '.');
 };
 
-export const getArticleHref = (post, currentPage = 1) => {
+export const getArticleHref = (post, currentPage = 1, returnContext = {}) => {
   const handle =
     post?.handle ||
     String(post?.title || '')
@@ -176,10 +176,18 @@ export const getArticleHref = (post, currentPage = 1) => {
       .trim()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
+  const query = {};
+  const topic = String(returnContext.topic || '').trim();
+  const search = String(returnContext.search || '').trim();
+  const sort = String(returnContext.sort || '').trim();
 
+  if (currentPage > 1) query.fromPage = String(currentPage);
+  if (topic) query.fromTopic = topic;
+  if (search) query.fromSearch = search;
+  if (sort && sort !== 'date') query.fromSort = sort;
   return {
     path: `/blog/${handle}`,
-    query: currentPage > 1 ? { fromPage: String(currentPage) } : {},
+    query,
   };
 };
 

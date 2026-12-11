@@ -15,12 +15,13 @@ defineProps({
   index: { type: Number, required: true },
   currentPage: { type: Number, default: 1 },
   pageOffset: { type: Number, default: 0 },
+  returnContext: { type: Object, default: () => ({}) },
 });
 </script>
 
 <template>
   <router-link
-    :to="getArticleHref(post, currentPage)"
+    :to="getArticleHref(post, currentPage, returnContext)"
     class="blog-row"
     :aria-label="`Read article: ${post.title}`"
   >

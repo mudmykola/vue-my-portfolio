@@ -16,6 +16,7 @@ defineProps({
   loading: { type: Boolean, default: false },
   totalPostCount: { type: Number, default: 0 },
   currentPage: { type: Number, default: 1 },
+  returnContext: { type: Object, default: () => ({}) },
 });
 </script>
 
@@ -48,7 +49,7 @@ defineProps({
         class="blog-featured__title"
         :class="topicToneClass(primaryTopic(post))"
       >
-        <router-link :to="getArticleHref(post, currentPage)">
+        <router-link :to="getArticleHref(post, currentPage, returnContext)">
           <span
             v-for="(part, index) in featuredTitleParts(post)"
             :key="index"
@@ -59,7 +60,7 @@ defineProps({
       </h2>
       <p class="blog-featured__excerpt">{{ getExcerpt(post) }}</p>
       <router-link
-        :to="getArticleHref(post, currentPage)"
+        :to="getArticleHref(post, currentPage, returnContext)"
         class="blog-read-link"
       >
         Read article

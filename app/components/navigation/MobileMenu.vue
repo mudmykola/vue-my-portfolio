@@ -1,8 +1,13 @@
 <template>
-  <nav class="mobile-navigation" aria-label="Mobile navigation">
+  <nav
+    class="mobile-navigation"
+    aria-label="Mobile navigation"
+    @keydown.esc.prevent="closeMenu"
+  >
     <button
       type="button"
       class="mobile-menu-trigger"
+      ref="menuTrigger"
       aria-controls="mobile-menu-panel"
       :aria-expanded="isOpen"
       @click="isOpen = !isOpen"
@@ -29,15 +34,21 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { menuItems } from './navigationData.js';
 
 const route = useRoute();
 const isOpen = ref(false);
+const menuTrigger = ref(null);
 
 const isActive = (link) => route.path === link;
+const closeMenu = async () => {
+  isOpen.value = false;
+  await nextTick();
+  menuTrigger.value?.focus();
+};
 </script>
 
 <style lang="scss" src="./mobile-menu.scss"></style>

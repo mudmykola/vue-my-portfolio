@@ -17,6 +17,9 @@ const props = defineProps({
 
 const route = useRoute();
 const router = useRouter();
+const queryValue = (value) =>
+  String(Array.isArray(value) ? (value[0] ?? '') : (value ?? ''));
+const requestedSort = queryValue(route.query.sort);
 
 const {
   posts: allPosts,
@@ -39,6 +42,11 @@ const {
 } = usePosts({
   initialPosts: Array.isArray(props.initialPosts) ? props.initialPosts : [],
   initialLoading: props.initialLoading,
+  initialSelectedCategory: queryValue(route.query.topic),
+  initialSearchQuery: queryValue(route.query.q),
+  initialSortBy: ['date', 'title', 'category'].includes(requestedSort)
+    ? requestedSort
+    : 'date',
 });
 
 watch(
@@ -138,6 +146,11 @@ const remainingPosts = computed(() =>
 );
 const totalPostCount = computed(() => allPosts.value.length);
 const topicCount = computed(() => categories.value.length);
+const articleReturnContext = computed(() => ({
+  topic: selectedCategory.value,
+  search: searchQuery.value,
+  sort: sortBy.value,
+}));
 
 const setCategory = (category) => {
   selectedCategory.value = category;
@@ -154,7 +167,9 @@ const submitSearch = () => {
 };
 
 const openArticle = (post) =>
-  router.push(getArticleHref(post, currentPage.value));
+  router.push(
+    getArticleHref(post, currentPage.value, articleReturnContext.value)
+  );
 </script>
 
 <template>
@@ -188,6 +203,7 @@ const openArticle = (post) =>
       :loading="loading"
       :total-post-count="totalPostCount"
       :current-page="currentPage"
+      :return-context="articleReturnContext"
     />
 
     <p v-if="error" class="blog-state blog-state--error" role="alert">
@@ -226,6 +242,7 @@ const openArticle = (post) =>
       :current-page="currentPage"
       :total-pages="totalPages"
       :has-featured-post="Boolean(featuredPost)"
+      :return-context="articleReturnContext"
       :previous-label="btnPrev"
       :next-label="btnNext"
       v-model:current-page="currentPage"

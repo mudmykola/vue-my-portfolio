@@ -13,18 +13,27 @@ import BlogArticleContents from './BlogArticleContents.vue';
 
 const props = defineProps({
   article: { type: Object, required: true },
-  returnPage: { type: Number, default: 1 },
+  returnContext: { type: Object, default: () => ({}) },
 });
 
 const blogReturnPage = computed(() =>
-  Number.isInteger(props.returnPage) && props.returnPage > 1
-    ? props.returnPage
+  Number.isInteger(props.returnContext?.page) && props.returnContext.page > 1
+    ? props.returnContext.page
     : 1
 );
-const blogReturnLink = computed(() => ({
-  path: '/blog',
-  query: blogReturnPage.value > 1 ? { page: String(blogReturnPage.value) } : {},
-}));
+const blogReturnLink = computed(() => {
+  const query = {};
+  const topic = String(props.returnContext?.topic || '').trim();
+  const search = String(props.returnContext?.search || '').trim();
+  const sort = String(props.returnContext?.sort || '').trim();
+
+  if (blogReturnPage.value > 1) query.page = String(blogReturnPage.value);
+  if (topic) query.topic = topic;
+  if (search) query.q = search;
+  if (sort && sort !== 'date') query.sort = sort;
+
+  return { path: '/blog', query };
+});
 const articleReadingContent = computed(() =>
   processBlogArticleContent(
     props.article?.contentHtml || props.article?.content || ''

@@ -36,6 +36,18 @@ const blogReturnPage = computed(() => {
   const page = Number(route.query.fromPage);
   return Number.isInteger(page) && page > 1 ? page : 1;
 });
+const blogReturnContext = computed(() => {
+  const queryValue = (value) =>
+    String(Array.isArray(value) ? (value[0] ?? '') : (value ?? ''));
+  const sort = queryValue(route.query.fromSort);
+
+  return {
+    page: blogReturnPage.value,
+    topic: queryValue(route.query.fromTopic),
+    search: queryValue(route.query.fromSearch),
+    sort: ['date', 'title', 'category'].includes(sort) ? sort : 'date',
+  };
+});
 
 definePageMeta({ title: routeSeo.notFound.title });
 
@@ -63,7 +75,7 @@ if (article.value) {
   <BlogArticlePageComponent
     v-if="article"
     :article="article"
-    :return-page="blogReturnPage"
+    :return-context="blogReturnContext"
   />
   <section
     v-else-if="status === 'pending'"
