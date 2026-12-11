@@ -7,7 +7,7 @@
 - Summary: Regenerated `package-lock.json` with npm 10.9.4 after the first hosted run exposed missing optional dependency and nested peer entries; the workflow uses Node 22's npm 10 and `npm ci` now completes locally with the same npm version.
 - Module/routes: Dependency lockfile, E2E CI
 - Issue reference: GitHub #231
-- Validation: `npx --yes npm@10.9.4 ci` and `npm run verify` passed; `npm run test:e2e` passed 18/18 in Chromium and Firefox. Hosted rerun is pending.
+- Validation: `npx --yes npm@10.9.4 ci` and `npm run verify` passed; `npm run test:e2e` passed 18/18 in Chromium and Firefox. GitHub Actions run 96 passed `verify`, browser E2E and packaging; deploy was skipped (`deploy=false`).
 
 ## 2026-12-11 11:50 EET — Add browser coverage for critical journeys
 
@@ -17,6 +17,15 @@
 - Module/routes: Portfolio /portfolio; Blog /blog and /blog/:handle; Contact /contact; mobile navigation; CI
 - Issue reference: GitHub #231
 - Validation: `npm run verify` passed (67 unit tests, Nuxt typecheck and Cloudflare Worker production build); `npm run test:e2e` passed 18/18 in Chromium and Firefox across the critical Portfolio, Blog, Contact and mobile menu journeys. Changed-file Prettier and `git diff --check` passed. Browser tests used local fallback fixtures, blocked external origins and mocked contact submissions; no live Shopify or contact services were called. The build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-08 19:51 EET — Close mobile navigation with Escape
+
+- Type: Fix
+- Title: Close the mobile navigation with Escape and restore focus
+- Summary: Added Escape-key dismissal for the mobile navigation while it is open, with focus returned to the menu trigger. Escape leaves the closed menu unchanged.
+- Module/route: Shared mobile navigation, all routes at mobile widths
+- Issue reference: GitHub `#222`
+- Validation: `npm run verify` passed (67 tests, Nuxt typecheck and Cloudflare Worker production build). Playwright at 500px verified Escape closes the menu, removes its panel, sets `aria-expanded="false"` and restores focus to the trigger; repeated Escape while closed leaves it closed. Independent QA also verified the trigger and menu-link focus paths at 500px and 390px.
 
 ## 2026-12-08 19:19 EET — Prioritize and resize Portfolio card images
 

@@ -2,7 +2,7 @@
   <nav
     class="mobile-navigation"
     aria-label="Mobile navigation"
-    @keydown.esc.prevent="closeMenu"
+    @keydown.esc="closeOnEscape"
   >
     <button
       type="button"
@@ -44,7 +44,10 @@ const isOpen = ref(false);
 const menuTrigger = ref(null);
 
 const isActive = (link) => route.path === link;
-const closeMenu = async () => {
+const closeOnEscape = async (event) => {
+  if (!isOpen.value) return;
+
+  event.preventDefault();
   isOpen.value = false;
   await nextTick();
   menuTrigger.value?.focus();
