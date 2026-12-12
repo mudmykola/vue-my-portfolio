@@ -8,7 +8,10 @@ import {
   readTime,
   topicToneClass,
 } from '../app/utils/blogPresentation.js';
-import { createBlogSearchSuggestionGroups } from '../app/utils/blogSearch.js';
+import {
+  createBlogSearchIndex,
+  createBlogSearchSuggestionGroups,
+} from '../app/utils/blogSearch.js';
 
 test('preserves title text while highlighting terms from the article topic', () => {
   const parts = featuredTitleParts({
@@ -46,7 +49,7 @@ test('creates ranked topic, article and full-text suggestions', () => {
   ];
   const groups = createBlogSearchSuggestionGroups({
     query: 'Cloudflare',
-    posts,
+    searchIndex: createBlogSearchIndex(posts),
     categories: ['Cloudflare', 'Cloudflare Workers', 'Shopify'],
     topicCounts: new Map([
       ['cloudflare', 2],
@@ -64,6 +67,36 @@ test('creates ranked topic, article and full-text suggestions', () => {
   assert.equal(
     groups.flatMap(({ options }) => options)[0].optionId,
     'blog-search-option-0'
+  );
+});
+
+test('prepares article text once and counts matches in one indexed pass', () => {
+  let contentReads = 0;
+  const posts = Array.from({ length: 5 }, (_, index) => ({
+    handle: `cloudflare-${index}`,
+    title: `Cloudflare update ${index}`,
+    excerpt: 'Edge runtime notes.',
+    get content() {
+      contentReads += 1;
+      return '<p>Workers provide edge compute.</p>';
+    },
+    date: `2026-11-${String(29 - index).padStart(2, '0')}`,
+  }));
+  const searchIndex = createBlogSearchIndex(posts);
+
+  const groups = createBlogSearchSuggestionGroups({
+    query: 'cloudflare',
+    searchIndex,
+  });
+
+  assert.equal(contentReads, posts.length);
+  assert.equal(
+    groups.find(({ label }) => label === 'Articles').options.length,
+    3
+  );
+  assert.equal(
+    groups.find(({ label }) => label === 'Full-text search').options[0].detail,
+    '5 matching articles'
   );
 });
 

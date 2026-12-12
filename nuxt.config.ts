@@ -17,6 +17,10 @@ export default defineNuxtConfig({
   devtools: {
     enabled: false,
   },
+  components: [
+    { path: '~/components/shared', pathPrefix: false },
+    '~/components',
+  ],
   experimental: {
     payloadExtraction: false,
   },

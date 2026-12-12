@@ -2065,14 +2065,14 @@
 - Issue reference: GitHub `#236`
 - Validation: Browser measurements at 320×568, 320×720, 390×844 and 640×900 showed the cue bottom aligned with the tab bar top (0px gap), with no horizontal overflow. The 320×568 compact layout keeps 2px between the CTA and cue. Wider breakpoints 641/768/1024/1440px retain the desktop cue layout and have no horizontal overflow. GitNexus impact for `HomeHeroSection.vue` was LOW with one direct caller (`HomeComponent.vue`) and one transitive caller (`app/pages/index.vue`).
 
-## 2026-12-12 23:13 EET — Refine the shared site footer
+## 2026-12-12 22:13 EET — Remove the mobile tab bar top border
 
 - Type: Improvement
-- Title: Give the footer a compact brand signature and clearer link hierarchy
-- Summary: Added the existing profile image, name and role; grouped email and social links; and simplified the footer into one soft ambient top edge. The mobile copyright row spans the same viewport edges as the fixed mobile navigation. Preserved the existing circular, scroll-triggered “Back to top” control at 40px and reduced the footer’s mobile bottom gap to 12px plus safe area.
-- Module/routes: Shared site footer, all routes
-- Issue reference: GitHub `#247`
-- Validation: Production build, scoped Prettier and `git diff --check` passed. Browser confirmed the mobile copyright row matches `mobile-navigation` edges and leaves a 7px gap at 390 and 320px; no horizontal overflow at 1440, 1024, 768, 390 and 320px. The 40px Back to top control remains hidden at page top, becomes keyboard-focusable after 400px scroll and clears the mobile navigation. Build reports the existing inconsistent JSON import attributes warning in `server/utils/shopifyPortfolio.js`.
+- Title: Remove the top border from the mobile tab bar
+- Summary: Removed the 1px top border from `.mobile-tabbar` as requested; retained its background, spacing, safe-area and interaction styles.
+- Module/routes: Mobile navigation, all routes at mobile widths
+- Issue reference: GitHub `#245`
+- Validation: Confirmed the declaration is absent and `git diff --check` passed. No automated tests run for this CSS-only change.
 
 ## 2026-12-12 22:38 EET — Restructure the Home About preview
 
@@ -2083,6 +2083,15 @@
 - Issue reference: GitHub `#246`
 - Validation: Prettier check and `git diff --check` passed. Browser verified the existing portrait asset loads and checked layout/overflow at 1440, 1024, 768, 390 and 320px; no horizontal overflow. Home route browser console had 0 errors. No automated tests run for this presentation-only change.
 
+## 2026-12-12 23:13 EET — Refine the shared site footer
+
+- Type: Improvement
+- Title: Give the footer a compact brand signature and clearer link hierarchy
+- Summary: Added the existing profile image, name and role; grouped email and social links; and simplified the footer into one soft ambient top edge. The mobile copyright row spans the same viewport edges as the fixed mobile navigation. Preserved the existing circular, scroll-triggered “Back to top” control at 40px and reduced the footer’s mobile bottom gap to 12px plus safe area.
+- Module/routes: Shared site footer, all routes
+- Issue reference: GitHub `#247`
+- Validation: Production build, scoped Prettier and `git diff --check` passed. Browser confirmed the mobile copyright row matches `mobile-navigation` edges and leaves a 7px gap at 390 and 320px; no horizontal overflow at 1440, 1024, 768, 390 and 320px. The 40px Back to top control remains hidden at page top, becomes keyboard-focusable after 400px scroll and clears the mobile navigation. Build reports the existing inconsistent JSON import attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-12 23:58 EET — Compact the desktop Home About section
 
 - Type: Improvement
@@ -2091,3 +2100,21 @@
 - Module/routes: Home About preview, `/`
 - Issue reference: GitHub `#246`
 - Validation: Browser checked 1440, 1281, 1280, 1024, 980, 768, 390 and 320px. The 1440px layout measures 367px high with copy, portrait and principles in three columns; no horizontal overflow at checked widths. Mobile screenshot retained copy-first order. GitNexus impact was LOW for `HomeValuesSection.vue` (HomeComponent and `/` callers).
+
+## 2026-12-13 00:38 EET — Harden Blog search suggestions
+
+- Type: Improvement
+- Title: Close stale suggestions and avoid rebuilding article text per keystroke
+- Summary: Close the search popover when focus leaves its control, retain it during focus movement inside, reset the active option when suggestions change, and build a searchable text index when the posts change. Matching articles and their full-text count now come from one pass over that index. Added direct composable lifecycle and keyboard tests.
+- Module/routes: Blog search, `/blog`
+- Issue reference: GitHub `#251`
+- Validation: `pnpm verify` passed all 72 tests, Nuxt typecheck, and Cloudflare production build. Scoped Prettier passed. Browser check on `/blog` confirmed suggestions open while typing `Vue` and close after Tab moves focus to the sort control. No browser errors observed.
+
+## 2026-12-13 00:26 EET — Move AppIcon into the shared component layer
+
+- Type: Refactor
+- Title: Place the reusable icon renderer in `shared/` and extract its styles
+- Summary: Moved `AppIcon.vue` to `app/components/shared/`, configured Nuxt to auto-import it by the existing `AppIcon` name, and moved its scoped rules to `app-icon.scss`. Kept all existing call sites and icon behavior unchanged.
+- Module/routes: Shared icon component, all routes
+- Issue reference: GitHub `#250`
+- Validation: `nuxt prepare` generated a single `AppIcon` auto-import pointing to the shared file; scoped Prettier check and full Nuxt Cloudflare production build passed. GitNexus could not resolve the old component file (`UNKNOWN`); direct text search confirmed its existing call sites. No browser run; the production build verifies template compilation.

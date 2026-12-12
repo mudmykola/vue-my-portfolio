@@ -1,5 +1,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { createBlogSearchSuggestionGroups } from '@/utils/blogSearch.js';
+import {
+  createBlogSearchIndex,
+  createBlogSearchSuggestionGroups,
+} from '../../utils/blogSearch.js';
 
 export function useBlogSearch({
   posts,
@@ -18,12 +21,13 @@ export function useBlogSearch({
   const isOpen = ref(false);
   const activeIndex = ref(-1);
 
+  const searchIndex = computed(() => createBlogSearchIndex(posts.value));
   const groups = computed(() => {
     if (loading.value || error.value) return [];
 
     return createBlogSearchSuggestionGroups({
       query: searchQuery.value,
-      posts: posts.value,
+      searchIndex: searchIndex.value,
       categories: categories.value,
       topicCounts: topicCounts.value,
     });
@@ -103,6 +107,11 @@ export function useBlogSearch({
     if (!root.value?.contains(event.target)) close();
   };
 
+  const handleFocusout = (event) => {
+    if (root.value?.contains(event.relatedTarget)) return;
+    close();
+  };
+
   watch(searchQuery, () => {
     activeIndex.value = -1;
     if (
@@ -112,6 +121,13 @@ export function useBlogSearch({
       isOpen.value = true;
     }
   });
+  watch(
+    suggestions,
+    () => {
+      activeIndex.value = -1;
+    },
+    { flush: 'sync' }
+  );
 
   onMounted(() =>
     document.addEventListener('pointerdown', handleOutsidePointer)
@@ -132,5 +148,6 @@ export function useBlogSearch({
     close,
     select,
     handleKeydown,
+    handleFocusout,
   };
 }
