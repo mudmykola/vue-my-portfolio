@@ -2073,3 +2073,21 @@
 - Module/routes: Shared site footer, all routes
 - Issue reference: GitHub `#247`
 - Validation: Production build, scoped Prettier and `git diff --check` passed. Browser confirmed the mobile copyright row matches `mobile-navigation` edges and leaves a 7px gap at 390 and 320px; no horizontal overflow at 1440, 1024, 768, 390 and 320px. The 40px Back to top control remains hidden at page top, becomes keyboard-focusable after 400px scroll and clears the mobile navigation. Build reports the existing inconsistent JSON import attributes warning in `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-12 22:38 EET — Restructure the Home About preview
+
+- Type: Improvement
+- Title: Pair the About introduction and portrait, then show principles in a three-column row
+- Summary: Grouped the existing portrait and About copy into one desktop intro, placed the three principles beneath it, and kept mobile reading order as copy, portrait, then principles. Added compact numbered icon markers and a soft radial portrait fade without changing the source image or hiding the shoulders.
+- Module/routes: Home About preview, `/`
+- Issue reference: GitHub `#246`
+- Validation: Prettier check and `git diff --check` passed. Browser verified the existing portrait asset loads and checked layout/overflow at 1440, 1024, 768, 390 and 320px; no horizontal overflow. Home route browser console had 0 errors. No automated tests run for this presentation-only change.
+
+## 2026-12-12 23:58 EET — Compact the desktop Home About section
+
+- Type: Improvement
+- Title: Arrange the Home About copy, portrait and principles as one desktop composition
+- Summary: On wide screens, placed the copy, existing portrait and three engineering principles in a single horizontal composition. The principles now form a compact rail with numbered icons. At narrower widths the copy, portrait and principles retain a readable responsive order.
+- Module/routes: Home About preview, `/`
+- Issue reference: GitHub `#246`
+- Validation: Browser checked 1440, 1281, 1280, 1024, 980, 768, 390 and 320px. The 1440px layout measures 367px high with copy, portrait and principles in three columns; no horizontal overflow at checked widths. Mobile screenshot retained copy-first order. GitNexus impact was LOW for `HomeValuesSection.vue` (HomeComponent and `/` callers).
