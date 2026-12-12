@@ -1,5 +1,41 @@
 # Dev Log
 
+## 2026-12-12 19:04 EET — Unify Home mobile spacing with shared tokens
+
+- Type: Improvement
+- Title: Apply the shared spacing scale to Home on mobile
+- Summary: Reused `--space-*` tokens for the 48px section rhythm, 24px content groups, 16px project gaps, card padding, and nested section spacing. Aligned the mobile Home and shared header gutters to the same fluid rule. Desktop spacing remains unchanged.
+- Module/routes: Home page `/` and shared mobile header
+- Issue reference: GitHub #239
+- Validation: Browser inspection at 320, 390, 640, 641, 768 and 1440px. No horizontal overflow; header and Home gutters match at mobile widths, section rhythm computes to 48px, content gap to 24px, and project gap to 16px. Contact target remains 44px high. `npm run verify` passed (67 tests, typecheck and production build).
+
+## 2026-12-12 18:22 EET — Compact the Home About section on smaller screens
+
+- Type: Improvement
+- Title: Make the Home About preview easier to scan on mobile and tablet
+- Summary: On tablet, the three principles now use compact icon-and-copy columns with subtle dividers below the intro and portrait. On mobile, the portrait is smaller and the principles list uses tighter spacing. Technologies render as compact dark chips with subtle green borders and wrap naturally; desktop layout is unchanged.
+- Module/routes: Home About section `/`
+- Issue reference: GitHub #238
+- Validation: Browser inspection at 320, 390, 640, 768, 1024 and 1440px. No horizontal overflow; tablet uses two intro columns plus three principle columns; desktop grid stays three columns. Technology chips wrap naturally at 320px and fit on one line at 390px and wider. `npm run verify` passed (67 tests, typecheck and production build).
+
+## 2026-12-12 17:56 EET — Add app-style mobile navigation
+
+- Type: Improvement
+- Title: Keep primary routes one tap away on mobile
+- Summary: Replaced the full-width mobile menu trigger with a five-item bottom navigation bar, added a compact header Contact action, and moved Resume/social links into an accessible More sheet. The layout reserves matching safe-area space; nested blog articles retain the Blog active state.
+- Module/routes: Shared navigation and layout, mobile routes
+- Issue reference: GitHub #237
+- Validation: Local browser smoke at 320, 390, 640, 641 and 1440px. Tabs fit with 52px hit areas and no horizontal overflow; the More sheet locks scroll, traps keyboard focus, closes on Escape/backdrop/route selection, restores focus and exposes route state. Footer remains above the fixed bar. Prettier, `git diff --check`, and `npm run verify` passed (67 tests, typecheck and production build).
+
+## 2026-12-12 13:15 EET — Refine the Home hero for mobile and tablet
+
+- Type: Improvement
+- Title: Compact the stacked Home hero and clarify its mobile actions
+- Summary: Hid `.hero-visual` while the hero uses a single-column layout (up to 1120px), removed its desktop-oriented minimum height, softened the technical background, tuned the heading wrap and aligned the mobile CTAs into two equal columns. The mobile scroll-cue node is reduced to 56px with matching rails and glow; the desktop hero and cue remain unchanged.
+- Module/routes: Home hero `/`
+- Issue reference: GitHub #236
+- Validation: Local browser smoke at 320, 390, 640, 641, 768, 769, 1024, 1120, 1121 and 1440px. The visual is hidden through 1120px and visible from 1121px; mobile cue node is 56×56px through 640px and returns to 76×76px at 641px. Mobile heading and CTA bounds fit without horizontal overflow; desktop hero and cue remain unchanged. `npm run verify` passed (67 tests, typecheck and production build).
+
 ## 2026-12-11 12:01 EET — Align the lockfile with CI npm
 
 - Type: Fix
