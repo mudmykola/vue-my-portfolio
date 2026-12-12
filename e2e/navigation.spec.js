@@ -5,22 +5,24 @@ test.beforeEach(async ({ page }) => {
   await blockExternalRequests(page);
 });
 
-test('closes the mobile navigation on Escape and restores focus', async ({
+test('closes the mobile More sheet on Escape and restores focus', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
-  const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
-  const trigger = menu.locator('.mobile-menu-trigger');
+  const navigation = page.getByRole('navigation', {
+    name: 'Primary navigation',
+  });
+  const trigger = navigation.getByRole('button', { name: 'More' });
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-  const portfolioLink = menu.getByRole('link', { name: 'Portfolio' });
-  await expect(trigger).toHaveAccessibleName('Close menu');
-  await expect(portfolioLink).toBeVisible();
-  await portfolioLink.focus();
+  const sheet = page.getByRole('dialog', { name: 'More' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('link', { name: 'Resume' })).toBeVisible();
 
   await page.keyboard.press('Escape');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(sheet).toBeHidden();
   await expect(trigger).toBeFocused();
 });
