@@ -2,20 +2,20 @@
 import { ref } from 'vue';
 import AppPagination from '../shared/AppPagination.vue';
 import {
-  faArrowRight,
-  faCheck,
-  faEnvelope,
-  faMagnifyingGlass,
-  faPaperPlane,
-  faXmark,
-} from '@fortawesome/free-solid-svg-icons';
+  ArrowRight,
+  Check,
+  Envelope,
+  MagnifyingGlass,
+  PaperPlane,
+  Xmark,
+} from '@/utils/icons.js';
 import {
-  faGithub as faGithubBrand,
-  faInstagram as faInstagramBrand,
-  faLinkedin,
-  faShopify,
-  faVuejs,
-} from '@fortawesome/free-brands-svg-icons';
+  Github as GithubBrand,
+  Instagram as InstagramBrand,
+  Linkedin,
+  Shopify,
+  Vuejs,
+} from '@/utils/icons.js';
 
 const loading = ref(false);
 const activeFilter = ref('Frontend');
@@ -80,11 +80,11 @@ const triggerLoading = () => {
             ><small>{{ color[1] }}</small>
           </div>
         </div>
-        <div class="ds-subtitle">Brand logos (official colors only)</div>
+        <div class="ds-subtitle">Brand and technology marks</div>
         <div class="ds-brands">
-          <span><font-awesome-icon :icon="faVuejs" /> Vue</span>
+          <span><AppIcon :icon="Vuejs" /> Vue</span>
           <span><b class="ds-nuxt-mark">M</b> Nuxt</span>
-          <span><font-awesome-icon :icon="faShopify" /> Shopify</span>
+          <span><AppIcon :icon="Shopify" /> Shopify</span>
         </div>
       </section>
 
@@ -139,15 +139,15 @@ const triggerLoading = () => {
           <b>Variant</b><b>Default</b><b>Hover</b><b>Focus-visible</b
           ><b>Pressed</b><b>Disabled</b><b>Loading</b> <strong>Primary</strong
           ><button class="app-btn app-btn--primary">
-            <font-awesome-icon :icon="faPaperPlane" /> Send</button
+            <AppIcon :icon="PaperPlane" /> Send</button
           ><button class="app-btn app-btn--primary ds-hover">
-            <font-awesome-icon :icon="faPaperPlane" /> Send</button
+            <AppIcon :icon="PaperPlane" /> Send</button
           ><button class="app-btn app-btn--primary ds-focus">
-            <font-awesome-icon :icon="faPaperPlane" /> Send</button
+            <AppIcon :icon="PaperPlane" /> Send</button
           ><button class="app-btn app-btn--primary ds-pressed">
-            <font-awesome-icon :icon="faPaperPlane" /> Send</button
+            <AppIcon :icon="PaperPlane" /> Send</button
           ><button class="app-btn app-btn--primary" disabled>
-            <font-awesome-icon :icon="faPaperPlane" /> Send</button
+            <AppIcon :icon="PaperPlane" /> Send</button
           ><button class="app-btn app-btn--primary ds-loading">
             <span class="ds-spinner"></span> Send
           </button>
@@ -316,9 +316,9 @@ const triggerLoading = () => {
             ><a>Blog</a><a>Contact</a>
           </nav>
           <div class="ds-nav-icons">
-            <font-awesome-icon :icon="faGithubBrand" /><font-awesome-icon
-              :icon="faLinkedin"
-            /><font-awesome-icon :icon="faInstagramBrand" />
+            <AppIcon :icon="GithubBrand" /><AppIcon :icon="Linkedin" /><AppIcon
+              :icon="InstagramBrand"
+            />
           </div>
         </div>
         <div class="ds-link-states">
@@ -338,28 +338,28 @@ const triggerLoading = () => {
           </div>
         </div>
         <div class="ds-alert is-success">
-          <font-awesome-icon :icon="faCheck" />
+          <AppIcon :icon="Check" />
           <div>
             <strong>Success — Message sent!</strong
             ><small>I will get back to you shortly.</small>
           </div>
-          <font-awesome-icon :icon="faXmark" />
+          <AppIcon :icon="Xmark" />
         </div>
         <div class="ds-alert is-error">
-          <font-awesome-icon :icon="faXmark" />
+          <AppIcon :icon="Xmark" />
           <div>
             <strong>Error — Something went wrong.</strong
             ><small>Please try again later.</small>
           </div>
-          <font-awesome-icon :icon="faXmark" />
+          <AppIcon :icon="Xmark" />
         </div>
         <div class="ds-alert is-warning">
-          <font-awesome-icon :icon="faPaperPlane" />
+          <AppIcon :icon="PaperPlane" />
           <div>
             <strong>Warning — Unsaved changes.</strong
             ><small>Your changes will be lost.</small>
           </div>
-          <font-awesome-icon :icon="faXmark" />
+          <AppIcon :icon="Xmark" />
         </div>
         <label class="is-error ds-inline-field"
           >Email<input value="mykola@" /><small
@@ -378,15 +378,14 @@ const triggerLoading = () => {
         </div>
         <article class="ds-project-card">
           <div class="ds-placeholder">
-            <font-awesome-icon :icon="faMagnifyingGlass" />
+            <AppIcon :icon="MagnifyingGlass" />
           </div>
           <h3>Project Title</h3>
           <p>A short description of the project and the technologies used.</p>
-          <span>Vue</span><span>Nuxt</span
-          ><font-awesome-icon :icon="faArrowRight" />
+          <span>Vue</span><span>Nuxt</span><AppIcon :icon="ArrowRight" />
         </article>
         <div class="ds-modal-card">
-          <font-awesome-icon :icon="faCheck" />
+          <AppIcon :icon="Check" />
           <h3>Message sent</h3>
           <p>Thanks for reaching out — I will get back to you shortly.</p>
           <button class="app-btn app-btn--primary" @click="triggerLoading">
@@ -421,25 +420,23 @@ const triggerLoading = () => {
           <span>09</span>
           <div>
             <h2>Icon style</h2>
-            <p>Font Awesome Solid UI icons and official brand icons.</p>
+            <p>Lucide UI icons with locally stored brand marks.</p>
           </div>
         </div>
         <div class="ds-icons">
           <div>
-            <span>UI icons (Font Awesome Solid)</span
-            ><font-awesome-icon :icon="faMagnifyingGlass" /><font-awesome-icon
-              :icon="faEnvelope"
-            /><font-awesome-icon :icon="faArrowRight" /><font-awesome-icon
-              :icon="faXmark"
-            /><font-awesome-icon :icon="faCheck" />
+            <span>UI icons (Lucide)</span
+            ><AppIcon :icon="MagnifyingGlass" /><AppIcon
+              :icon="Envelope"
+            /><AppIcon :icon="ArrowRight" /><AppIcon :icon="Xmark" /><AppIcon
+              :icon="Check"
+            />
           </div>
           <div>
             <span>Brand / technology icons</span
-            ><font-awesome-icon :icon="faGithubBrand" /><font-awesome-icon
-              :icon="faLinkedin"
-            /><font-awesome-icon :icon="faInstagramBrand" /><font-awesome-icon
-              :icon="faVuejs"
-            /><font-awesome-icon :icon="faShopify" />
+            ><AppIcon :icon="GithubBrand" /><AppIcon :icon="Linkedin" /><AppIcon
+              :icon="InstagramBrand"
+            /><AppIcon :icon="Vuejs" /><AppIcon :icon="Shopify" />
           </div>
         </div>
       </section>
@@ -503,7 +500,7 @@ const triggerLoading = () => {
 
     <Transition name="ds-toast"
       ><div v-if="showToast" class="ds-toast-message">
-        <font-awesome-icon :icon="faCheck" /> Action completed
+        <AppIcon :icon="Check" /> Action completed
       </div></Transition
     >
   </main>

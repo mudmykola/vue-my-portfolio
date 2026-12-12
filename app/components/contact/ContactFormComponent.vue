@@ -1,10 +1,6 @@
 <script setup>
 import { nextTick, onUnmounted, ref, watch } from 'vue';
-import {
-  faPaperPlane,
-  faCircleCheck,
-  faTriangleExclamation,
-} from '@fortawesome/free-solid-svg-icons';
+import { PaperPlane, CircleCheck, TriangleExclamation } from '@/utils/icons.js';
 import { sendTelegramMessage } from '@/services/telegramService';
 
 const fullName = ref('');
@@ -205,7 +201,7 @@ onUnmounted(() => {
           class="contact-form__spinner"
           aria-hidden="true"
         ></span>
-        <font-awesome-icon v-else :icon="faPaperPlane" />
+        <AppIcon v-else :icon="PaperPlane" />
         {{ sending ? 'Sending…' : 'Send message' }}
       </button>
     </form>
@@ -229,9 +225,7 @@ onUnmounted(() => {
           aria-describedby="contact-popup-description"
         >
           <span class="contact-popup__icon">
-            <font-awesome-icon
-              :icon="isError ? faTriangleExclamation : faCircleCheck"
-            />
+            <AppIcon :icon="isError ? TriangleExclamation : CircleCheck" />
           </span>
           <h2 id="contact-popup-title">{{ successTitle }}</h2>
           <p id="contact-popup-description">{{ successDesc }}</p>

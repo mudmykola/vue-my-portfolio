@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { MagnifyingGlass } from '@/utils/icons.js';
 import { useBlogSearch } from '@/composables/blog/useBlogSearch.js';
 import BlogSearchSuggestions from './BlogSearchSuggestions.vue';
 
@@ -54,7 +54,7 @@ const {
 <template>
   <div ref="searchRoot" class="blog-search-control">
     <label class="blog-search">
-      <font-awesome-icon :icon="faMagnifyingGlass" aria-hidden="true" />
+      <AppIcon :icon="MagnifyingGlass" aria-hidden="true" />
       <span class="sr-only">Search articles and topics</span>
       <input
         ref="searchInput"

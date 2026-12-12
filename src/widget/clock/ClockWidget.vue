@@ -3,20 +3,20 @@
     <div class="clock-time">{{ currentTime }}</div>
     <div class="clock-meta">
       <div class="clock-date">{{ currentDate }}</div>
-      <font-awesome-icon :icon="dayNightIcon" class="clock-icon" />
+      <AppIcon :icon="dayNightIcon" class="clock-icon" />
     </div>
   </div>
 </template>
 
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
+import AppIcon from '../../../app/components/AppIcon.vue';
 import {
   currentTime,
   currentDate,
   dayNightIcon,
   updateClock,
 } from './clockData.js';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 let intervalId;
 

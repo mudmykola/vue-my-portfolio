@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 const props = defineProps({
   badge: {
@@ -20,7 +19,7 @@ const props = defineProps({
     default: '',
   },
   icon: {
-    type: Object,
+    type: [Object, Function],
     default: null,
   },
   compact: {
@@ -49,7 +48,7 @@ const hiddenTitleSuffix = computed(() => {
     :class="{ 'page-section-head--compact': props.compact }"
   >
     <span v-if="props.badge" class="page-badge">
-      <font-awesome-icon v-if="props.icon" :icon="props.icon" />
+      <AppIcon v-if="props.icon" :icon="props.icon" />
       {{ props.badge }}
     </span>
 

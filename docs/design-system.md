@@ -207,7 +207,7 @@ used across Home, Portfolio, About, Resume, Blog or Contact.
 | Navigation  | Brand lockup, nav links, active/hover/focus and social links                       | Shared header implemented                       |
 | Feedback    | Success, error, warning, validation and toast                                      | Inventory implemented; page adoption ongoing    |
 | Surfaces    | Project card, modal/dialog, tooltip and shared pagination                          | Shared pagination implemented; adoption ongoing |
-| Icons       | Font Awesome Solid for UI and official Brands for services/technologies            | Shared icon rule implemented                    |
+| Icons       | Lucide for UI and local SVG assets for brand and technology marks                  | Shared `AppIcon` component implemented          |
 
 New reusable UI must first use the existing tokens and match the states shown on the inventory page.
 Page-specific styling is allowed only when the component has a clear content or layout reason.
@@ -217,7 +217,7 @@ Page-specific styling is allowed only when the component has a clear content or 
 1. Inspect the real route, data and assets before editing.
 2. Preserve public routes and route purpose.
 3. Use these tokens instead of page-specific palettes.
-4. Reuse existing Font Awesome icons; do not add another icon library.
+4. Use Lucide through `AppIcon` for interface icons and local SVG assets for brand marks.
 5. Keep content sourced from current project data.
 6. Implement structure before decoration and verify desktop/mobile behavior.
 7. Check active, hover, focus-visible, pressed, disabled and loading states with mouse and keyboard.

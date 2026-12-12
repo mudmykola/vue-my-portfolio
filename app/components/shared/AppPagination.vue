@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { ArrowLeft, ArrowRight } from '@/utils/icons.js';
 
 const props = defineProps({
   currentPage: { type: Number, required: true },
@@ -61,7 +61,7 @@ const goToPage = (page) => {
       :disabled="currentPage <= 1"
       @click="goToPage(currentPage - 1)"
     >
-      <font-awesome-icon :icon="faArrowLeft" aria-hidden="true" />
+      <AppIcon :icon="ArrowLeft" aria-hidden="true" />
       <span class="app-pagination__step-label">{{ previousLabel }}</span>
     </button>
 
@@ -101,7 +101,7 @@ const goToPage = (page) => {
       @click="goToPage(currentPage + 1)"
     >
       <span class="app-pagination__step-label">{{ nextLabel }}</span>
-      <font-awesome-icon :icon="faArrowRight" aria-hidden="true" />
+      <AppIcon :icon="ArrowRight" aria-hidden="true" />
     </button>
   </nav>
 </template>

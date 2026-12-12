@@ -1,18 +1,12 @@
-import {
-  faCloudflare,
-  faFigma,
-  faGithub,
-  faShopify,
-  faVuejs,
-} from '@fortawesome/free-brands-svg-icons';
-import { faCodeBranch } from '@fortawesome/free-solid-svg-icons';
+import { Cloudflare, Figma, Github, Shopify, Vuejs } from './icons.js';
+import { CodeBranch } from './icons.js';
 
 export const heroTechnologyNodes = [
   {
     id: 'figma',
     label: 'Figma',
     role: 'UI source',
-    icon: faFigma,
+    icon: Figma,
     x: 12,
     y: 12,
     snippet: [
@@ -34,7 +28,7 @@ export const heroTechnologyNodes = [
     id: 'vue',
     label: 'Vue',
     role: 'components',
-    icon: faVuejs,
+    icon: Vuejs,
     x: 12,
     y: 43,
     snippet: [
@@ -60,7 +54,7 @@ export const heroTechnologyNodes = [
     id: 'api',
     label: 'REST / GraphQL',
     role: 'data layer',
-    icon: faCodeBranch,
+    icon: CodeBranch,
     x: 88,
     y: 43,
     snippet: [
@@ -73,7 +67,7 @@ export const heroTechnologyNodes = [
     id: 'shopify',
     label: 'Shopify',
     role: 'commerce',
-    icon: faShopify,
+    icon: Shopify,
     x: 88,
     y: 76,
     snippet: [
@@ -87,7 +81,7 @@ export const heroTechnologyNodes = [
     id: 'cloudflare',
     label: 'Cloudflare',
     role: 'edge runtime',
-    icon: faCloudflare,
+    icon: Cloudflare,
     x: 64,
     y: 89,
     snippet: [
@@ -115,7 +109,7 @@ export const heroTechnologyNodes = [
     id: 'github',
     label: 'GitHub',
     role: 'source control',
-    icon: faGithub,
+    icon: Github,
     x: 36,
     y: 89,
     snippet: [

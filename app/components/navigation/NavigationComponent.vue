@@ -1,12 +1,8 @@
 <script setup>
 import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { Github, Instagram, Linkedin } from '@/utils/icons.js';
+import { Envelope } from '@/utils/icons.js';
 import { useAudioStore } from '@/stores/switchingSound.js';
 import { firstName, lastName, menuItems } from './navigationData.js';
 import { useSiteContent } from '@/composables/useSiteContent.js';
@@ -21,9 +17,9 @@ const socialLinks = computed(() => {
   const links = data.value?.aboutPage?.socialLinks ?? {};
 
   return [
-    { label: 'GitHub', href: links.github, icon: faGithub },
-    { label: 'LinkedIn', href: links.linkedin, icon: faLinkedin },
-    { label: 'Instagram', href: links.instagram, icon: faInstagram },
+    { label: 'GitHub', href: links.github, icon: Github },
+    { label: 'LinkedIn', href: links.linkedin, icon: Linkedin },
+    { label: 'Instagram', href: links.instagram, icon: Instagram },
   ].filter((item) => item.href);
 });
 
@@ -82,7 +78,7 @@ onMounted(() => {
         target="_blank"
         rel="noreferrer"
       >
-        <font-awesome-icon :icon="social.icon" aria-hidden="true" />
+        <AppIcon :icon="social.icon" aria-hidden="true" />
       </a>
     </div>
 
@@ -92,7 +88,7 @@ onMounted(() => {
       :aria-current="isCurrentRoute('/contact') ? 'page' : undefined"
       @click="playNavSound"
     >
-      <font-awesome-icon :icon="faEnvelope" aria-hidden="true" />
+      <AppIcon :icon="Envelope" aria-hidden="true" />
       <span>Contact</span>
     </NuxtLink>
   </div>

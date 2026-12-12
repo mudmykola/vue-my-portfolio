@@ -86,7 +86,7 @@ const communicationRoute = computed(() =>
         :data-flow-state="activeNodeId === node.id ? flowPhase : 'idle'"
         :aria-label="`${node.label} — ${node.role}`"
       >
-        <font-awesome-icon
+        <AppIcon
           v-if="node.icon"
           :icon="node.icon"
           class="architecture-board__icon"

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { MagnifyingGlass } from '@/utils/icons.js';
 import { topicPostCount } from '@/utils/blogSearch.js';
 
 const props = defineProps({
@@ -40,7 +40,7 @@ const filteredCategories = computed(() => {
     </header>
 
     <label class="blog-topic-search">
-      <font-awesome-icon :icon="faMagnifyingGlass" aria-hidden="true" />
+      <AppIcon :icon="MagnifyingGlass" aria-hidden="true" />
       <span class="sr-only">Search topics</span>
       <input
         ref="topicSearchInput"

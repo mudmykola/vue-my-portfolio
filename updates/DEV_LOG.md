@@ -1,5 +1,41 @@
 # Dev Log
 
+## 2026-12-12 21:39 EET — Reduce the hero-copy minimum on short phones
+
+- Type: Improvement
+- Title: Compact Home hero copy on short mobile viewports
+- Summary: Lowered the short-viewport `.hero-copy` minimum height from 25rem to 20rem while retaining the 25rem cap. This lets the copy column size to shorter screens without affecting regular mobile or desktop layouts.
+- Module/routes: Home hero, `/`
+- Issue reference: GitHub `#236`
+- Validation: Browser checks at 320×568, 320×640, 390×640 and 640×640 showed the scroll cue aligned with the tab bar and no horizontal overflow. CTA-to-cue spacing ranged from 8px at 320×568 to 70px at 390×700. At 390×844 it remains 34px. Changed-file Prettier and `git diff --check` pass; full tests not run for the CSS-only change.
+
+## 2026-12-12 21:36 EET — Balance mobile Home hero spacing
+
+- Type: Improvement
+- Title: Distribute Home hero copy and tighten the scroll-cue gap
+- Summary: Let the mobile hero copy use a capped, vertically centered column and distribute its kicker, headline, description and CTAs through that space. The CTA-to-cue gap is now 34px at 390×844 and 62px at 640×900; short-phone layouts retain an 8px CTA-to-cue gap. The cue still ends flush with the fixed tab bar.
+- Module/routes: Home hero, `/`
+- Issue reference: GitHub `#236`
+- Validation: Browser geometry checks at 320×568, 320×640, 320×720, 390×844, 640×900, 641×900 and 1440×900. Mobile cue-to-tab-bar gap is 0px and no horizontal overflow was found. Changed-file Prettier check and `git diff --check` passed. Full test suite not run for this CSS-only adjustment.
+
+## 2026-12-12 20:45 EET — Let the Home hero headline use the mobile content width
+
+- Type: Improvement
+- Title: Expand and rebalance the Home hero headline on mobile
+- Summary: Removed the narrow character-based width on small screens and let the white and accent text flow naturally across the shared content column. The desktop two-column headline remains unchanged.
+- Module/routes: Home hero `/`
+- Issue reference: GitHub #236
+- Validation: Browser inspection at 320, 390, 640, 641, 768, 1024 and 1440px. No horizontal overflow; at 390px the headline uses three lines and fills the content column. `git diff --check` passed. No new browser console errors observed.
+
+## 2026-12-12 20:36 EET — Replace Font Awesome with Lucide and local brand assets
+
+- Type: Refactor
+- Title: Remove Font Awesome from the portfolio icon system
+- Summary: Replaced the global Font Awesome plugin and components with a shared `AppIcon` renderer backed by Lucide. Brand and technology marks now load from local SVG assets, including LinkedIn; migrated icon data used by navigation, Home, About, Resume, Blog, Contact, pagination, the design system and the legacy clock widget. Removed Font Awesome styles, packages and unused SVGs; updated dependency and design-system documentation. Mobile Home hero spacing now keeps the scroll cue flush to the tab bar and balances copy spacing.
+- Module/routes: Shared icon system and all routes
+- Issue reference: GitHub #243
+- Validation: `pnpm verify` passed all 67 tests, Nuxt typecheck and the Cloudflare production build. Browser smoke at 390×844 covered `/`, `/about`, `/resume`, `/blog`, `/contact` and `/design-system`; no runtime errors, warnings, missing brand masks or horizontal overflow. LinkedIn SVG returned HTTP 200. Full E2E suite not run. GitNexus reports 42 changed files, 36 symbols, low risk and 0 affected processes.
+
 ## 2026-12-12 19:04 EET — Unify Home mobile spacing with shared tokens
 
 - Type: Improvement
@@ -2019,3 +2055,12 @@
 - Module/routes: Nuxt config, app/server type-check setup, CI verification
 - Issue reference: GitHub `#202`
 - Validation: `npm ci` completed from the updated lockfile. `npm run typecheck` passed; `npm run verify` passed all 40 tests and built the Cloudflare Worker. The repository's all-files Prettier check still reports pre-existing formatting warnings in `.github/PULL_REQUEST_TEMPLATE.md` and `public/data/blog-posts.json`; changed files are checked separately.
+
+## 2026-12-12 20:54 EET — Align the mobile Home scroll cue with navigation
+
+- Type: Improvement
+- Title: Anchor the Home scroll cue above the mobile tab bar
+- Summary: Made the mobile Home hero fill the viewport space between the page header and fixed tab bar, then pushed `hero-scroll-cue` to its bottom edge. Added a compact layout for short phone viewports so the cue remains visible without colliding with the hero copy.
+- Module/routes: Home hero and mobile navigation, `/`
+- Issue reference: GitHub `#236`
+- Validation: Browser measurements at 320×568, 320×720, 390×844 and 640×900 showed the cue bottom aligned with the tab bar top (0px gap), with no horizontal overflow. The 320×568 compact layout keeps 2px between the CTA and cue. Wider breakpoints 641/768/1024/1440px retain the desktop cue layout and have no horizontal overflow. GitNexus impact for `HomeHeroSection.vue` was LOW with one direct caller (`HomeComponent.vue`) and one transitive caller (`app/pages/index.vue`).

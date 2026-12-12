@@ -33,7 +33,7 @@
             aria-label="Close menu"
             @click="closeMore"
           >
-            <font-awesome-icon :icon="faXmark" aria-hidden="true" />
+            <AppIcon :icon="Xmark" aria-hidden="true" />
           </button>
         </div>
 
@@ -47,7 +47,7 @@
             :aria-current="isActive(item.link) ? 'page' : undefined"
             @click="closeMore"
           >
-            <font-awesome-icon :icon="item.icon" aria-hidden="true" />
+            <AppIcon :icon="item.icon" aria-hidden="true" />
             <span>{{ item.name }}</span>
           </NuxtLink>
         </nav>
@@ -64,7 +64,7 @@
               rel="noreferrer"
               @click="closeMore"
             >
-              <font-awesome-icon :icon="social.icon" aria-hidden="true" />
+              <AppIcon :icon="social.icon" aria-hidden="true" />
               <span>{{ social.label }}</span>
             </a>
           </div>
@@ -81,7 +81,7 @@
         :class="{ 'mobile-tab--active': isActive(item.link) }"
         :aria-current="isActive(item.link) ? 'page' : undefined"
       >
-        <font-awesome-icon :icon="item.icon" aria-hidden="true" />
+        <AppIcon :icon="item.icon" aria-hidden="true" />
         <span>{{ item.mobileLabel }}</span>
       </NuxtLink>
 
@@ -94,7 +94,7 @@
         :aria-expanded="isMoreOpen"
         @click="openMore"
       >
-        <font-awesome-icon :icon="faEllipsis" aria-hidden="true" />
+        <AppIcon :icon="Ellipsis" aria-hidden="true" />
         <span>More</span>
       </button>
     </nav>
@@ -111,12 +111,8 @@ import {
   watch,
 } from 'vue';
 import { useRoute } from 'vue-router';
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
-import { faEllipsis, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Github, Instagram, Linkedin } from '@/utils/icons.js';
+import { Ellipsis, Xmark } from '@/utils/icons.js';
 import { menuItems } from './navigationData.js';
 import { useSiteContent } from '@/composables/useSiteContent.js';
 
@@ -146,9 +142,9 @@ const socialLinks = computed(() => {
   const links = data.value?.aboutPage?.socialLinks ?? {};
 
   return [
-    { label: 'GitHub', href: links.github, icon: faGithub },
-    { label: 'LinkedIn', href: links.linkedin, icon: faLinkedin },
-    { label: 'Instagram', href: links.instagram, icon: faInstagram },
+    { label: 'GitHub', href: links.github, icon: Github },
+    { label: 'LinkedIn', href: links.linkedin, icon: Linkedin },
+    { label: 'Instagram', href: links.instagram, icon: Instagram },
   ].filter((item) => item.href);
 });
 

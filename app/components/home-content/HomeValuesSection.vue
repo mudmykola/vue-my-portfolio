@@ -1,9 +1,5 @@
 <script setup>
-import {
-  faCube,
-  faGaugeHigh,
-  faLayerGroup,
-} from '@fortawesome/free-solid-svg-icons';
+import { Cube, GaugeHigh, LayerGroup } from '@/utils/icons.js';
 
 defineProps({
   values: { type: Object, required: true },
@@ -11,7 +7,7 @@ defineProps({
   technologies: { type: Array, default: () => [] },
 });
 
-const principleIcons = [faLayerGroup, faGaugeHigh, faCube];
+const principleIcons = [LayerGroup, GaugeHigh, Cube];
 </script>
 
 <template>
@@ -51,7 +47,7 @@ const principleIcons = [faLayerGroup, faGaugeHigh, faCube];
           class="principle-item"
         >
           <span class="principle-item__icon" aria-hidden="true">
-            <font-awesome-icon :icon="principleIcons[index] || faCube" />
+            <AppIcon :icon="principleIcons[index] || Cube" />
           </span>
           <div>
             <h3>{{ item.title }}</h3>

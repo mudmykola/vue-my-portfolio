@@ -1,11 +1,5 @@
 <script setup>
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import {
-  faCode,
-  faStore,
-  faChartLine,
-  faLayerGroup,
-} from '@fortawesome/free-solid-svg-icons';
+import { Code, Store, ChartLine, LayerGroup } from '@/utils/icons.js';
 
 const props = defineProps({
   services: {
@@ -14,7 +8,7 @@ const props = defineProps({
   },
 });
 
-const serviceIcons = [faCode, faStore, faChartLine, faLayerGroup];
+const serviceIcons = [Code, Store, ChartLine, LayerGroup];
 </script>
 
 <template>
@@ -24,7 +18,7 @@ const serviceIcons = [faCode, faStore, faChartLine, faLayerGroup];
       :key="service.id"
       class="about-service"
     >
-      <font-awesome-icon
+      <AppIcon
         class="about-service__icon"
         :icon="serviceIcons[(service.id - 1) % serviceIcons.length]"
         aria-hidden="true"

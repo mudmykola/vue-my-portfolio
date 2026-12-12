@@ -27,10 +27,7 @@
     ]
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-brands-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/vue-fontawesome": "^3.0.6",
+    "@lucide/vue": "^1.91.0",
     "@vueuse/core": "^10.9.0",
     "axios": "^1.6.8",
     "nuxt": "^4.1.3",

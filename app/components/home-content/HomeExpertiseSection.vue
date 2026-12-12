@@ -75,7 +75,7 @@ const groups = computed(() => {
               alt=""
               aria-hidden="true"
             />
-            <font-awesome-icon
+            <AppIcon
               v-else
               :icon="technology.icon"
               :style="{ color: technology.color }"
