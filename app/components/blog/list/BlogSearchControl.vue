@@ -37,6 +37,7 @@ const {
   open: openSearch,
   select: selectSuggestion,
   handleKeydown,
+  handleFocusout,
 } = useBlogSearch({
   posts: computed(() => props.posts),
   categories: computed(() => props.categories),
@@ -52,7 +53,7 @@ const {
 </script>
 
 <template>
-  <div ref="searchRoot" class="blog-search-control">
+  <div ref="searchRoot" class="blog-search-control" @focusout="handleFocusout">
     <label class="blog-search">
       <AppIcon :icon="MagnifyingGlass" aria-hidden="true" />
       <span class="sr-only">Search articles and topics</span>
