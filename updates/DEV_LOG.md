@@ -2064,3 +2064,12 @@
 - Module/routes: Home hero and mobile navigation, `/`
 - Issue reference: GitHub `#236`
 - Validation: Browser measurements at 320×568, 320×720, 390×844 and 640×900 showed the cue bottom aligned with the tab bar top (0px gap), with no horizontal overflow. The 320×568 compact layout keeps 2px between the CTA and cue. Wider breakpoints 641/768/1024/1440px retain the desktop cue layout and have no horizontal overflow. GitNexus impact for `HomeHeroSection.vue` was LOW with one direct caller (`HomeComponent.vue`) and one transitive caller (`app/pages/index.vue`).
+
+## 2026-12-12 23:13 EET — Refine the shared site footer
+
+- Type: Improvement
+- Title: Give the footer a compact brand signature and clearer link hierarchy
+- Summary: Added the existing profile image, name and role; grouped email and social links; and simplified the footer into one soft ambient top edge. The mobile copyright row spans the same viewport edges as the fixed mobile navigation. Preserved the existing circular, scroll-triggered “Back to top” control at 40px and reduced the footer’s mobile bottom gap to 12px plus safe area.
+- Module/routes: Shared site footer, all routes
+- Issue reference: GitHub `#247`
+- Validation: Production build, scoped Prettier and `git diff --check` passed. Browser confirmed the mobile copyright row matches `mobile-navigation` edges and leaves a 7px gap at 390 and 320px; no horizontal overflow at 1440, 1024, 768, 390 and 320px. The 40px Back to top control remains hidden at page top, becomes keyboard-focusable after 400px scroll and clears the mobile navigation. Build reports the existing inconsistent JSON import attributes warning in `server/utils/shopifyPortfolio.js`.
