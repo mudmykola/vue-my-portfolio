@@ -17,17 +17,33 @@ const postTopics = (post) => {
     : [String(post?.category || '').trim()].filter(Boolean);
 };
 
-const searchTextForPost = (post) =>
-  [
-    post?.title,
-    getPlainText(post?.excerpt),
-    getPlainText(post?.content),
-    post?.author,
-    post?.category,
-    ...postTopics(post),
-  ]
-    .join(' ')
-    .toLocaleLowerCase();
+export const createBlogSearchIndex = (posts = []) =>
+  posts.map((post) => {
+    const topics = postTopics(post);
+
+    return {
+      post,
+      searchableText: [
+        post?.title,
+        getPlainText(post?.excerpt),
+        getPlainText(post?.content),
+        post?.author,
+        post?.category,
+        ...topics,
+      ]
+        .join(' ')
+        .toLocaleLowerCase(),
+      normalizedTitle: String(post?.title || '').toLocaleLowerCase(),
+      normalizedTopics: topics.map(normalizeTopic),
+    };
+  });
+
+const articleRelevance = ({ normalizedTitle, normalizedTopics }, query) => {
+  if (normalizedTitle.startsWith(query)) return 0;
+  if (normalizedTitle.includes(query)) return 1;
+  if (normalizedTopics.some((topic) => topic.startsWith(query))) return 2;
+  return 3;
+};
 
 const topicSuggestion = (topic, topicCounts) => {
   const count = topicPostCount(topic, topicCounts);
@@ -42,7 +58,7 @@ const topicSuggestion = (topic, topicCounts) => {
 
 export function createBlogSearchSuggestionGroups({
   query: rawQuery,
-  posts = [],
+  searchIndex = [],
   categories = [],
   topicCounts = new Map(),
 }) {
@@ -83,29 +99,23 @@ export function createBlogSearchSuggestionGroups({
       groups.push({ label: 'Topics', options: matchingTopics });
     }
 
-    const matchingArticles = posts
-      .filter((post) => searchTextForPost(post).includes(query))
-      .sort((a, b) => {
-        const relevance = (post) => {
-          const title = String(post?.title || '').toLocaleLowerCase();
-          if (title.startsWith(query)) return 0;
-          if (title.includes(query)) return 1;
-          if (
-            postTopics(post).some((topic) =>
-              normalizeTopic(topic).startsWith(query)
-            )
-          ) {
-            return 2;
-          }
-          return 3;
-        };
+    const matchingEntries = [];
+    let matchingArticleCount = 0;
 
-        return (
-          relevance(a) - relevance(b) || new Date(b.date) - new Date(a.date)
-        );
-      })
+    for (const entry of searchIndex) {
+      if (!entry.searchableText.includes(query)) continue;
+      matchingArticleCount += 1;
+      matchingEntries.push(entry);
+    }
+
+    const matchingArticles = matchingEntries
+      .sort(
+        (a, b) =>
+          articleRelevance(a, query) - articleRelevance(b, query) ||
+          new Date(b.post.date) - new Date(a.post.date)
+      )
       .slice(0, 3)
-      .map((post) => ({
+      .map(({ post }) => ({
         id: `article:${post.handle || post.title}`,
         type: 'article',
         post,
@@ -118,9 +128,6 @@ export function createBlogSearchSuggestionGroups({
       groups.push({ label: 'Articles', options: matchingArticles });
     }
 
-    const matchingArticleCount = posts.filter((post) =>
-      searchTextForPost(post).includes(query)
-    ).length;
     groups.push({
       label: 'Full-text search',
       options: [

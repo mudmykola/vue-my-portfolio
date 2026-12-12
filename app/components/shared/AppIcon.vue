@@ -27,17 +27,4 @@ defineProps({
   />
 </template>
 
-<style scoped>
-.app-icon {
-  display: inline-block;
-  flex: 0 0 auto;
-  vertical-align: -0.125em;
-}
-
-.app-icon--brand {
-  background-color: currentColor;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-}
-</style>
+<style lang="scss" scoped src="./app-icon.scss"></style>
