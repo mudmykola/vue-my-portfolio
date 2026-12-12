@@ -1,12 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
+import { Envelope, Phone } from '@/utils/icons.js';
+import { Github, Instagram, Linkedin } from '@/utils/icons.js';
 
 const props = defineProps({
   contactInfo: {
@@ -20,14 +15,14 @@ const props = defineProps({
 });
 
 const contactIcons = {
-  Email: faEnvelope,
-  Phone: faPhone,
+  Email: Envelope,
+  Phone: Phone,
 };
 
 const socialProfiles = [
-  { key: 'github', label: 'GitHub', icon: faGithub },
-  { key: 'linkedin', label: 'LinkedIn', icon: faLinkedin },
-  { key: 'instagram', label: 'Instagram', icon: faInstagram },
+  { key: 'github', label: 'GitHub', icon: Github },
+  { key: 'linkedin', label: 'LinkedIn', icon: Linkedin },
+  { key: 'instagram', label: 'Instagram', icon: Instagram },
 ];
 
 const directContacts = computed(() =>
@@ -72,10 +67,7 @@ const hrefFor = (item) =>
           :href="hrefFor(item)"
           :aria-label="`${item.label}: ${item.value}`"
         >
-          <font-awesome-icon
-            :icon="contactIcons[item.label]"
-            aria-hidden="true"
-          />
+          <AppIcon :icon="contactIcons[item.label]" aria-hidden="true" />
           <span>{{ item.value }}</span>
         </a>
       </li>
@@ -89,7 +81,7 @@ const hrefFor = (item) =>
           rel="noopener noreferrer"
           :aria-label="`Open ${profile.label} profile`"
         >
-          <font-awesome-icon :icon="profile.icon" aria-hidden="true" />
+          <AppIcon :icon="profile.icon" aria-hidden="true" />
           <span>{{ profile.label }}</span>
         </a>
       </li>

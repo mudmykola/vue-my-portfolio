@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { faCube } from '@fortawesome/free-solid-svg-icons';
+import { Cube } from '@/utils/icons.js';
 import { getTechnologyIcon } from '@/utils/technologyIcons.js';
 
 const props = defineProps({
@@ -19,7 +19,7 @@ const skills = computed(() =>
 <template>
   <section class="resume-skill-group">
     <header class="resume-skill-group__head">
-      <font-awesome-icon :icon="faCube" aria-hidden="true" />
+      <AppIcon :icon="Cube" aria-hidden="true" />
       <h3>{{ title }}</h3>
     </header>
     <ul class="resume-skill-list">
@@ -39,7 +39,7 @@ const skills = computed(() =>
           alt=""
           aria-hidden="true"
         />
-        <font-awesome-icon
+        <AppIcon
           v-else
           class="resume-skill-list__icon"
           :icon="item.technologyIcon.icon"

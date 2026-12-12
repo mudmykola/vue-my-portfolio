@@ -2,11 +2,7 @@
 import { computed, inject, onMounted, ref, watch } from 'vue';
 import { useNow } from '@vueuse/core';
 import { getExperienceYears } from './experienceYears.js';
-import {
-  faArrowRight,
-  faDownload,
-  faEnvelopeOpenText,
-} from '@fortawesome/free-solid-svg-icons';
+import { ArrowRight, Download, EnvelopeOpenText } from '@/utils/icons.js';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
 import HomeArtifactField from '@/components/home-content/HomeArtifactField.vue';
 import ResumeExperienceComponent from '@/components/resume/ResumeExperienceComponent.vue';
@@ -192,7 +188,7 @@ onMounted(() => {
               :disabled="!canDownloadCv"
               @click="openCV"
             >
-              <font-awesome-icon :icon="faDownload" aria-hidden="true" />
+              <AppIcon :icon="Download" aria-hidden="true" />
               {{
                 hasMultipleResumes
                   ? overviewCardText.downloadLabelMultiple
@@ -200,10 +196,7 @@ onMounted(() => {
               }}
             </button>
             <router-link class="app-btn app-btn--ghost" to="/contact">
-              <font-awesome-icon
-                :icon="faEnvelopeOpenText"
-                aria-hidden="true"
-              />
+              <AppIcon :icon="EnvelopeOpenText" aria-hidden="true" />
               {{ overviewCardText.contactLabel }}
             </router-link>
           </div>
@@ -255,7 +248,7 @@ onMounted(() => {
           <h2 id="resume-cta-title">Have a project in mind?</h2>
           <router-link class="app-btn app-btn--primary" to="/contact">
             Contact Me
-            <font-awesome-icon :icon="faArrowRight" aria-hidden="true" />
+            <AppIcon :icon="ArrowRight" aria-hidden="true" />
           </router-link>
         </div>
       </section>

@@ -1,5 +1,5 @@
 <script setup>
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { ArrowRight } from '@/utils/icons.js';
 import {
   featuredTitleParts,
   formatEditorialDate,
@@ -64,7 +64,7 @@ defineProps({
         class="blog-read-link"
       >
         Read article
-        <font-awesome-icon :icon="faArrowRight" aria-hidden="true" />
+        <AppIcon :icon="ArrowRight" aria-hidden="true" />
       </router-link>
     </div>
   </article>

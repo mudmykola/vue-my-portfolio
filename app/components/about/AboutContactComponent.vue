@@ -1,16 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
-import {
-  faLocationDot,
-  faEnvelope,
-  faPhone,
-  faGlobe,
-} from '@fortawesome/free-solid-svg-icons';
+import { Github, Instagram, Linkedin } from '@/utils/icons.js';
+import { LocationDot, Envelope, Phone, Globe } from '@/utils/icons.js';
 
 const props = defineProps({
   contactInfo: {
@@ -24,16 +15,16 @@ const props = defineProps({
 });
 
 const socialIcons = {
-  github: faGithub,
-  instagram: faInstagram,
-  linkedin: faLinkedin,
+  github: Github,
+  instagram: Instagram,
+  linkedin: Linkedin,
 };
 
 const contactIcons = {
-  Location: faLocationDot,
-  Email: faEnvelope,
-  Phone: faPhone,
-  Skype: faGlobe,
+  Location: LocationDot,
+  Email: Envelope,
+  Phone: Phone,
+  Skype: Globe,
 };
 
 const displayedContacts = computed(() => {
@@ -65,10 +56,7 @@ const getHref = (label, value) => {
   <aside class="about-contact">
     <ul class="about-contact-list" aria-label="Contact details">
       <li v-for="info in displayedContacts" :key="info.label">
-        <font-awesome-icon
-          :icon="contactIcons[info.label]"
-          aria-hidden="true"
-        />
+        <AppIcon :icon="contactIcons[info.label]" aria-hidden="true" />
         <a
           v-if="getHref(info.label, info.value)"
           :href="getHref(info.label, info.value)"
@@ -88,7 +76,7 @@ const getHref = (label, value) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <font-awesome-icon :icon="socialIcons[name]" aria-hidden="true" />
+          <AppIcon :icon="socialIcons[name]" aria-hidden="true" />
         </a>
       </li>
     </ul>

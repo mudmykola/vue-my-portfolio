@@ -1,11 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import {
-  faGithub,
-  faInstagram,
-  faLinkedin,
-} from '@fortawesome/free-brands-svg-icons';
+import { Github, Instagram, Linkedin } from '@/utils/icons.js';
 import { useSiteContent } from '@/composables/useSiteContent.js';
 import {
   firstName,
@@ -22,9 +18,9 @@ const socialLinks = computed(() => {
   const links = data.value?.aboutPage?.socialLinks ?? {};
 
   return [
-    { label: 'GitHub', href: links.github, icon: faGithub },
-    { label: 'LinkedIn', href: links.linkedin, icon: faLinkedin },
-    { label: 'Instagram', href: links.instagram, icon: faInstagram },
+    { label: 'GitHub', href: links.github, icon: Github },
+    { label: 'LinkedIn', href: links.linkedin, icon: Linkedin },
+    { label: 'Instagram', href: links.instagram, icon: Instagram },
   ].filter(({ href }) => href);
 });
 
@@ -77,7 +73,7 @@ onUnmounted(() => {
             target="_blank"
             rel="noreferrer"
           >
-            <font-awesome-icon :icon="social.icon" aria-hidden="true" />
+            <AppIcon :icon="social.icon" aria-hidden="true" />
           </a>
         </div>
       </div>

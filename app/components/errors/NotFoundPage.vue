@@ -1,5 +1,5 @@
 <script setup>
-import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { TriangleExclamation } from '@/utils/icons.js';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
 </script>
 
@@ -8,7 +8,7 @@ import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
     <div class="not-found-page__layout">
       <PageSectionHeader
         badge="Not Found"
-        :icon="faTriangleExclamation"
+        :icon="TriangleExclamation"
         heading-tag="h1"
         visible-title="404"
         title="404 | Page Not Found and Invalid Route"

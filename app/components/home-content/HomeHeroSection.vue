@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
+import { ArrowDown } from '@/utils/icons.js';
 import SectionAtmosphere from '@/components/shared/SectionAtmosphere.vue';
 import HomeHeroTechnologyNetwork from './HomeHeroTechnologyNetwork.vue';
 import {
@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
         </svg>
       </span>
       <span class="hero-scroll-cue__node" aria-hidden="true">
-        <font-awesome-icon :icon="faArrowDown" />
+        <AppIcon :icon="ArrowDown" />
       </span>
       <span class="hero-scroll-cue__stem" aria-hidden="true">
         <span class="hero-scroll-cue__signal"></span>

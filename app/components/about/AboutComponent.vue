@@ -1,12 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import {
-  faUser,
-  faCode,
-  faHandshake,
-  faCommentDots,
-  faBolt,
-} from '@fortawesome/free-solid-svg-icons';
+import { User, Code, Handshake, CommentDots, Bolt } from '@/utils/icons.js';
 import AboutInfoComponent from '@/components/about/AboutInfoComponent.vue';
 import AboutContactComponent from '@/components/about/AboutContactComponent.vue';
 import AboutServiceComponent from '@/components/about/AboutServiceComponent.vue';
@@ -110,7 +104,7 @@ onMounted(load);
         <div class="about-profile__content">
           <AboutSectionHeader
             badge="Profile"
-            :icon="faUser"
+            :icon="User"
             heading-tag="h1"
             title="About Mykola"
             :subtitle="profileSubtitle"
@@ -215,7 +209,7 @@ onMounted(load);
                     alt=""
                     aria-hidden="true"
                   />
-                  <font-awesome-icon
+                  <AppIcon
                     v-else
                     :icon="technology.icon"
                     :style="{
@@ -239,7 +233,7 @@ onMounted(load);
         <SectionAtmosphere variant="right" />
         <AboutSectionHeader
           badge="Services"
-          :icon="faCode"
+          :icon="Code"
           title="What I can deliver for your product"
           accent-text="your product"
         />
@@ -249,7 +243,7 @@ onMounted(load);
       <section class="about-layout__block about-layout__clients">
         <AboutSectionHeader
           badge="Clients"
-          :icon="faHandshake"
+          :icon="Handshake"
           title="Teams and brands I worked with"
         />
         <AboutClientComponent :clients="data.clientImage" />
@@ -258,7 +252,7 @@ onMounted(load);
       <section id="about-testimonials" class="about-layout__block">
         <AboutSectionHeader
           badge="Testimonials"
-          :icon="faCommentDots"
+          :icon="CommentDots"
           title="What people say about collaboration"
           accent-text="collaboration"
         />
@@ -270,7 +264,7 @@ onMounted(load);
       >
         <AboutSectionHeader
           badge="Highlights"
-          :icon="faBolt"
+          :icon="Bolt"
           title="A few numbers from my work"
         />
         <AboutFunComponent :facts="data.funCard" />

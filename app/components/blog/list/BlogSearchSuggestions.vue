@@ -1,10 +1,5 @@
 <script setup>
-import {
-  faArrowRight,
-  faMagnifyingGlass,
-  faNewspaper,
-  faTags,
-} from '@fortawesome/free-solid-svg-icons';
+import { ArrowRight, MagnifyingGlass, Newspaper, Tags } from '@/utils/icons.js';
 
 defineProps({
   groups: { type: Array, default: () => [] },
@@ -59,13 +54,13 @@ const emit = defineEmits(['select', 'activate']);
           @click="emit('select', option)"
         >
           <span class="blog-search-suggestion__icon" aria-hidden="true">
-            <font-awesome-icon
+            <AppIcon
               :icon="
                 option.type === 'topic'
-                  ? faTags
+                  ? Tags
                   : option.type === 'article'
-                    ? faNewspaper
-                    : faMagnifyingGlass
+                    ? Newspaper
+                    : MagnifyingGlass
               "
             />
           </span>
@@ -89,9 +84,9 @@ const emit = defineEmits(['select', 'activate']);
                   ? 'Open'
                   : option.detail
             }}
-            <font-awesome-icon
+            <AppIcon
               v-if="option.type !== 'topic'"
-              :icon="faArrowRight"
+              :icon="ArrowRight"
               aria-hidden="true"
             />
           </span>

@@ -9,7 +9,7 @@ or replacing an application integration.
 - **Nuxt runtime/build:** `nuxt`, `vue`, `vue-router`, and the Nuxt-managed
   transitive Vite builder. Direct Vue Router imports also remain in shared
   application components.
-- **Shared application:** Font Awesome packages, `@vueuse/core`, `axios`, and
+- **Shared application:** `@lucide/vue`, `@vueuse/core`, `axios`, and
   `pinia` are imported by the site UI, API integrations, or state store.
 - **Tests:** the test suite uses Node.js's built-in test runner, so it needs no
   separate direct test framework dependency.
@@ -24,15 +24,15 @@ or replacing an application integration.
 
 ## Runtime dependencies
 
-| Package                                                                                                                                        | Reason retained                                                               |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-brands-svg-icons`, `@fortawesome/free-solid-svg-icons`, `@fortawesome/vue-fontawesome` | Icons and the Vue icon component are imported throughout the interface.       |
-| `@vueuse/core`                                                                                                                                 | Composables are used by the Home and Resume interfaces.                       |
-| `axios`                                                                                                                                        | Shared API requests use it, including blog and contact integrations.          |
-| `nuxt`                                                                                                                                         | Application framework, routing, server rendering and Cloudflare Worker build. |
-| `pinia`                                                                                                                                        | Shared switching-sound state store.                                           |
-| `vue`                                                                                                                                          | UI framework used by the Nuxt application.                                    |
-| `vue-router`                                                                                                                                   | Current shared components import router APIs directly.                        |
+| Package        | Reason retained                                                               |
+| -------------- | ----------------------------------------------------------------------------- |
+| `@lucide/vue`  | UI icon components are rendered through the shared `AppIcon` component.       |
+| `@vueuse/core` | Composables are used by the Home and Resume interfaces.                       |
+| `axios`        | Shared API requests use it, including blog and contact integrations.          |
+| `nuxt`         | Application framework, routing, server rendering and Cloudflare Worker build. |
+| `pinia`        | Shared switching-sound state store.                                           |
+| `vue`          | UI framework used by the Nuxt application.                                    |
+| `vue-router`   | Current shared components import router APIs directly.                        |
 
 ## Build and development dependencies
 

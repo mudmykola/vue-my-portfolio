@@ -143,7 +143,6 @@ export default defineNuxtConfig({
     NitroConfig['routeRules']
   > as unknown as NuxtConfig['routeRules'],
   css: [
-    '@fortawesome/fontawesome-svg-core/styles.css',
     '~/assets/tailwindCSS/main.css',
     '~/assets/style/global-style.scss',
     '~/assets/style/media.scss',

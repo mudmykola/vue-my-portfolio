@@ -1,9 +1,9 @@
 import { ref } from 'vue';
-import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
+import { Moon, Sun } from '@/utils/icons.js';
 
 export const currentTime = ref('');
 export const currentDate = ref('');
-export const dayNightIcon = ref(faSun);
+export const dayNightIcon = ref(Sun);
 
 export const updateClock = () => {
   const now = new Date();
@@ -27,7 +27,7 @@ export const updateClock = () => {
   currentDate.value = `${dayOfWeek} ${date}`;
 
   const isNight = now.getHours() >= 18 || now.getHours() < 6;
-  dayNightIcon.value = isNight ? faMoon : faSun;
+  dayNightIcon.value = isNight ? Moon : Sun;
 };
 
 updateClock();

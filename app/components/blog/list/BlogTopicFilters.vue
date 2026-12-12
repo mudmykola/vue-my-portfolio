@@ -7,11 +7,7 @@ import {
   ref,
   watch,
 } from 'vue';
-import {
-  faChevronDown,
-  faRotateLeft,
-  faTags,
-} from '@fortawesome/free-solid-svg-icons';
+import { ChevronDown, RotateLeft, Tags } from '@/utils/icons.js';
 import { topicPostCount } from '@/utils/blogSearch.js';
 import { topicToneClass } from '@/utils/blogPresentation.js';
 import BlogTopicMenu from './BlogTopicMenu.vue';
@@ -202,12 +198,12 @@ onBeforeUnmount(() => {
       aria-controls="blog-topic-menu"
       @click="isTopicMenuOpen ? closeMenu() : openMenu()"
     >
-      <font-awesome-icon :icon="faTags" aria-hidden="true" />
+      <AppIcon :icon="Tags" aria-hidden="true" />
       <span>All topics · {{ topicCount }}</span>
-      <font-awesome-icon
+      <AppIcon
         class="blog-category__chevron"
         :class="{ 'blog-category__chevron--open': isTopicMenuOpen }"
-        :icon="faChevronDown"
+        :icon="ChevronDown"
         aria-hidden="true"
       />
     </button>
@@ -235,7 +231,7 @@ onBeforeUnmount(() => {
         emit('reset');
       "
     >
-      <font-awesome-icon :icon="faRotateLeft" aria-hidden="true" />
+      <AppIcon :icon="RotateLeft" aria-hidden="true" />
       Reset
     </button>
   </nav>

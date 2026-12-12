@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 const props = defineProps({
   badge: {
@@ -24,7 +23,7 @@ const props = defineProps({
     default: '',
   },
   icon: {
-    type: Object,
+    type: [Object, Function],
     default: null,
   },
   headingTag: {
@@ -51,7 +50,7 @@ const titleBeforeAccent = computed(() => {
 <template>
   <header class="about-section-head">
     <span v-if="props.badge" class="page-badge">
-      <font-awesome-icon v-if="props.icon" :icon="props.icon" />
+      <AppIcon v-if="props.icon" :icon="props.icon" />
       {{ props.badge }}
     </span>
 

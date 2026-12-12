@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import PageSectionHeader from '@/components/shared/PageSectionHeader.vue';
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { ChevronDown } from '@/utils/icons.js';
 import { useResumeExperienceMeasurement } from '@/composables/resume/useResumeExperienceMeasurement.js';
 
 const props = defineProps({
@@ -101,7 +101,7 @@ const { expanded, visibleEntries, showToggle, toggleExpanded } =
       {{
         expanded ? 'Show latest 2 roles' : `Show all ${entries.length} roles`
       }}
-      <font-awesome-icon :icon="faChevronDown" aria-hidden="true" />
+      <AppIcon :icon="ChevronDown" aria-hidden="true" />
     </button>
   </section>
 </template>
