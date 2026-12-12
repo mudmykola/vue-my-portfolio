@@ -6,6 +6,7 @@ import {
   faInstagram,
   faLinkedin,
 } from '@fortawesome/free-brands-svg-icons';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { useAudioStore } from '@/stores/switchingSound.js';
 import { firstName, lastName, menuItems } from './navigationData.js';
 import { useSiteContent } from '@/composables/useSiteContent.js';
@@ -84,6 +85,16 @@ onMounted(() => {
         <font-awesome-icon :icon="social.icon" aria-hidden="true" />
       </a>
     </div>
+
+    <NuxtLink
+      class="mobile-header-contact"
+      to="/contact"
+      :aria-current="isCurrentRoute('/contact') ? 'page' : undefined"
+      @click="playNavSound"
+    >
+      <font-awesome-icon :icon="faEnvelope" aria-hidden="true" />
+      <span>Contact</span>
+    </NuxtLink>
   </div>
 </template>
 
