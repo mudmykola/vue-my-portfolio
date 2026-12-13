@@ -1002,6 +1002,10 @@
   display: none;
 }
 
+.blog-skeleton--link {
+  display: none;
+}
+
 .blog-loading__row {
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
@@ -1279,11 +1283,33 @@
   }
 
   .blog-skeleton--number {
-    height: 80px;
+    width: 5.5rem;
+    height: 2.5rem;
+  }
+
+  .blog-loading__copy {
+    gap: 0.7rem;
   }
 
   .blog-skeleton--title {
-    height: 66px;
+    height: 3.5rem;
+  }
+
+  .blog-skeleton--excerpt {
+    height: 3.9rem;
+  }
+
+  .blog-skeleton--link {
+    display: block;
+    width: 8rem;
+    height: 44px;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 360px) {
+    .blog-loading__copy .blog-skeleton--meta {
+      height: 2rem;
+    }
   }
 
   .blog-loading__row .blog-skeleton--row-copy {

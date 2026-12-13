@@ -93,6 +93,7 @@ defineProps({
         v-if="post?.image"
         class="blog-skeleton blog-skeleton--image"
       ></span>
+      <span class="blog-skeleton blog-skeleton--link"></span>
     </div>
   </section>
 </template>
