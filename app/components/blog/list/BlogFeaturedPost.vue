@@ -59,6 +59,15 @@ defineProps({
         </router-link>
       </h2>
       <p class="blog-featured__excerpt">{{ getExcerpt(post) }}</p>
+      <div v-if="post.image" class="blog-featured__image-wrap">
+        <img
+          class="blog-featured__image"
+          :src="post.image"
+          :alt="post.imageAlt || post.title"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <router-link
         :to="getArticleHref(post, currentPage, returnContext)"
         class="blog-read-link"
@@ -80,6 +89,11 @@ defineProps({
       <span class="blog-skeleton blog-skeleton--meta"></span>
       <span class="blog-skeleton blog-skeleton--title"></span>
       <span class="blog-skeleton blog-skeleton--excerpt"></span>
+      <span
+        v-if="post?.image"
+        class="blog-skeleton blog-skeleton--image"
+      ></span>
+      <span class="blog-skeleton blog-skeleton--link"></span>
     </div>
   </section>
 </template>
