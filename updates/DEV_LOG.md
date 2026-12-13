@@ -2118,3 +2118,12 @@
 - Module/routes: Shared icon component, all routes
 - Issue reference: GitHub `#250`
 - Validation: `nuxt prepare` generated a single `AppIcon` auto-import pointing to the shared file; scoped Prettier check and full Nuxt Cloudflare production build passed. GitNexus could not resolve the old component file (`UNKNOWN`); direct text search confirmed its existing call sites. No browser run; the production build verifies template compilation.
+
+## 2026-12-13 15:40 EET — Refine the featured article on mobile
+
+- Type: Improvement
+- Title: Make the featured Blog article more compact and readable on mobile
+- Summary: Reduced the featured index, tightened the metadata and title rhythm, limited the excerpt to three lines, and kept the article link at a 44px touch target. Added an optional, uncropped 16:9 article image on mobile and a matching loading placeholder; desktop layout remains unchanged.
+- Module/routes: Blog featured article, `/blog` on mobile
+- Issue reference: GitHub `#254`
+- Validation: `pnpm verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); scoped Prettier passed. Browser verified at 320px and 390px with no horizontal overflow; the article link is 44px high. Desktop CSS remains on its existing grid. The currently featured Shopify article has no image, so the optional preview is visible only when the article data includes one. GitNexus reported LOW risk for the Blog page caller.
