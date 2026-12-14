@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-14 23:26 EET — Add a searchable mobile topic sheet to Blog
+
+- Type: Improvement
+- Title: Make Blog filters compact and usable on mobile
+- Summary: On mobile, the search uses the first full-width row and topic selection shares the next row with sorting. All topics open in a searchable bottom sheet with per-topic post counts, an All topics count, active-filter clearing, Escape/backdrop dismissal, focus trapping/restoration and page scroll locking. Desktop chips and the existing topic popover remain in place.
+- Module/routes: Blog toolbar and topic filters, `/blog` (mobile)
+- Issue reference: GitHub #275
+- Validation: `npm run verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); `npx playwright test e2e/blog.spec.js` passed 14/14 in Chromium and Firefox, including 320/390px layouts, search-only reset, focus wrapping, Escape/backdrop, and reduced motion. Changed-file Prettier and `git diff --check` passed. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-14 16:13 EET — Group About social links on mobile
 
 - Type: Improvement

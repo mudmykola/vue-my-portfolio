@@ -15,6 +15,7 @@ import BlogTopicMenu from './BlogTopicMenu.vue';
 const props = defineProps({
   categories: { type: Array, default: () => [] },
   topicCounts: { type: Map, default: () => new Map() },
+  allPostCount: { type: Number, default: 0 },
   selectedCategory: { type: String, default: '' },
   searchQuery: { type: String, default: '' },
   isTopicMenuOpen: { type: Boolean, default: false },
@@ -31,7 +32,11 @@ const topicOverflowButton = ref(null);
 const topicMeasureRow = ref(null);
 const topicMenu = ref(null);
 const topicSearchQuery = ref('');
+const isMobileViewport = ref(false);
 const visibleTopicCount = ref(3);
+let viewportMediaQuery;
+let previousBodyOverflow = '';
+let previousDocumentOverflow = '';
 
 const topicCount = computed(() => props.categories.length);
 const topicPostCountFor = (topic) => topicPostCount(topic, props.topicCounts);
@@ -90,25 +95,91 @@ const measureVisibleTopicCount = async () => {
 };
 
 const openMenu = async () => {
+  if (props.isTopicMenuOpen) return;
+  if (isMobileViewport.value) lockPageScroll();
   emit('update:isTopicMenuOpen', true);
   await nextTick();
   topicMenu.value?.focusSearch();
 };
 
-const closeMenu = (restoreFocus = false) => {
+const lockPageScroll = () => {
+  previousBodyOverflow = document.body.style.overflow;
+  previousDocumentOverflow = document.documentElement.style.overflow;
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+};
+
+const restorePageScroll = () => {
+  document.body.style.overflow = previousBodyOverflow;
+  document.documentElement.style.overflow = previousDocumentOverflow;
+};
+
+const closeMenu = async (restoreFocus = false) => {
+  if (!props.isTopicMenuOpen) return;
   emit('update:isTopicMenuOpen', false);
   topicSearchQuery.value = '';
-  if (restoreFocus) nextTick(() => topicOverflowButton.value?.focus());
+  if (isMobileViewport.value) restorePageScroll();
+  if (restoreFocus) {
+    await nextTick();
+    topicOverflowButton.value?.focus();
+  }
 };
 
 const handleOutsidePointer = (event) => {
-  if (!topicFilterRow.value?.contains(event.target)) closeMenu();
+  if (
+    isMobileViewport.value ||
+    topicFilterRow.value?.contains(event.target) ||
+    topicMenu.value?.$el?.contains(event.target)
+  ) {
+    return;
+  }
+  closeMenu();
 };
 
 const handleEscape = () => closeMenu(true);
 const selectCategory = (category) => {
   emit('select-category', category);
   closeMenu(true);
+};
+
+const handleReset = () => {
+  emit('reset');
+  closeMenu(true);
+};
+
+const trapMenuFocus = (event) => {
+  if (event.key !== 'Tab' || !isMobileViewport.value || !topicMenu.value?.$el)
+    return;
+
+  const focusable = [
+    ...topicMenu.value.$el.querySelectorAll(
+      'button:not([disabled]), input:not([disabled])'
+    ),
+  ].filter((element) => element.getClientRects().length);
+  const first = focusable[0];
+  const last = focusable.at(-1);
+  if (!first || !last) return;
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+};
+
+const closeMenuOnDesktop = (event) => {
+  isMobileViewport.value = !event.matches;
+  if (props.isTopicMenuOpen) {
+    if (event.matches) {
+      restorePageScroll();
+      emit('update:isTopicMenuOpen', false);
+    } else {
+      lockPageScroll();
+    }
+  }
+  measureVisibleTopicCount();
 };
 
 let topicResizeObserver;
@@ -125,23 +196,33 @@ watch(
 watch(
   () => props.isTopicMenuOpen,
   (isOpen) => {
-    if (!isOpen) topicSearchQuery.value = '';
+    if (!isOpen) {
+      topicSearchQuery.value = '';
+      if (isMobileViewport.value) restorePageScroll();
+    }
   }
 );
 
 onMounted(() => {
   isMounted = true;
+  viewportMediaQuery = window.matchMedia('(min-width: 641px)');
+  isMobileViewport.value = !viewportMediaQuery.matches;
+  viewportMediaQuery.addEventListener('change', closeMenuOnDesktop);
   if (typeof ResizeObserver !== 'undefined' && topicFilterRow.value) {
     topicResizeObserver = new ResizeObserver(measureVisibleTopicCount);
     topicResizeObserver.observe(topicFilterRow.value);
   }
   measureVisibleTopicCount();
   document.addEventListener('pointerdown', handleOutsidePointer);
+  document.addEventListener('keydown', trapMenuFocus);
 });
 
 onBeforeUnmount(() => {
   topicResizeObserver?.disconnect();
   document.removeEventListener('pointerdown', handleOutsidePointer);
+  document.removeEventListener('keydown', trapMenuFocus);
+  viewportMediaQuery?.removeEventListener('change', closeMenuOnDesktop);
+  if (props.isTopicMenuOpen && isMobileViewport.value) restorePageScroll();
 });
 </script>
 
@@ -194,12 +275,24 @@ onBeforeUnmount(() => {
       type="button"
       class="blog-category blog-category--overflow"
       :aria-expanded="isTopicMenuOpen"
-      :aria-label="`Show all ${topicCount} topics`"
+      :aria-label="
+        selectedCategory
+          ? `Filter topics, selected ${selectedCategory}`
+          : `Show all ${topicCount} topics`
+      "
+      :aria-haspopup="isMobileViewport ? 'dialog' : undefined"
       aria-controls="blog-topic-menu"
+      :class="{ 'blog-category--overflow-active': selectedCategory }"
       @click="isTopicMenuOpen ? closeMenu() : openMenu()"
     >
       <AppIcon :icon="Tags" aria-hidden="true" />
-      <span>All topics · {{ topicCount }}</span>
+      <span class="blog-category--overflow__label">
+        {{ selectedCategory || 'All topics' }}
+      </span>
+      <span class="blog-category--overflow__desktop-label">
+        All topics · {{ topicCount }}
+      </span>
+      <span class="blog-category--overflow__count">{{ topicCount }}</span>
       <AppIcon
         class="blog-category__chevron"
         :class="{ 'blog-category__chevron--open': isTopicMenuOpen }"
@@ -209,27 +302,61 @@ onBeforeUnmount(() => {
     </button>
 
     <BlogTopicMenu
-      v-if="isTopicMenuOpen"
+      v-if="isTopicMenuOpen && !isMobileViewport"
       ref="topicMenu"
       :categories="popularCategories"
       :topic-count="topicCount"
       :topic-counts="topicCounts"
+      :all-post-count="allPostCount"
+      :has-active-filters="Boolean(selectedCategory || searchQuery)"
       :selected-category="selectedCategory"
       :search-query="topicSearchQuery"
       :topic-tone-class="topicToneClass"
       @update:search-query="topicSearchQuery = $event"
       @select="selectCategory"
+      @reset="handleReset"
       @escape="handleEscape"
     />
+
+    <Teleport to="body">
+      <Transition name="blog-topic-sheet">
+        <div
+          v-if="isTopicMenuOpen && isMobileViewport"
+          class="blog-topic-sheet"
+          @click.self="closeMenu(true)"
+        >
+          <button
+            type="button"
+            class="blog-topic-sheet__backdrop"
+            aria-label="Close topic filters"
+            @click="closeMenu(true)"
+          />
+          <BlogTopicMenu
+            ref="topicMenu"
+            :categories="popularCategories"
+            :topic-count="topicCount"
+            :topic-counts="topicCounts"
+            :all-post-count="allPostCount"
+            :has-active-filters="Boolean(selectedCategory || searchQuery)"
+            :selected-category="selectedCategory"
+            :search-query="topicSearchQuery"
+            :topic-tone-class="topicToneClass"
+            :is-modal="true"
+            @update:search-query="topicSearchQuery = $event"
+            @select="selectCategory"
+            @reset="handleReset"
+            @close="closeMenu(true)"
+            @escape="handleEscape"
+          />
+        </div>
+      </Transition>
+    </Teleport>
 
     <button
       v-if="selectedCategory || searchQuery"
       type="button"
       class="blog-category blog-category--reset"
-      @click="
-        closeMenu();
-        emit('reset');
-      "
+      @click="handleReset"
     >
       <AppIcon :icon="RotateLeft" aria-hidden="true" />
       Reset

@@ -5,6 +5,152 @@ test.beforeEach(async ({ page }) => {
   await blockExternalRequests(page);
 });
 
+test('uses an accessible topic sheet on narrow Blog layouts', async ({
+  page,
+}) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/blog');
+
+    const search = page.getByRole('combobox', {
+      name: 'Search articles and topics',
+    });
+    const sort = page.getByRole('combobox', { name: 'Sort articles' });
+    const topicTrigger = page.locator('.blog-category--overflow');
+    await expect(search).toBeVisible();
+    await expect(sort).toBeVisible();
+    await expect(topicTrigger).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const searchBox = await page.locator('.blog-search-control').boundingBox();
+    expect(searchBox.width).toBeGreaterThan(width - 50);
+    await expect
+      .poll(async () => {
+        const [currentSortBox, currentTopicBox] = await Promise.all([
+          page.locator('.blog-sort').boundingBox(),
+          topicTrigger.boundingBox(),
+        ]);
+        const sortCenter = currentSortBox.y + currentSortBox.height / 2;
+        const topicCenter = currentTopicBox.y + currentTopicBox.height / 2;
+        return Math.abs(sortCenter - topicCenter);
+      })
+      .toBeLessThan(2);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      )
+    ).toBeLessThanOrEqual(0);
+
+    await topicTrigger.click();
+    const sheet = page.getByRole('dialog', { name: 'All topics' });
+    await expect(sheet).toBeVisible();
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    await expect(
+      sheet.getByRole('button', { name: /All topics\s+\d+/ })
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole('button', { name: /Shopify\s+\d+/ })
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole('searchbox', { name: 'Search topics' })
+    ).toBeFocused();
+    const topicSearch = sheet.getByRole('searchbox', { name: 'Search topics' });
+    await topicSearch.fill('Shopify');
+    await expect(
+      sheet.getByRole('button', { name: /Shopify\s+\d+/ })
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole('button', { name: /Cloudflare\s+\d+/ })
+    ).toHaveCount(0);
+    await topicSearch.fill('');
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(
+      sheet.getByRole('button', { name: 'Close topic filters' })
+    ).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+    await expect(topicTrigger).toBeFocused();
+
+    await topicTrigger.click();
+    const reopenedSheet = page.getByRole('dialog', { name: 'All topics' });
+    const shopifyTopic = reopenedSheet.getByRole('button', {
+      name: /Shopify\s+\d+/,
+    });
+    await shopifyTopic.click();
+    await expect(reopenedSheet).toBeHidden();
+    await expect(page.getByRole('status')).toContainText('posts found');
+
+    await topicTrigger.click();
+    const filteredSheet = page.getByRole('dialog', { name: 'All topics' });
+    await expect(
+      filteredSheet.getByRole('button', { name: /Shopify\s+\d+/ })
+    ).toHaveAttribute('aria-pressed', 'true');
+    const clearFilters = filteredSheet.getByRole('button', {
+      name: 'Clear filters',
+    });
+    await clearFilters.focus();
+    await page.keyboard.press('Tab');
+    await expect(
+      filteredSheet.getByRole('button', { name: 'Close topic filters' })
+    ).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(clearFilters).toBeFocused();
+    await clearFilters.click();
+    await expect(filteredSheet).toBeHidden();
+    await expect(page.getByRole('status')).toContainText('posts found');
+
+    await topicTrigger.click();
+    await page
+      .locator('.blog-topic-sheet__backdrop')
+      .click({ position: { x: 4, y: 4 } });
+    await expect(page.getByRole('dialog', { name: 'All topics' })).toBeHidden();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  }
+});
+
+test('clears a search-only filter from the mobile topic sheet', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/blog?q=container+units');
+
+  const search = page.getByRole('combobox', {
+    name: 'Search articles and topics',
+  });
+  await expect(search).toHaveValue('container units');
+
+  await page.locator('.blog-category--overflow').click();
+  const sheet = page.getByRole('dialog', { name: 'All topics' });
+  const clearFilters = sheet.getByRole('button', { name: 'Clear filters' });
+  await expect(clearFilters).toBeEnabled();
+  await clearFilters.click();
+
+  await expect(sheet).toBeHidden();
+  await expect(search).toHaveValue('');
+  await expect(page.getByRole('status')).toContainText('posts found');
+});
+
+test('respects reduced motion when opening the mobile topic sheet', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/blog');
+
+  await page.locator('.blog-category--overflow').click();
+  const sheet = page.getByRole('dialog', { name: 'All topics' });
+  await expect(sheet).toBeVisible();
+
+  const activeAnimations = await page
+    .locator('.blog-topic-sheet')
+    .evaluate((container) => {
+      const panel = container.querySelector('.blog-topic-menu');
+      return [...container.getAnimations(), ...panel.getAnimations()].length;
+    });
+  expect(activeAnimations).toBe(0);
+});
+
 test('keeps page two stable after reload and returns from an article', async ({
   page,
 }) => {
