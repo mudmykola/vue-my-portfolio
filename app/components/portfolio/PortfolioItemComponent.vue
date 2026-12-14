@@ -1,7 +1,15 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue';
 import PortfolioProjectModal from './PortfolioProjectModal.vue';
 import AppPagination from '../shared/AppPagination.vue';
+import { Check, ChevronDown, Tags, Xmark } from '@/utils/icons.js';
 
 const props = defineProps({
   projects: {
@@ -26,6 +34,13 @@ const activeFilter = ref('All');
 const currentPage = ref(1);
 const pageSize = 6;
 const projectModal = ref(null);
+const mobileFilterTrigger = ref(null);
+const mobileFilterSheet = ref(null);
+const mobileFilterCloseButton = ref(null);
+const isMobileFilterOpen = ref(false);
+let previousBodyOverflow = '';
+let previousDocumentOverflow = '';
+let desktopMediaQuery = null;
 
 const filters = computed(() => [
   'All',
@@ -39,6 +54,17 @@ const filteredProjects = computed(() => {
   );
 });
 
+const filterOptions = computed(() =>
+  filters.value.map((filter) => ({
+    label: filter,
+    count:
+      filter === 'All'
+        ? props.projects.length
+        : props.projects.filter((project) => project.category === filter)
+            .length,
+  }))
+);
+
 const totalPages = computed(() =>
   Math.ceil(filteredProjects.value.length / pageSize)
 );
@@ -51,6 +77,79 @@ const selectFilter = (filter) => {
   activeFilter.value = filter;
   currentPage.value = 1;
 };
+
+const lockPageScroll = () => {
+  previousBodyOverflow = document.body.style.overflow;
+  previousDocumentOverflow = document.documentElement.style.overflow;
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
+};
+
+const restorePageScroll = () => {
+  document.body.style.overflow = previousBodyOverflow;
+  document.documentElement.style.overflow = previousDocumentOverflow;
+};
+
+const openMobileFilter = async () => {
+  if (isMobileFilterOpen.value) return;
+
+  lockPageScroll();
+  isMobileFilterOpen.value = true;
+  await nextTick();
+  mobileFilterCloseButton.value?.focus();
+};
+
+const closeMobileFilter = async (restoreFocus = true) => {
+  if (!isMobileFilterOpen.value) return;
+
+  isMobileFilterOpen.value = false;
+  restorePageScroll();
+  if (!restoreFocus) return;
+
+  await nextTick();
+  mobileFilterTrigger.value?.focus();
+};
+
+const selectMobileFilter = async (filter) => {
+  selectFilter(filter);
+  await closeMobileFilter();
+};
+
+const trapMobileFilterFocus = (event) => {
+  if (event.key !== 'Tab' || !mobileFilterSheet.value) return;
+
+  const focusable = [
+    ...mobileFilterSheet.value.querySelectorAll(
+      'button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ),
+  ].filter((element) => element.getClientRects().length);
+  const first = focusable[0];
+  const last = focusable.at(-1);
+
+  if (!first || !last) return;
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+};
+
+const closeMobileFilterOnDesktop = (event) => {
+  if (event.matches && isMobileFilterOpen.value) closeMobileFilter(false);
+};
+
+onMounted(() => {
+  desktopMediaQuery = window.matchMedia('(min-width: 641px)');
+  desktopMediaQuery.addEventListener('change', closeMobileFilterOnDesktop);
+});
+
+onBeforeUnmount(() => {
+  desktopMediaQuery?.removeEventListener('change', closeMobileFilterOnDesktop);
+  if (isMobileFilterOpen.value) restorePageScroll();
+});
 
 watch(totalPages, (pages) => {
   if (currentPage.value > pages) currentPage.value = Math.max(1, pages);
@@ -223,6 +322,25 @@ const showModal = (project, event) => {
             {{ filter }}
           </button>
         </div>
+        <button
+          ref="mobileFilterTrigger"
+          class="portfolio-filter-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          :aria-expanded="isMobileFilterOpen"
+          :aria-controls="
+            isMobileFilterOpen ? 'portfolio-filter-sheet' : undefined
+          "
+          :aria-label="`Filter projects: ${activeFilter}`"
+          @click="openMobileFilter"
+        >
+          <AppIcon :icon="Tags" aria-hidden="true" />
+          <span class="portfolio-filter-trigger__label">Filter</span>
+          <span class="portfolio-filter-trigger__value">{{
+            activeFilter
+          }}</span>
+          <AppIcon :icon="ChevronDown" aria-hidden="true" />
+        </button>
         <span class="portfolio-toolbar__count" aria-live="polite">
           {{ filteredProjects.length }}
           {{ filteredProjects.length === 1 ? 'project' : 'projects' }}
@@ -323,6 +441,80 @@ const showModal = (project, event) => {
     </template>
 
     <PortfolioProjectModal ref="projectModal" :image-base="imageBase" />
+
+    <Teleport to="body">
+      <Transition name="portfolio-filter-sheet">
+        <div
+          v-if="isMobileFilterOpen"
+          class="portfolio-filter-sheet"
+          @click.self="closeMobileFilter"
+        >
+          <div
+            class="portfolio-filter-sheet__backdrop"
+            aria-hidden="true"
+            @click="closeMobileFilter"
+          />
+          <section
+            id="portfolio-filter-sheet"
+            ref="mobileFilterSheet"
+            class="portfolio-filter-sheet__panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="portfolio-filter-sheet-title"
+            tabindex="-1"
+            @keydown.esc.stop.prevent="closeMobileFilter"
+            @keydown.tab="trapMobileFilterFocus"
+          >
+            <div class="portfolio-filter-sheet__header">
+              <div>
+                <p class="portfolio-filter-sheet__eyebrow">PROJECT TYPE</p>
+                <h2 id="portfolio-filter-sheet-title">Filter projects</h2>
+              </div>
+              <button
+                ref="mobileFilterCloseButton"
+                class="portfolio-filter-sheet__close"
+                type="button"
+                aria-label="Close project filters"
+                @click="closeMobileFilter"
+              >
+                <AppIcon :icon="Xmark" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div
+              class="portfolio-filter-sheet__options"
+              role="group"
+              aria-label="Project categories"
+            >
+              <button
+                v-for="option in filterOptions"
+                :key="option.label"
+                class="portfolio-filter-sheet__option"
+                :class="{
+                  'portfolio-filter-sheet__option--active':
+                    activeFilter === option.label,
+                }"
+                type="button"
+                :aria-pressed="activeFilter === option.label"
+                @click="selectMobileFilter(option.label)"
+              >
+                <span class="portfolio-filter-sheet__option-label">
+                  {{ option.label }}
+                </span>
+                <span class="portfolio-filter-sheet__option-meta">
+                  <span>{{ option.count }}</span>
+                  <AppIcon
+                    v-if="activeFilter === option.label"
+                    :icon="Check"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
