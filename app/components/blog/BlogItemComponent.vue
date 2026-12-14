@@ -162,6 +162,11 @@ const resetFilters = () => {
   sortBy.value = 'date';
 };
 
+const clearSearchAndTopic = () => {
+  selectedCategory.value = '';
+  searchQuery.value = '';
+};
+
 const submitSearch = () => {
   selectedCategory.value = '';
 };
@@ -176,25 +181,26 @@ const openArticle = (post) =>
   <section class="blog-shell" aria-labelledby="blog-title">
     <header class="blog-intro">
       <div class="blog-intro__copy">
-        <p class="blog-eyebrow">Insights</p>
+        <div class="blog-intro__eyebrow-row">
+          <p class="blog-eyebrow">Insights</p>
+          <div class="blog-stats" role="group" aria-label="Blog statistics">
+            <div class="blog-stats__item">
+              <strong>{{ totalPostCount || '—' }}</strong>
+              <span>posts</span>
+            </div>
+            <span class="blog-stats__divider" aria-hidden="true">/</span>
+            <div class="blog-stats__item">
+              <strong>{{
+                topicCount ? String(topicCount).padStart(2, '0') : '—'
+              }}</strong>
+              <span>topics</span>
+            </div>
+          </div>
+        </div>
         <h1 id="blog-title">What’s New in Technology</h1>
         <p class="blog-intro__subtitle">
           A roundup of news, updates, and practical insights.
         </p>
-      </div>
-
-      <div class="blog-stats" role="group" aria-label="Blog statistics">
-        <div class="blog-stats__item">
-          <strong>{{ totalPostCount || '—' }}</strong>
-          <span>posts</span>
-        </div>
-        <span class="blog-stats__divider" aria-hidden="true">/</span>
-        <div class="blog-stats__item">
-          <strong>{{
-            topicCount ? String(topicCount).padStart(2, '0') : '—'
-          }}</strong>
-          <span>topics</span>
-        </div>
       </div>
     </header>
 
@@ -226,14 +232,25 @@ const openArticle = (post) =>
       @select-article="openArticle"
       @submit-search="submitSearch"
       @reset-filters="resetFilters"
+      @clear-filters="clearSearchAndTopic"
     />
 
-    <p class="blog-results" role="status" aria-live="polite">
-      <template v-if="loading">Loading articles…</template>
-      <template v-else>
-        {{ filteredCount }} {{ filteredCount === 1 ? 'post' : 'posts' }} found
-      </template>
-    </p>
+    <div class="blog-results-row">
+      <p class="blog-results" role="status" aria-live="polite">
+        <template v-if="loading">Loading articles…</template>
+        <template v-else>
+          {{ filteredCount }} {{ filteredCount === 1 ? 'post' : 'posts' }} found
+        </template>
+      </p>
+      <button
+        v-if="selectedCategory || searchQuery"
+        type="button"
+        class="blog-results-clear"
+        @click="clearSearchAndTopic"
+      >
+        Clear filters
+      </button>
+    </div>
 
     <BlogPostList
       :posts="remainingPosts"
