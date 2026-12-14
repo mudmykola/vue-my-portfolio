@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-14 16:13 EET — Group About social links on mobile
+
+- Type: Improvement
+- Title: Separate About contact details from social links on mobile
+- Summary: Keep contacts in a single column through 519px; from 520px to 640px, show location across both columns and place email and phone side by side. Give the separate social row a small label and subtle ghost buttons with 44px targets. Desktop styles remain unchanged.
+- Module/routes: About profile, `/about` (mobile)
+- Issue reference: GitHub #256
+- Validation: `npm run verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); Prettier and `git diff --check` passed. Browser checks at 320, 390, 519, 520, 560, 640, 641, 768 and 1440px confirmed the one-to-two-column transition, full-width location, labeled social row, 44px mobile targets, unchanged desktop layout and no horizontal overflow. Reduced-motion CSS remains active. Independent UI/UX review passed.
+
 ## 2026-12-12 21:39 EET — Reduce the hero-copy minimum on short phones
 
 - Type: Improvement
