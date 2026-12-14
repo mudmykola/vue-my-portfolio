@@ -2137,6 +2137,15 @@
 - Issue reference: GitHub `#254`
 - Validation: `pnpm verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); scoped Prettier and `git diff --check` passed. Browser checked at 320, 390, 768, 1024 and 1440px with no horizontal overflow; keyboard focus is visible and reduced-motion preferences remove skeleton shimmer and arrow movement. At 320px the loaded card and text-only skeleton measure 318px and 319px high; at 390px they measure 298px and 303px. CTA and skeleton target are 44px high. The current featured Shopify article has no image, so the optional preview remains conditional. GitNexus reported LOW risk for the Blog page caller.
 
+## 2026-12-14 22:42 EET — Compact mobile Portfolio filters
+
+- Type: Improvement
+- Title: Replace mobile portfolio filter chips with a counted category sheet
+- Summary: At widths up to 640px, show a compact single-row filter control and result count. The sheet lists All and every project category with counts, supports selection, Escape, backdrop and close-button dismissal, traps focus, restores scroll and focus, and respects reduced motion. Desktop filter chips remain unchanged.
+- Module/routes: Portfolio filters, `/portfolio` on mobile
+- Issue reference: GitHub `#273`
+- Validation: `npm run verify` passed (72 unit tests, Nuxt typecheck and Cloudflare production build); all 20 Playwright E2E tests passed in Chromium and Firefox. The mobile regression covers 320px and 390px, page-two filtering/reset, displayed count, focus/scroll restoration, and all dismissal paths. Prettier and `git diff --check` passed. GitNexus detected 4 changed files and 13 symbols; its two affected flows are existing project-image URL helpers. The production build still reports the existing inconsistent JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-14 — Reduce About client logos on mobile
 
 - Type: Improvement
