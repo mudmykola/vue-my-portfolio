@@ -36,6 +36,7 @@ const isTopicMenuOpen = ref(false);
       :posts="posts"
       :categories="categories"
       :topic-counts="topicCounts"
+      :all-post-count="posts.length"
       :selected-category="selectedCategory"
       :loading="loading"
       :error="error"
