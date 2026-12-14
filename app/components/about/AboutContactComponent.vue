@@ -55,7 +55,13 @@ const getHref = (label, value) => {
 <template>
   <aside class="about-contact">
     <ul class="about-contact-list" aria-label="Contact details">
-      <li v-for="info in displayedContacts" :key="info.label">
+      <li
+        v-for="info in displayedContacts"
+        :key="info.label"
+        :class="{
+          'about-contact-list__item--location': info.label === 'Location',
+        }"
+      >
         <AppIcon :icon="contactIcons[info.label]" aria-hidden="true" />
         <a
           v-if="getHref(info.label, info.value)"
@@ -67,19 +73,22 @@ const getHref = (label, value) => {
       </li>
     </ul>
 
-    <ul class="about-social-list" aria-label="Social profiles">
-      <li v-for="(link, name) in props.socialLinks" :key="name">
-        <a
-          :href="link"
-          :aria-label="`Visit Mykola on ${name}`"
-          :title="name"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <AppIcon :icon="socialIcons[name]" aria-hidden="true" />
-        </a>
-      </li>
-    </ul>
+    <div class="about-social">
+      <span class="about-social__label" aria-hidden="true">Social</span>
+      <ul class="about-social-list" aria-label="Social profiles">
+        <li v-for="(link, name) in props.socialLinks" :key="name">
+          <a
+            :href="link"
+            :aria-label="`Visit Mykola on ${name}`"
+            :title="name"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <AppIcon :icon="socialIcons[name]" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </div>
   </aside>
 </template>
 
