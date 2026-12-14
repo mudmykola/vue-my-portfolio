@@ -2181,3 +2181,12 @@
 - Module/routes: About clients, `/about`
 - Issue reference: GitHub `#258`
 - Validation: Playwright checks at 320, 390, 519, 520, 640, 768, 1024, and 1440px confirmed the existing 2/3/6-column layouts, reduced mobile dimensions, and no horizontal overflow. All six client images loaded at 390px; browser console had no errors or warnings. Scoped Prettier and `git diff --check` passed.
+
+## 2026-12-15 — Align Contact mobile gutters
+
+- Type: Improvement
+- Title: Match Contact page mobile spacing to the shared header gutter
+- Summary: Preserved the shared horizontal page padding below 640px while keeping the existing vertical spacing, aligning the Contact heading and form with the header content.
+- Module/routes: Contact page, `/contact` on mobile
+- Issue reference: GitHub `#281`
+- Validation: Browser geometry at 320, 390, 768, 1024, and 1440px confirmed the Contact heading/form align with the header content; the direct-contact block aligns at 390px. No horizontal overflow. Scoped Prettier and `git diff --check` passed. GitNexus compare found no indexed symbols in the SCSS/Dev Log hunks.
