@@ -2136,3 +2136,12 @@
 - Module/routes: Blog featured article, `/blog` on mobile
 - Issue reference: GitHub `#254`
 - Validation: `pnpm verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); scoped Prettier and `git diff --check` passed. Browser checked at 320, 390, 768, 1024 and 1440px with no horizontal overflow; keyboard focus is visible and reduced-motion preferences remove skeleton shimmer and arrow movement. At 320px the loaded card and text-only skeleton measure 318px and 319px high; at 390px they measure 298px and 303px. CTA and skeleton target are 44px high. The current featured Shopify article has no image, so the optional preview remains conditional. GitNexus reported LOW risk for the Blog page caller.
+
+## 2026-12-14 — Reduce About client logos on mobile
+
+- Type: Improvement
+- Title: Give the About client grid a more compact mobile scale
+- Summary: Reduced client logo size and row height below 640px while preserving the existing three-column tablet and two-column phone layouts. Desktop sizing, logo treatment, and assets are unchanged.
+- Module/routes: About clients, `/about`
+- Issue reference: GitHub `#258`
+- Validation: Playwright checks at 320, 390, 519, 520, 640, 768, 1024, and 1440px confirmed the existing 2/3/6-column layouts, reduced mobile dimensions, and no horizontal overflow. All six client images loaded at 390px; browser console had no errors or warnings. Scoped Prettier and `git diff --check` passed.
