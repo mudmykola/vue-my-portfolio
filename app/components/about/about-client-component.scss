@@ -44,9 +44,29 @@
   }
 }
 
+@media (max-width: 640px) {
+  .about-clients-grid li {
+    min-height: 56px;
+  }
+
+  .about-clients-grid img {
+    width: min(100%, 128px);
+    max-height: 38px;
+  }
+}
+
 @media (max-width: 420px) {
   .about-clients-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-clients-grid li {
+    min-height: 52px;
+  }
+
+  .about-clients-grid img {
+    width: min(100%, 120px);
+    max-height: 36px;
   }
 }
 
