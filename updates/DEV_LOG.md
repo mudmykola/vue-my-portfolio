@@ -9,6 +9,24 @@
 - Issue reference: GitHub #275
 - Validation: `npm run verify` passed (72 tests, Nuxt typecheck and Cloudflare production build); `npx playwright test e2e/blog.spec.js` passed 14/14 in Chromium and Firefox, including 320/390px layouts, search-only reset, focus wrapping, Escape/backdrop, and reduced motion. Changed-file Prettier and `git diff --check` passed. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
 
+## 2026-12-15 00:20 EET — Compact the Blog mobile toolbar
+
+- Type: Improvement
+- Title: Use a two-row mobile toolbar and a searchable topics sheet
+- Summary: Give search a full-width row, place topic and native sort controls side by side, and open all topics in a searchable bottom sheet above the fixed mobile tab bar. Add an All topics option with the total post count, keep per-topic post counts, lock background scrolling, trap and restore focus, and support Escape/backdrop dismissal. Add a mobile Clear filters action that keeps the selected sort. Desktop chips and the anchored topic menu remain unchanged.
+- Module/routes: Blog filters and topic menu, `/blog` (mobile)
+- Issue reference: GitHub #278
+- Validation: `pnpm typecheck`, `pnpm build`, Prettier and `git diff --check` passed. Browser inspection at 320, 390, 768, 1024 and 1440px found no horizontal overflow. Verified the mobile sheet sits above the tab bar, searches topics, filters Cloudflare to its single post, closes by Escape/backdrop with focus restoration, and Clear filters preserves Title sorting. Desktop topic chips and anchored popover remain visible. Automated tests were not run.
+
+## 2026-12-14 23:56 EET — Integrate Blog stats and featured index on mobile
+
+- Type: Improvement
+- Title: Move Blog counts beside the eyebrow and compact the featured index
+- Summary: Align post/topic counts with the Insights eyebrow on mobile and render the featured article number as a small metadata marker. Keep the desktop statistics rail and large featured index unchanged; match the mobile loading skeleton to the compact metadata layout.
+- Module/routes: Blog intro and featured article, `/blog` (mobile)
+- Issue reference: GitHub #277
+- Validation: `pnpm typecheck`, `pnpm build`, Prettier, and `git diff --check` passed. Browser layout inspection at 320, 390, 768, 1024, and 1440px showed no horizontal overflow; desktop statistics and index remain in their existing layout. Automated tests were not run. The build reports the existing inconsistent JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
 ## 2026-12-14 16:13 EET — Group About social links on mobile
 
 - Type: Improvement

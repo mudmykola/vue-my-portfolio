@@ -24,6 +24,7 @@ const emit = defineEmits([
   'select-article',
   'submit-search',
   'reset-filters',
+  'clear-filters',
 ]);
 
 const isTopicMenuOpen = ref(false);
@@ -48,7 +49,7 @@ const isTopicMenuOpen = ref(false);
     />
 
     <label class="blog-sort">
-      <span class="sr-only">Sort articles</span>
+      <span class="blog-sort__label" aria-hidden="true">Sort</span>
       <select
         :value="sortBy"
         aria-label="Sort articles"
@@ -64,6 +65,7 @@ const isTopicMenuOpen = ref(false);
 
     <BlogTopicFilters
       :categories="categories"
+      :total-post-count="posts.length"
       :topic-counts="topicCounts"
       :selected-category="selectedCategory"
       :search-query="modelValue"
@@ -71,6 +73,7 @@ const isTopicMenuOpen = ref(false);
       @update:is-topic-menu-open="isTopicMenuOpen = $event"
       @select-category="emit('select-category', $event)"
       @reset="emit('reset-filters')"
+      @clear-filters="emit('clear-filters')"
     />
   </div>
 </template>

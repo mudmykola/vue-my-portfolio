@@ -9,22 +9,42 @@ const props = defineProps({
   selectedCategory: { type: String, default: '' },
   searchQuery: { type: String, default: '' },
   topicCount: { type: Number, default: 0 },
-  allPostCount: { type: Number, default: 0 },
+  totalPostCount: { type: Number, default: 0 },
   hasActiveFilters: { type: Boolean, default: false },
   topicToneClass: { type: Function, required: true },
-  isModal: { type: Boolean, default: false },
+  mobile: { type: Boolean, default: false },
 });
 
 const emit = defineEmits([
   'select',
-  'reset',
   'escape',
   'close',
+  'clear-filters',
   'update:search-query',
 ]);
+const menuRoot = ref(null);
 const topicSearchInput = ref(null);
 const focusSearch = () => topicSearchInput.value?.focus();
 defineExpose({ focusSearch });
+
+const trapFocus = (event) => {
+  if (!props.mobile || event.key !== 'Tab') return;
+
+  const focusable = menuRoot.value?.querySelectorAll(
+    'button:not([disabled]), input:not([disabled])'
+  );
+  if (!focusable?.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+};
 
 const filteredCategories = computed(() => {
   const query = props.searchQuery.trim().toLocaleLowerCase();
@@ -36,24 +56,25 @@ const filteredCategories = computed(() => {
 
 <template>
   <section
+    ref="menuRoot"
     id="blog-topic-menu"
     class="blog-topic-menu"
-    :role="isModal ? 'dialog' : undefined"
-    :aria-modal="isModal ? 'true' : undefined"
-    :aria-labelledby="isModal ? 'blog-topic-menu-title' : undefined"
-    :aria-label="isModal ? undefined : 'All article topics'"
+    :role="mobile ? 'dialog' : undefined"
+    :aria-modal="mobile ? 'true' : undefined"
+    aria-labelledby="blog-topic-menu-title"
+    aria-label="All article topics"
     @keydown.esc.stop.prevent="emit('escape')"
+    @keydown="trapFocus"
   >
     <header class="blog-topic-menu__header">
-      <div>
-        <span v-if="isModal" class="blog-topic-menu__eyebrow">BLOG FILTER</span>
-        <h2 id="blog-topic-menu-title">All topics</h2>
+      <div class="blog-topic-menu__heading">
+        <span id="blog-topic-menu-title">All topics</span>
+        <span class="blog-topic-menu__count">
+          {{ String(topicCount).padStart(2, '0') }}
+        </span>
       </div>
-      <span class="blog-topic-menu__count">
-        {{ String(topicCount).padStart(2, '0') }}
-      </span>
       <button
-        v-if="isModal"
+        v-if="mobile"
         type="button"
         class="blog-topic-menu__close"
         aria-label="Close topic filters"
@@ -78,7 +99,6 @@ const filteredCategories = computed(() => {
 
     <div class="blog-topic-options" role="group" aria-label="Topics">
       <button
-        v-if="isModal"
         type="button"
         class="blog-topic-option blog-topic-option--all"
         :class="{ 'blog-topic-option--active': !selectedCategory }"
@@ -86,7 +106,7 @@ const filteredCategories = computed(() => {
         @click="emit('select', '')"
       >
         <span>All topics</span>
-        <span class="blog-topic-option__count">{{ allPostCount }}</span>
+        <span class="blog-topic-option__count">{{ totalPostCount }}</span>
       </button>
       <button
         v-for="category in filteredCategories"
@@ -113,18 +133,13 @@ const filteredCategories = computed(() => {
         No topics match this search.
       </p>
     </div>
-
-    <footer v-if="isModal" class="blog-topic-menu__footer">
-      <button
-        type="button"
-        class="blog-topic-menu__reset"
-        :disabled="!hasActiveFilters"
-        @click="emit('reset')"
-      >
-        <AppIcon :icon="Xmark" aria-hidden="true" />
-        Clear filters
-      </button>
-      <span>{{ topicCount }} topics</span>
-    </footer>
+    <button
+      v-if="mobile && hasActiveFilters"
+      type="button"
+      class="blog-topic-menu__clear"
+      @click="emit('clear-filters')"
+    >
+      Clear filters
+    </button>
   </section>
 </template>

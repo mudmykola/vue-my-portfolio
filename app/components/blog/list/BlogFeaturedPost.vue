@@ -30,6 +30,13 @@ defineProps({
 
     <div class="blog-featured__content">
       <div class="blog-story-meta">
+        <span class="blog-featured__mobile-index" aria-hidden="true">
+          <span class="blog-featured__mobile-index-number">{{
+            postNumber(0)
+          }}</span>
+          <span class="blog-featured__mobile-index-divider">/</span>
+          <span>Featured</span>
+        </span>
         <span
           class="blog-story-meta__category"
           :class="topicToneClass(primaryTopic(post))"
@@ -86,7 +93,10 @@ defineProps({
   >
     <span class="blog-skeleton blog-skeleton--number" aria-hidden="true"></span>
     <div class="blog-loading__copy" aria-hidden="true">
-      <span class="blog-skeleton blog-skeleton--meta"></span>
+      <div class="blog-loading__meta">
+        <span class="blog-skeleton blog-skeleton--mobile-index"></span>
+        <span class="blog-skeleton blog-skeleton--meta"></span>
+      </div>
       <span class="blog-skeleton blog-skeleton--title"></span>
       <span class="blog-skeleton blog-skeleton--excerpt"></span>
       <span
