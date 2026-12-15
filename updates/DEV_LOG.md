@@ -2190,3 +2190,12 @@
 - Module/routes: Contact page, `/contact` on mobile
 - Issue reference: GitHub `#281`
 - Validation: Browser geometry at 320, 390, 768, 1024, and 1440px confirmed the Contact heading/form align with the header content; the direct-contact block aligns at 390px. No horizontal overflow. Scoped Prettier and `git diff --check` passed. GitNexus compare found no indexed symbols in the SCSS/Dev Log hunks.
+
+## 2026-12-15 — Balance the Home mobile hero on short screens
+
+- Type: Improvement
+- Title: Keep Home hero content balanced above the mobile tab bar
+- Summary: On short mobile screens, keep the kicker, headline and description grouped near the top while pushing proof points and CTAs lower in the available hero space. Compress the copy rhythm and cue on very short screens so the cue stays 16–20px above the fixed tab bar. Taller phones retain the natural content layout, the About section spacing remains compact, and desktop layout is unchanged.
+- Module/routes: Home hero, `/` on mobile
+- Issue reference: GitHub `#283`
+- Validation: Playwright geometry at 320×568, 390×568, 320×640, 390×640 and 390×700 confirmed the cue is 16.7–16.8px above the fixed tab bar without overlap; screenshots at 320×568 and 390×640 confirmed readable copy and CTAs. At 390×844 the natural taller-screen layout remains in place. Checks at 640×900, 768×1024, 1024×768 and 1440×900 found no horizontal overflow; desktop layout is unchanged. Build retains the existing inconsistent JSON import-attributes warning from `server/utils/shopifyPortfolio.js`.

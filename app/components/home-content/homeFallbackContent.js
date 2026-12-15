@@ -4,6 +4,11 @@ export const fallbackHomeContent = {
     headlinePrimary: 'Thoughtful development',
     headlineAccent: 'for modern commerce.',
     kicker: 'VUE · NUXT · SHOPIFY',
+    mobileKicker: 'STOREFRONTS · WEB APPS',
+    mobileProofPoints: [
+      { value: '20+', label: 'Shopify stores' },
+      { value: '25k–50k', label: 'ASPX → Shopify · one store' },
+    ],
     description:
       'I help businesses turn complex commerce requirements into fast, reliable storefronts with Shopify, Vue, and Nuxt.',
     portfolioCtaLabel: 'See Portfolio',

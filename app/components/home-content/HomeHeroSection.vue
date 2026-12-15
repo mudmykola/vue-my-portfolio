@@ -232,22 +232,27 @@ onBeforeUnmount(() => {
     <div class="hero-shell">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker" aria-label="Primary technologies">
-            <span class="hero-kicker__index" aria-hidden="true">01</span>
-            <span class="hero-kicker__signal" aria-hidden="true"></span>
-            <span
-              v-for="(item, index) in heroKickerItems"
-              :key="item"
-              class="hero-kicker__item"
-            >
-              {{ item
-              }}<span
-                v-if="index < heroKickerItems.length - 1"
-                class="hero-kicker__separator"
-                aria-hidden="true"
+          <p class="hero-kicker">
+            <span class="hero-kicker__desktop">
+              <span class="hero-kicker__index" aria-hidden="true">01</span>
+              <span class="hero-kicker__signal" aria-hidden="true"></span>
+              <span
+                v-for="(item, index) in heroKickerItems"
+                :key="item"
+                class="hero-kicker__item"
               >
-                ·
+                {{ item
+                }}<span
+                  v-if="index < heroKickerItems.length - 1"
+                  class="hero-kicker__separator"
+                  aria-hidden="true"
+                >
+                  ·
+                </span>
               </span>
+            </span>
+            <span class="hero-kicker__mobile">
+              {{ hero.mobileKicker || 'STOREFRONTS · WEB APPS' }}
             </span>
           </p>
           <h1 class="hero-name">
@@ -257,6 +262,17 @@ onBeforeUnmount(() => {
             </span>
           </h1>
           <p class="hero-description">{{ hero.description }}</p>
+
+          <ul class="hero-proof" aria-label="Selected experience">
+            <li
+              v-for="point in hero.mobileProofPoints || []"
+              :key="point.value"
+              class="hero-proof__item"
+            >
+              <strong class="hero-proof__value">{{ point.value }}</strong>
+              <span class="hero-proof__label">{{ point.label }}</span>
+            </li>
+          </ul>
 
           <div class="hero-cta">
             <router-link class="app-btn app-btn--primary" to="/portfolio">
