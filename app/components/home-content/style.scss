@@ -270,7 +270,6 @@
 .hero-kicker {
   display: flex;
   align-items: center;
-  gap: 0.62rem;
   width: fit-content;
   min-height: 1.25rem;
   padding: 0.35rem 0.7rem 0.35rem 0;
@@ -278,6 +277,34 @@
   color: var(--color-text-secondary);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
+}
+
+.hero-kicker__desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+}
+
+.hero-kicker__mobile {
+  display: none;
+}
+
+.hero-proof {
+  display: none;
+}
+
+.hero-proof__value {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hero-proof__label {
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.3;
 }
 
 .hero-kicker__index {
