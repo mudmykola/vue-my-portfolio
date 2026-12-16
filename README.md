@@ -26,7 +26,7 @@ Personal portfolio and technical blog for **Mykola Mud, Front-End Engineer**. Th
 
 ## Run locally
 
-Requirements: **Node.js 20.19+** (or 22.12+) and npm.
+Requirements: **Node.js 22.12+** and npm.
 
 ```bash
 npm ci

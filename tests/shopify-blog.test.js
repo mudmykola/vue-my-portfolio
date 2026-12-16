@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { processBlogArticleContent } from '../app/utils/blogArticleContent.js';
 import {
   fallbackArticleByHandle,
   fetchShopifyBlogCatalog,
   getShopifyRequestHeaders,
   normalizeShopifyArticle,
+  sanitizeBlogArticleHtml,
   SHOPIFY_BLOG_CATALOG_MAX_PAGES,
   slugify,
 } from '../server/utils/shopifyBlog.js';
@@ -61,6 +63,81 @@ test('normalizes Shopify articles to the existing blog post contract', () => {
       source: 'shopify',
     }
   );
+});
+
+test('sanitizes article markup while preserving supported technical formatting', () => {
+  const article = normalizeShopifyArticle({
+    title: 'Safe article',
+    contentHtml:
+      '<h2 id="thenables">Thenables</h2>' +
+      '<p onclick="alert(1)"><strong>Useful</strong> <em>content</em> ' +
+      '<a href="https://example.com/docs" target="_blank" rel="opener">docs</a></p>' +
+      '<ul><li><code>vp test</code></li></ul>' +
+      '<pre><code>const value = 42;</code></pre>' +
+      '<figure><img src="https://cdn.example.com/code.png" alt="Code" onerror="alert(1)"></figure>',
+  });
+
+  assert.match(article.contentHtml, /<h2 id="thenables">Thenables<\/h2>/);
+  assert.match(article.contentHtml, /<strong>Useful<\/strong>/);
+  assert.match(article.contentHtml, /<em>content<\/em>/);
+  assert.match(
+    article.contentHtml,
+    /<ul><li><code>vp test<\/code><\/li><\/ul>/
+  );
+  assert.match(
+    article.contentHtml,
+    /<pre><code>const value = 42;<\/code><\/pre>/
+  );
+  assert.match(
+    article.contentHtml,
+    /<a href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer">docs<\/a>/
+  );
+  assert.match(
+    article.contentHtml,
+    /<img src="https:\/\/cdn\.example\.com\/code\.png" alt="Code"\s*\/>/
+  );
+  assert.doesNotMatch(article.contentHtml, /\son(?:click|error|mouseover)=/i);
+  assert.doesNotMatch(article.contentHtml, /rel="[^"]*\bopener\b/i);
+});
+
+test('removes executable markup, event handlers and unsafe article URLs', () => {
+  const sanitized = sanitizeBlogArticleHtml(
+    '<script>window.compromised = true</script>' +
+      '<iframe src="https://evil.example">frame payload</iframe>' +
+      '<svg><script>alert(1)</script></svg>' +
+      '<p onmouseover="alert(1)">Text</p>' +
+      '<a href="java&#x73;cript:alert(1)">unsafe</a>' +
+      '<a href="java&#x09;script:alert(1)">tab-obfuscated</a>' +
+      '<a href="data:text/html,evil">data-url</a>' +
+      '<a href="mailto:hello@example.com">mail</a>' +
+      '<a href="//evil.example/path">protocol relative</a>' +
+      '<img src="data:text/html,evil" onerror="alert(1)">' +
+      '<img src="mailto:hello@example.com" alt="unsafe image scheme">' +
+      '<form action="javascript:alert(1)"><input formaction="javascript:alert(1)"></form>' +
+      '<video poster="data:text/html,evil"></video>' +
+      '<noscript><p>fallback</noscript><img src="javascript:alert(1)"></p>'
+  );
+
+  assert.doesNotMatch(
+    sanitized,
+    /<script|<iframe|<svg|<noscript|window\.compromised|frame payload|fallback|alert\(1\)|onmouseover|onerror|href="java|href="data:|href="\/\/|src="javascript:|src="data:|src="mailto:|action=|formaction=|poster=/i
+  );
+  assert.match(sanitized, /<p>Text<\/p>/);
+  assert.match(sanitized, /<a href="mailto:hello@example\.com">mail<\/a>/);
+});
+
+test('keeps normalized article markup safe through the rendering formatter', () => {
+  const article = normalizeShopifyArticle({
+    title: 'Safe render path',
+    contentHtml:
+      '<h2>Commands</h2><pre><code>$ npm run verify</code></pre>' +
+      '<p><img src=x onerror="alert(1)"><script>alert(2)</script></p>',
+  });
+  const rendered = processBlogArticleContent(article.contentHtml);
+
+  assert.match(rendered.contentHtml, /<h2 id="commands">Commands<\/h2>/);
+  assert.match(rendered.contentHtml, /class="blog-terminal/);
+  assert.doesNotMatch(rendered.contentHtml, /<script|onerror|alert\(/i);
 });
 
 test('local fallback provides deterministic handles and missing-article behavior', () => {

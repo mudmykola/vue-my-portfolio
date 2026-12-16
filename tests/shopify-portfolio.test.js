@@ -43,7 +43,7 @@ test('normalizes Shopify product fields to the portfolio card contract', () => {
     description: 'Built a technology blog with search and topic filters.',
     descriptionFull: 'Built a technology blog with search and topic filters.',
     technology: 'Vue, JavaScript, Firebase Hosting',
-    link: 'https://mud-tech.example',
+    link: 'https://mud-tech.example/',
   });
 });
 
@@ -66,6 +66,30 @@ test('falls back to the Shopify product URL when project URL is empty', () => {
   });
 
   assert.equal(project.link, 'https://store.example/products/fallback-link');
+});
+
+test('allows only absolute HTTP(S) URLs as project links', () => {
+  for (const value of [
+    'javascript:alert(1)',
+    'data:text/html,evil',
+    '//example.com/project',
+    'https:\\\\example.com\\project',
+    'https://user:password@example.com/project',
+  ]) {
+    const project = normalizeShopifyPortfolioProduct({
+      title: 'Unsafe URL',
+      projectUrl: { value },
+      onlineStoreUrl: 'https://store.example/products/project',
+    });
+
+    assert.equal(project.link, '', `${value} should be rejected`);
+  }
+
+  const safeProject = normalizeShopifyPortfolioProduct({
+    title: 'Safe URL',
+    projectUrl: { value: 'HTTPS://Example.com/work' },
+  });
+  assert.equal(safeProject.link, 'https://example.com/work');
 });
 
 test('provides local portfolio JSON as the API fallback', () => {
@@ -116,7 +140,7 @@ test('loads the Shopify collection through the private Storefront header', async
     'private-token'
   );
   assert.equal(result.source, 'shopify');
-  assert.equal(result.portfolioCard[0].link, 'https://project.example');
+  assert.equal(result.portfolioCard[0].link, 'https://project.example/');
 });
 
 test('paginates Shopify products across collection pages', async () => {

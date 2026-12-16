@@ -1,4 +1,5 @@
 import fallbackData from '../../public/data/portfolio.json' with { type: 'json' };
+import { normalizeExternalHttpUrl } from '../../app/utils/externalHttpUrl.js';
 
 export const SHOPIFY_PORTFOLIO_QUERY = `#graphql
   query PortfolioProducts($handle: String!, $first: Int!, $after: String) {
@@ -65,6 +66,9 @@ export const normalizeShopifyPortfolioProduct = (product) => {
   const tags = Array.isArray(product.tags)
     ? product.tags.map(cleanText).filter(Boolean)
     : [];
+  const projectUrl = String(product.projectUrl?.value || '').trim();
+  const linkCandidate =
+    projectUrl || String(product.onlineStoreUrl || '').trim();
 
   return {
     id: product.id || product.handle || name,
@@ -80,7 +84,7 @@ export const normalizeShopifyPortfolioProduct = (product) => {
         : descriptionFull,
     descriptionFull,
     technology: tags.join(', '),
-    link: cleanText(product.projectUrl?.value || product.onlineStoreUrl),
+    link: normalizeExternalHttpUrl(linkCandidate),
   };
 };
 

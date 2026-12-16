@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build && NUXT_SEO_OUTPUT_DIR=.output/public node scripts/generate-seo-assets.mjs",
@@ -32,6 +35,7 @@
     "axios": "^1.6.8",
     "nuxt": "^4.1.3",
     "pinia": "^2.1.7",
+    "sanitize-html": "~2.18.2",
     "vue": "^3.4.21",
     "vue-router": "^4.3.0"
   },

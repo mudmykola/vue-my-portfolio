@@ -1,4 +1,105 @@
 import fallbackData from '../../public/data/blog-posts.json' with { type: 'json' };
+import sanitizeHtml from 'sanitize-html';
+
+const BLOG_ARTICLE_ALLOWED_TAGS = [
+  'a',
+  'abbr',
+  'b',
+  'blockquote',
+  'br',
+  'code',
+  'del',
+  'em',
+  'figcaption',
+  'figure',
+  'h2',
+  'h3',
+  'h4',
+  'hr',
+  'i',
+  'img',
+  'kbd',
+  'li',
+  'ol',
+  'p',
+  'pre',
+  's',
+  'small',
+  'span',
+  'strong',
+  'sub',
+  'sup',
+  'table',
+  'tbody',
+  'td',
+  'th',
+  'thead',
+  'tr',
+  'u',
+  'ul',
+];
+
+const SAFE_LINK_REL_VALUES = new Set([
+  'nofollow',
+  'noopener',
+  'noreferrer',
+  'sponsored',
+  'ugc',
+]);
+
+const sanitizeAnchor = (_tagName, attributes) => {
+  const safeAttributes = { ...attributes };
+  const target = ['_blank', '_self', '_parent', '_top'].includes(
+    safeAttributes.target
+  )
+    ? safeAttributes.target
+    : '';
+  const relValues = String(safeAttributes.rel || '')
+    .split(/\s+/)
+    .map((value) => value.toLowerCase())
+    .filter((value) => SAFE_LINK_REL_VALUES.has(value));
+
+  delete safeAttributes.target;
+  delete safeAttributes.rel;
+
+  if (target) safeAttributes.target = target;
+  if (target === '_blank') relValues.push('noopener', 'noreferrer');
+
+  const uniqueRelValues = [...new Set(relValues)];
+  if (uniqueRelValues.length) safeAttributes.rel = uniqueRelValues.join(' ');
+
+  return { tagName: 'a', attribs: safeAttributes };
+};
+
+export const sanitizeBlogArticleHtml = (value) =>
+  sanitizeHtml(String(value || ''), {
+    allowedTags: BLOG_ARTICLE_ALLOWED_TAGS,
+    allowedAttributes: {
+      a: ['href', 'rel', 'target', 'title'],
+      abbr: ['title'],
+      h2: ['id'],
+      h3: ['id'],
+      img: ['alt', 'height', 'src', 'title', 'width'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: { img: ['http', 'https'] },
+    allowedSchemesAppliedToAttributes: ['href', 'src'],
+    allowProtocolRelative: false,
+    disallowedTagsMode: 'discard',
+    nonTextTags: [
+      'script',
+      'style',
+      'textarea',
+      'option',
+      'noscript',
+      'iframe',
+      'object',
+      'embed',
+      'svg',
+      'math',
+    ],
+    transformTags: { a: sanitizeAnchor },
+  });
 
 const BLOG_ARTICLE_FIELDS = `
   id
@@ -119,7 +220,7 @@ export const slugify = (value) =>
 
 export const normalizeShopifyArticle = (article, blog = {}) => {
   if (!article) return null;
-  const contentHtml = String(article.contentHtml || '');
+  const contentHtml = sanitizeBlogArticleHtml(article.contentHtml || '');
   const excerpt = String(
     article.excerpt || article.seo?.description || stripHtml(contentHtml)
   ).trim();
