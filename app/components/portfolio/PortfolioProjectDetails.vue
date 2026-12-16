@@ -1,15 +1,19 @@
 <script setup>
 import { computed } from 'vue';
+import { normalizeExternalHttpUrl } from '@/utils/externalHttpUrl.js';
 
 const props = defineProps({
   project: { type: Object, required: true },
 });
 
+const safeProjectLink = computed(() =>
+  normalizeExternalHttpUrl(props.project.link)
+);
 const selectedProjectDomain = computed(() => {
   try {
-    return new URL(props.project.link).host;
+    return new URL(safeProjectLink.value).host;
   } catch {
-    return props.project.link || '';
+    return '';
   }
 });
 
@@ -47,8 +51,8 @@ const technologyTags = computed(() => {
 
     <div class="portfolio-modal__links">
       <a
-        v-if="project.link"
-        :href="project.link"
+        v-if="safeProjectLink"
+        :href="safeProjectLink"
         target="_blank"
         rel="noopener noreferrer"
         class="portfolio-modal__open-link app-btn app-btn--primary"
@@ -59,8 +63,8 @@ const technologyTags = computed(() => {
         </svg>
       </a>
       <a
-        v-if="project.link"
-        :href="project.link"
+        v-if="safeProjectLink"
+        :href="safeProjectLink"
         target="_blank"
         rel="noopener noreferrer"
         class="portfolio-modal__domain"

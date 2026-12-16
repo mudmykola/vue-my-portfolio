@@ -2226,3 +2226,12 @@
 - Module/routes: Home hero, `/` on mobile
 - Issue reference: GitHub `#283`
 - Validation: Playwright geometry at 320×568, 390×568, 320×640, 390×640 and 390×700 confirmed the cue is 16.7–16.8px above the fixed tab bar without overlap; screenshots at 320×568 and 390×640 confirmed readable copy and CTAs. At 390×844 the natural taller-screen layout remains in place. Checks at 640×900, 768×1024, 1024×768 and 1440×900 found no horizontal overflow; desktop layout is unchanged. Build retains the existing inconsistent JSON import-attributes warning from `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-16 16:01 EET — Sanitize Shopify content and project links
+
+- Type: Fix
+- Title: Sanitize Shopify article HTML and restrict portfolio project URLs
+- Summary: Added an explicit server-side article HTML allowlist, removed executable tags/attributes and unsafe schemes, and force `noopener noreferrer` for blank-target links. Portfolio project URLs now accept only absolute HTTP(S) links without credentials or control characters; invalid values produce no modal anchors. Pinned the sanitizer to the audited 2.18.2 line and raised the documented Node minimum to 22.12.
+- Module/routes: Shopify Blog and Portfolio APIs, `/blog/:handle`, Portfolio project modal
+- Issue reference: GitHub `#287`
+- Validation: 76/76 tests, `npm run typecheck`, Nuxt Cloudflare production build, Wrangler `deploy --dry-run`, scoped Prettier and `git diff --check` passed. `npm audit` reports no advisory for `sanitize-html` 2.18.2. Build retains the existing inconsistent JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
