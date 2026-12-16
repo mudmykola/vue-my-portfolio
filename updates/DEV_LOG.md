@@ -4,10 +4,10 @@
 
 - Type: Improvement
 - Title: Align the timeline rail and smooth experience collapse
-- Summary: Centered the timeline rail through its markers in mobile and desktop grids. Expanding/collapsing now gives the rail and markers a restrained state transition; role rows fade and shift by 8px, and their detail lists fade and shift by 6px. Collapsing scrolls the Experience section heading below the sticky header. Reduced-motion preference disables the transitions and makes the requested scroll immediate.
+- Summary: Centered the timeline rail through its markers in mobile and desktop grids. Expanding/collapsing now gives the rail and markers a restrained state transition; role rows fade and shift by 8px, and their detail lists fade and shift by 6px. Collapsing scrolls the Experience section heading below the sticky header. The toggle has a visible keyboard focus outline. Reduced-motion preference disables the transitions and makes the requested scroll immediate.
 - Module/routes: Resume Experience, `/resume`
 - Issue reference: GitHub #291
-- Validation: Browser geometry at 320, 390, 768 and 1440px confirmed rail-to-marker alignment within 0.5px. At 390px, collapse returned the heading to 24px below the sticky header; expand restored all four entries. Reduced-motion emulation confirmed transitions are effectively disabled and the heading remains below the header. `pnpm test` passed all 72 tests; `pnpm typecheck`, `pnpm build`, changed-file Prettier and `git diff --check` passed. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+- Validation: Browser geometry at 320, 390, 768 and 1440px confirmed rail-to-marker alignment within 0.5px. At 390px, collapse returned the heading to 24px below the sticky header; expand restored all four entries. Tab showed the toggle's accent outline and Enter activated it. Reduced-motion emulation confirmed transitions are effectively disabled and the heading remains below the header. `pnpm test` passed all 72 tests; `pnpm typecheck`, `pnpm build`, changed-file Prettier and `git diff --check` passed. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
 
 ## 2026-12-16 14:44 EET — Compact the mobile Resume experience timeline
 
