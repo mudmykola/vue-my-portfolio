@@ -78,13 +78,18 @@
 .resume-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.32fr);
+  grid-template-areas:
+    'main stat'
+    'actions stat';
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 0;
   padding-bottom: clamp(1.4rem, 2.6vw, 2.25rem);
   border-bottom: 1px solid var(--app-border);
 }
 
 .resume-hero__main {
+  grid-area: main;
   min-width: 0;
 }
 
@@ -127,6 +132,7 @@
 }
 
 .resume-overview__actions {
+  grid-area: actions;
   display: flex;
   align-items: end;
   flex-wrap: wrap;
@@ -154,7 +160,7 @@
 }
 
 .resume-overview__select:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--color-accent));
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 2px;
 }
 
@@ -165,11 +171,12 @@
 
 .resume-overview__actions .app-btn:focus-visible,
 .resume-contact-cta .app-btn:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--color-accent));
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 3px;
 }
 
 .resume-hero__stat {
+  grid-area: stat;
   display: grid;
   align-content: center;
   gap: 0.25rem;
@@ -181,6 +188,11 @@
 .resume-hero__years,
 .resume-hero__stat-label {
   margin: 0;
+}
+
+.resume-hero__stat-primary {
+  display: grid;
+  gap: 0.25rem;
 }
 
 .resume-hero__years {
@@ -210,6 +222,11 @@
   color: var(--app-text);
   font-size: var(--type-supporting);
   list-style: none;
+}
+
+.resume-hero__stat li strong {
+  margin-right: 0.25em;
+  font-weight: inherit;
 }
 
 .resume-contact-cta {
@@ -268,7 +285,7 @@
 @media (max-width: 1024px) {
   .resume-hero {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.38fr);
-    gap: 1.5rem;
+    column-gap: 1.5rem;
   }
 
   .resume-overview__actions .app-btn {
@@ -310,29 +327,61 @@
 
   .resume-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    grid-template-areas:
+      'main'
+      'stat'
+      'actions';
+    row-gap: 0.8rem;
+  }
+
+  .resume-hero :deep(.page-section-head) {
+    margin-bottom: 0;
   }
 
   .resume-hero__stat {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
     min-height: 0;
-    align-items: baseline;
-    column-gap: 0.6rem;
-    padding: 1rem 0 0;
+    align-items: start;
+    gap: 0;
+    padding: 0.8rem 0;
     border-top: 1px solid var(--app-border);
     border-left: 0;
   }
 
-  .resume-hero__years {
-    grid-row: span 2;
+  .resume-hero__stat-primary {
+    align-content: start;
+    gap: 0.15rem;
   }
 
   .resume-hero__stat ul {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    margin-top: 0.25rem;
+    grid-column: 2 / 4;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+
+  .resume-hero__stat li {
+    display: grid;
+    align-content: start;
+    gap: 0.15rem;
+    min-width: 0;
+    padding-inline: 0.55rem;
+    border-left: 1px solid var(--app-border);
+  }
+
+  .resume-hero__stat li strong {
+    margin-right: 0;
+    color: var(--color-accent);
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    font-weight: 850;
+    line-height: 1.08;
+  }
+
+  .resume-hero__stat li span {
+    color: var(--app-text-soft);
+    font-size: var(--type-caption, var(--type-supporting));
+    line-height: 1.25;
   }
 
   .resume-sidebar {
@@ -345,15 +394,24 @@
   }
 
   .resume-overview__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
+    gap: 0.55rem 0.65rem;
   }
 
   .resume-overview__select-wrap {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
+    flex: none;
   }
 
   .resume-overview__actions .app-btn {
-    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.65rem;
+    flex: none;
+    white-space: nowrap;
   }
 }
 
@@ -362,8 +420,28 @@
     font-size: var(--type-section);
   }
 
+  .resume-hero__years {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+  }
+
+  .resume-hero__stat-label {
+    font-size: var(--type-caption, var(--type-supporting));
+    line-height: 1.25;
+  }
+
+  .resume-hero__stat li {
+    padding-inline: 0.4rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .resume-overview__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resume-overview__select-wrap,
   .resume-overview__actions .app-btn {
-    flex-basis: 100%;
+    grid-column: 1;
   }
 
   .resume-contact-cta {

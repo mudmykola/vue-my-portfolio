@@ -160,58 +160,63 @@ onMounted(() => {
             subtitle="Front-End Engineer · Vue, Nuxt & Shopify"
             compact
           />
-
-          <div class="resume-overview__actions">
-            <label
-              v-if="hasMultipleResumes"
-              class="resume-overview__select-wrap"
-            >
-              <span>Choose resume file</span>
-              <select
-                v-model="selectedCvUrl"
-                class="resume-overview__select"
-                :aria-label="overviewCardText.selectAriaLabel"
-              >
-                <option
-                  v-for="option in resumeDownloadOptions"
-                  :key="option.id"
-                  :value="option.url"
-                >
-                  {{ option.label }}
-                </option>
-              </select>
-            </label>
-
-            <button
-              type="button"
-              class="app-btn app-btn--primary"
-              :disabled="!canDownloadCv"
-              @click="openCV"
-            >
-              <AppIcon :icon="Download" aria-hidden="true" />
-              {{
-                hasMultipleResumes
-                  ? overviewCardText.downloadLabelMultiple
-                  : overviewCardText.downloadLabelSingle
-              }}
-            </button>
-            <router-link class="app-btn app-btn--ghost" to="/contact">
-              <AppIcon :icon="EnvelopeOpenText" aria-hidden="true" />
-              {{ overviewCardText.contactLabel }}
-            </router-link>
-          </div>
         </div>
 
         <aside class="resume-hero__stat" aria-label="Career summary">
-          <p class="resume-hero__years">
-            <strong>{{ resume.experienceYears ?? 0 }}+</strong> years
-          </p>
-          <p class="resume-hero__stat-label">of experience</p>
+          <div class="resume-hero__stat-primary">
+            <p class="resume-hero__years">
+              <strong>{{ resume.experienceYears ?? 0 }}+</strong> years
+            </p>
+            <p class="resume-hero__stat-label">of experience</p>
+          </div>
           <ul>
-            <li>{{ totalExperienceItems }} experience entries</li>
-            <li>{{ totalEducationItems }} education entries</li>
+            <li>
+              <strong>{{ totalExperienceItems }}</strong>
+              <span>experience entries</span>
+            </li>
+            <li>
+              <strong>{{ totalEducationItems }}</strong>
+              <span>education entries</span>
+            </li>
           </ul>
         </aside>
+
+        <div class="resume-overview__actions">
+          <label v-if="hasMultipleResumes" class="resume-overview__select-wrap">
+            <span>Choose resume file</span>
+            <select
+              v-model="selectedCvUrl"
+              class="resume-overview__select"
+              :aria-label="overviewCardText.selectAriaLabel"
+            >
+              <option
+                v-for="option in resumeDownloadOptions"
+                :key="option.id"
+                :value="option.url"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+          </label>
+
+          <button
+            type="button"
+            class="app-btn app-btn--primary"
+            :disabled="!canDownloadCv"
+            @click="openCV"
+          >
+            <AppIcon :icon="Download" aria-hidden="true" />
+            {{
+              hasMultipleResumes
+                ? overviewCardText.downloadLabelMultiple
+                : overviewCardText.downloadLabelSingle
+            }}
+          </button>
+          <router-link class="app-btn app-btn--ghost" to="/contact">
+            <AppIcon :icon="EnvelopeOpenText" aria-hidden="true" />
+            {{ overviewCardText.contactLabel }}
+          </router-link>
+        </div>
       </header>
 
       <div class="resume-content-grid">

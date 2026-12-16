@@ -1,5 +1,32 @@
 # Dev Log
 
+## 2026-12-16 15:06 EET — Align and animate the Resume experience timeline
+
+- Type: Improvement
+- Title: Align the timeline rail and smooth experience collapse
+- Summary: Centered the timeline rail through its markers in mobile and desktop grids. Expanding/collapsing now gives the rail and markers a restrained state transition; role rows fade and shift by 8px, and their detail lists fade and shift by 6px. Collapsing scrolls the Experience section heading below the sticky header. The toggle has a visible keyboard focus outline. Reduced-motion preference disables the transitions and makes the requested scroll immediate.
+- Module/routes: Resume Experience, `/resume`
+- Issue reference: GitHub #291
+- Validation: Browser geometry at 320, 390, 768 and 1440px confirmed rail-to-marker alignment within 0.5px. At 390px, collapse returned the heading to 24px below the sticky header; expand restored all four entries. Tab showed the toggle's accent outline and Enter activated it. Reduced-motion emulation confirmed transitions are effectively disabled and the heading remains below the header. `pnpm test` passed all 72 tests; `pnpm typecheck`, `pnpm build`, changed-file Prettier and `git diff --check` passed. Build retains the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-16 14:44 EET — Compact the mobile Resume experience timeline
+
+- Type: Improvement
+- Title: Fit the mobile experience summary within Education
+- Summary: On stacked layouts, compare the full Experience section to Education. If it does not fit, show the newest complete role headers without bullets and reserve space for an accessible expand control; “Show all” restores every role and description. Add a compact SSR fallback for tablet/mobile widths so a hard reload does not briefly show the long detail list. Preserve the full desktop timeline and sidebar comparison.
+- Module/routes: Resume Experience, `/resume` (mobile/tablet)
+- Issue reference: GitHub #290
+- Validation: `pnpm typecheck`, `pnpm build`, changed-file Prettier and `git diff --check` passed. Browser checks at 320px (2 roles; Experience 438px vs Education 545px), 390px (3; 465px vs 526px), 641/700/760/768/900px (4 compact role headers; ~416px vs 526px), and 1440px (all 4 roles and 14 bullets; no toggle) showed no horizontal overflow. SSR fallback counts match measured counts at 320/361/363/365/370/375/390px. Expand/collapse restored all 14 description bullets and updated `aria-expanded`; console errors: 0. Independent QA browser session was unavailable because the shared Playwright browser was busy; measurements were performed in the active browser session. Automated tests were not run. Build completed with the existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-16 14:22 EET — Present Resume mobile stats as a metrics strip
+
+- Type: Improvement
+- Title: Align the Resume career stats into three mobile metrics
+- Summary: Rendered years of experience, experience entries and education entries as one three-column mobile strip with accent values, compact labels and subtle separators, without separate cards. The hero reads heading → metrics → actions; the resume selector stays full width, and its two actions sit side by side on standard phones and stack below 360px. Desktop keeps its existing stats column and action placement. Fixed the controls' focus outline to use the accent color.
+- Module/routes: Resume overview, `/resume` (mobile)
+- Issue reference: GitHub #289
+- Validation: `npm run typecheck`, `npm run build`, changed-file Prettier and `git diff --check` passed. Browser geometry and screenshots at 320, 390, 768, 1024 and 1440px showed no horizontal overflow; the three metrics align without clipping at 320/390px; 390px actions are 166×44px and 320px actions are 273×44px. Keyboard focus moved from the native selector to both actions in order with visible accent outlines. Build retains the pre-existing mixed JSON import-attributes warning in `server/utils/shopifyPortfolio.js`. Automated tests were not run.
+
 ## 2026-12-14 23:26 EET — Add a searchable mobile topic sheet to Blog
 
 - Type: Improvement
