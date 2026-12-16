@@ -152,6 +152,19 @@
   transition: transform var(--motion-ui, 200ms) var(--ease-standard, ease);
 }
 
+.resume-experience--interactive .resume-experience-details-enter-active,
+.resume-experience--interactive .resume-experience-details-leave-active {
+  transition:
+    opacity var(--motion-ui, 200ms) var(--ease-standard, ease),
+    transform var(--motion-ui, 200ms) var(--ease-enter, ease-out);
+}
+
+.resume-experience--interactive .resume-experience-details-enter-from,
+.resume-experience--interactive .resume-experience-details-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
 .resume-timeline__date {
   padding-top: 0.16rem;
   color: var(--app-text);
@@ -324,12 +337,19 @@
   .resume-experience--interactive .resume-timeline__marker,
   .resume-experience--interactive .resume-experience-list-enter-active,
   .resume-experience--interactive .resume-experience-list-leave-active,
-  .resume-experience--interactive .resume-experience-list-move {
+  .resume-experience--interactive .resume-experience-list-move,
+  .resume-experience--interactive .resume-experience-details-enter-active,
+  .resume-experience--interactive .resume-experience-details-leave-active {
     transition: none;
   }
 
   .resume-experience--interactive .resume-experience-list-enter-from,
   .resume-experience--interactive .resume-experience-list-leave-to {
+    transform: none;
+  }
+
+  .resume-experience--interactive .resume-experience-details-enter-from,
+  .resume-experience--interactive .resume-experience-details-leave-to {
     transform: none;
   }
 }

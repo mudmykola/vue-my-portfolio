@@ -77,11 +77,13 @@ const {
         <div class="resume-timeline__content">
           <h3>{{ entry.title }}</h3>
           <p class="resume-timeline__institution">{{ entry.institution }}</p>
-          <ul v-if="entry.points.length" class="resume-timeline__details">
-            <li v-for="(point, index) in entry.points" :key="index">
-              {{ point }}
-            </li>
-          </ul>
+          <Transition name="resume-experience-details">
+            <ul v-if="entry.points.length" class="resume-timeline__details">
+              <li v-for="(point, index) in entry.points" :key="index">
+                {{ point }}
+              </li>
+            </ul>
+          </Transition>
         </div>
       </li>
     </TransitionGroup>
