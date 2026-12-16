@@ -22,18 +22,37 @@ const entries = computed(() =>
 
 const experienceSection = ref(null);
 const measureTimeline = ref(null);
+const measureCompactTimeline = ref(null);
 const initialEntryCount = 2;
-const { expanded, visibleEntries, showToggle, toggleExpanded } =
-  useResumeExperienceMeasurement({
-    entries,
-    sectionRef: experienceSection,
-    measureTimelineRef: measureTimeline,
-    initialEntryCount,
-  });
+const {
+  expanded,
+  measurementReady,
+  collapsedEntryCount,
+  isStackedLayout,
+  visibleEntries,
+  showToggle,
+  hasManualState,
+  toggleExpanded,
+} = useResumeExperienceMeasurement({
+  entries,
+  sectionRef: experienceSection,
+  measureTimelineRef: measureTimeline,
+  measureCompactTimelineRef: measureCompactTimeline,
+  initialEntryCount,
+});
 </script>
 
 <template>
-  <section ref="experienceSection" class="resume-section resume-experience">
+  <section
+    ref="experienceSection"
+    class="resume-section resume-experience"
+    :class="{
+      'resume-experience--measured': measurementReady,
+      'resume-experience--interactive': hasManualState,
+      'resume-experience--expanded': expanded,
+      'resume-experience--collapsed': !expanded,
+    }"
+  >
     <PageSectionHeader
       badge="Experience"
       :title="props.title"
@@ -41,8 +60,10 @@ const { expanded, visibleEntries, showToggle, toggleExpanded } =
       compact
     />
 
-    <ol
+    <TransitionGroup
       id="resume-experience-timeline"
+      tag="ol"
+      name="resume-experience-list"
       class="resume-timeline"
       aria-label="Professional experience"
     >
@@ -63,7 +84,7 @@ const { expanded, visibleEntries, showToggle, toggleExpanded } =
           </ul>
         </div>
       </li>
-    </ol>
+    </TransitionGroup>
 
     <ol
       ref="measureTimeline"
@@ -90,16 +111,42 @@ const { expanded, visibleEntries, showToggle, toggleExpanded } =
       </li>
     </ol>
 
+    <ol
+      ref="measureCompactTimeline"
+      class="resume-timeline resume-timeline--measure"
+      aria-hidden="true"
+      inert
+    >
+      <li
+        v-for="entry in entries"
+        :key="entry.id"
+        class="resume-timeline__item"
+      >
+        <span class="resume-timeline__date">{{ entry.year }}</span>
+        <span class="resume-timeline__marker" aria-hidden="true"></span>
+        <div class="resume-timeline__content">
+          <h3>{{ entry.title }}</h3>
+          <p class="resume-timeline__institution">{{ entry.institution }}</p>
+        </div>
+      </li>
+    </ol>
+
     <button
       v-if="showToggle"
       type="button"
       class="resume-experience__toggle app-btn app-btn--ghost"
-      :aria-expanded="expanded"
+      :aria-expanded="measurementReady ? expanded : false"
       aria-controls="resume-experience-timeline"
       @click="toggleExpanded"
     >
       {{
-        expanded ? 'Show latest 2 roles' : `Show all ${entries.length} roles`
+        !measurementReady
+          ? `Show all ${entries.length} roles`
+          : expanded
+            ? isStackedLayout
+              ? 'Show concise experience'
+              : `Show latest ${collapsedEntryCount} roles`
+            : `Show all ${entries.length} roles`
       }}
       <AppIcon :icon="ChevronDown" aria-hidden="true" />
     </button>
