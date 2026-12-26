@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-26 17:57 EET — Add JobFeed to the portfolio
+
+- Type: Feature
+- Title: Add the JobFeed project to the Portfolio fallback
+- Summary: Added the JobFeed project with its public URL, project image, description and technology stack. Updated the portfolio pagination E2E check to derive the second-page count from the current dataset rather than a fixed count.
+- Module/routes: Portfolio, `/portfolio`
+- Issue reference: GitHub #297
+- Validation: Portfolio fallback tests passed (7/7); portfolio browser tests passed in Chromium and Firefox (4/4). GitHub verify, Worker packaging, production deployment and production route smoke tests passed.
+
 ## 2026-12-16 15:06 EET — Align and animate the Resume experience timeline
 
 - Type: Improvement
