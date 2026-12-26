@@ -31,10 +31,16 @@ test('filters, paginates, opens the gallery modal, and restores focus', async ({
     name: 'Portfolio pagination',
   });
   const secondPage = pagination.getByRole('button', { name: 'Page 2' });
+  const firstPageCount = await cards.count();
+  const totalProjects = Number(
+    (await page.locator('.portfolio-toolbar__count').innerText()).match(
+      /\d+/
+    )?.[0]
+  );
   await expect(secondPage).toBeVisible();
   await secondPage.click();
   await expect(secondPage).toHaveAttribute('aria-current', 'page');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(totalProjects - firstPageCount);
 
   const closeButton = page.getByRole('button', {
     name: 'Close project details',
