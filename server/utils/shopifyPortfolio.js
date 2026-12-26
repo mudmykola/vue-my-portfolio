@@ -1,5 +1,5 @@
 import fallbackData from '../../public/data/portfolio.json' with { type: 'json' };
-import { normalizeExternalHttpUrl } from '../../app/utils/externalHttpUrl.js';
+import { normalizeExternalHttpUrl } from '#shared/utils/externalHttpUrl.js';
 
 export const SHOPIFY_PORTFOLIO_QUERY = `#graphql
   query PortfolioProducts($handle: String!, $first: Int!, $after: String) {

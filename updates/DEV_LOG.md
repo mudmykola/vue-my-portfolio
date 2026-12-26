@@ -2235,3 +2235,12 @@
 - Module/routes: Shopify Blog and Portfolio APIs, `/blog/:handle`, Portfolio project modal
 - Issue reference: GitHub `#287`
 - Validation: 76/76 tests, `npm run typecheck`, Nuxt Cloudflare production build, Wrangler `deploy --dry-run`, scoped Prettier and `git diff --check` passed. `npm audit` reports no advisory for `sanitize-html` 2.18.2. Build retains the existing inconsistent JSON import-attributes warning in `server/utils/shopifyPortfolio.js`.
+
+## 2026-12-26 17:03 EET — Fix shared URL helper resolution in Nuxt dev
+
+- Type: Fix
+- Title: Move external URL validation into Nuxt's shared module space
+- Summary: Moved the pure HTTP(S) URL normalizer from `app/utils` to `shared/utils` and switched app/server imports to Nuxt's `#shared` alias. Added the same package subpath mapping for direct Node test imports. Nuxt dev now starts and generates a `file:` import to the helper inside the repository instead of a path outside it.
+- Module/routes: Shopify Portfolio server utility and portfolio project modal, local Nuxt development
+- Issue reference: GitHub `#295`
+- Validation: `pnpm dev --host 127.0.0.1 --port 5174` started successfully; generated `.nuxt/dev/index.mjs` resolves the shared helper from the project directory. `npm run verify` passed (76 tests, typecheck, Cloudflare production build), Wrangler dry-run passed, and scoped Prettier/`git diff --check` passed. Existing build warnings remain for inconsistent JSON import attributes and unsupported `postcss.config.js`.

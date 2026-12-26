@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { normalizeExternalHttpUrl } from '@/utils/externalHttpUrl.js';
+import { normalizeExternalHttpUrl } from '#shared/utils/externalHttpUrl.js';
 
 const props = defineProps({
   project: { type: Object, required: true },
