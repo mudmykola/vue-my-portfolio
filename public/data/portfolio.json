@@ -1,6 +1,19 @@
 {
   "portfolioCard": [
     {
+      "id": "gid://shopify/Product/15709607297396",
+      "name": "JobFeed - Smart IT Job Aggregator and Application Tracker",
+      "category": "Svelte",
+      "vendor": "https://jobfeed.pp.ua/",
+      "image": "https://cdn.shopify.com/s/files/1/1030/7387/4292/files/111_6e093305-e1d9-4460-ba26-6e840bb4e574.webp?v=1798298422",
+      "imageAlt": "JobFeed — IT job feed and application tracker",
+      "imageSet": [],
+      "description": "Built JobFeed, an IT job aggregator with listings from Djinni, DOU, Happy Monday, and LinkedIn. Added search, stack filters, saved jobs, skip controls, and an application tracker.",
+      "descriptionFull": "Built JobFeed, a web app for discovering and managing IT job opportunities. It brings listings from Djinni, DOU, Happy Monday, and LinkedIn into one feed with global search, filters by source and tech stack, sorting, and quick presets. Users can save or skip vacancies, track application statuses, and add recruiter contacts and personal notes. The dashboard also shows feed statistics and supports Ukrainian and English.",
+      "technology": "Svelte 5, TypeScript, D1, KV, ORM, Chart.js",
+      "link": "https://jobfeed.pp.ua/"
+    },
+    {
       "id": "gid://shopify/Product/15551973294452",
       "name": "Mud Tech Blog - Technology Blog and Knowledge Base",
       "category": "Vue",
