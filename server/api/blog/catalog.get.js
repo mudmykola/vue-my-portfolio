@@ -3,9 +3,16 @@ import {
   getFallbackArticles,
   hasShopifyConfig,
 } from '../../utils/shopifyBlog.js';
+import {
+  readBlogCatalogCache,
+  writeBlogCatalogCache,
+} from '../../utils/blogCatalogCache.js';
 
 export default defineCachedEventHandler(
   async (event) => {
+    const cachedCatalog = await readBlogCatalogCache(event);
+    if (cachedCatalog) return cachedCatalog;
+
     const config = useRuntimeConfig(event);
     const blogHandle = String(config.shopifyBlogHandle || '');
     const fallbackCatalog = () => ({
@@ -17,7 +24,10 @@ export default defineCachedEventHandler(
 
     try {
       const catalog = await fetchShopifyBlogCatalog(config, blogHandle);
-      return catalog.articles.length ? catalog : fallbackCatalog();
+      if (!catalog.articles.length) return fallbackCatalog();
+
+      await writeBlogCatalogCache(event, catalog);
+      return catalog;
     } catch (error) {
       if (error.pagesFetched > 0) {
         console.error(
