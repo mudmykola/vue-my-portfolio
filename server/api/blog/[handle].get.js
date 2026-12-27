@@ -1,4 +1,5 @@
 import {
+  fetchShopifyBlogCatalog,
   SHOPIFY_ARTICLE_QUERY,
   fallbackArticleByHandle,
   hasShopifyConfig,
