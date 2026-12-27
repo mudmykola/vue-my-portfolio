@@ -16,4 +16,13 @@
       },
     },
   ],
+  "kv_namespaces": [
+    {
+      "binding": "BLOG_CATALOG_CACHE",
+      "id": "55d0e140383b46e889978808e90f39a6",
+    },
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"],
+  },
 }

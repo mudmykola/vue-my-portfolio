@@ -1,5 +1,14 @@
 # Dev Log
 
+## 2026-12-27 17:55 EET — Cache the Shopify blog catalog in Cloudflare KV
+
+- Type: Improvement
+- Title: Share one bounded blog catalog snapshot across routes
+- Summary: Created the dedicated `BLOG_CATALOG_CACHE` namespace and wired `/blog` plus direct article loads to one complete catalog snapshot. A Cloudflare Cron refreshes it hourly; only complete non-empty catalogs replace the current value, and the single stable KV key expires after seven days without a successful refresh.
+- Module/routes: Blog API, `/blog`, `/blog/:handle`, Cloudflare Worker
+- Issue reference: GitHub #301
+- Validation: `pnpm typecheck`, `pnpm build`, changed-file Prettier, `node --check`, `git diff --check`, and Wrangler `--dry-run` passed. Automated tests and production deployment were not run. The GitHub issue remains In Progress pending runtime verification of cold/warm KV behavior and the scheduled refresh.
+
 ## 2026-12-26 17:57 EET — Add JobFeed to the portfolio
 
 - Type: Feature
