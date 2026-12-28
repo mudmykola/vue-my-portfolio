@@ -170,15 +170,15 @@
   "homePage": {
     "hero": {
       "displayName": "Mykola Mud",
-      "headlinePrimary": "Thoughtful development",
-      "headlineAccent": "for modern commerce.",
+      "headlinePrimary": "End-to-end engineering",
+      "headlineAccent": "for scalable products.",
       "h1Title": "Mykola Mud | Front-End Engineer Portfolio",
       "rotatingTitles": [
         "Frontend Developer",
         "Vue & Nuxt Developer",
         "Shopify Frontend Engineer"
       ],
-      "kicker": "VUE • NUXT • SHOPIFY",
+      "kicker": "VUE / NUXT • SHOPIFY PLUS • AI-NATIVE",
       "mobileKicker": "STOREFRONTS · WEB APPS",
       "mobileProofPoints": [
         {
@@ -190,11 +190,22 @@
           "label": "ASPX → Shopify · one store"
         }
       ],
-      "description": "I help businesses turn complex commerce requirements into fast, reliable storefronts with Shopify, Vue, and Nuxt.",
-      "portfolioCtaLabel": "See Portfolio",
+      "description": "From zero-to-one web apps to high-load Shopify Plus storefronts—built with Vue, Nuxt, TypeScript, and AI-native workflows.",
+      "portfolioCtaLabel": "Explore Work",
       "contactCtaLabel": "Contact Me",
       "toolkitTitle": "Core Toolkit",
       "toolkitCountSuffix": "technologies"
+    },
+    "aboutPreview": {
+      "title": "Product Engineer | Vue/Nuxt & Shopify Plus",
+      "description": "I’m a Product Engineer bridging architecture, e-commerce, and AI-native delivery. I take products from initial technical planning to production—building scalable web applications and high-converting Shopify Plus ecosystems with measurable business impact.",
+      "technologies": [
+        "TypeScript",
+        "Vue 3 / Nuxt",
+        "Shopify Plus",
+        "Edge / Full-Stack",
+        "AI-Native"
+      ]
     },
     "values": {
       "eyebrow": "Core Principles",
@@ -209,74 +220,39 @@
           "text": "Clean implementation with strong attention to speed, accessibility, and reliability."
         },
         {
-          "title": "Practical Delivery",
-          "text": "Focused on solving real problems without unnecessary complexity."
+          "title": "AI-Native & Practical Delivery",
+          "text": "Shipping fast with AI-assisted workflows—solving real business problems without unnecessary complexity."
         }
       ]
     },
     "workflow": {
       "eyebrow": "How I Work",
-      "title": "A practical approach to product development",
+      "title": "From zero to production, without the bloat.",
       "items": [
         {
           "step": "01",
-          "title": "Plan",
-          "text": "Define objectives, scope, and technical direction."
+          "title": "Scope & Architect",
+          "text": "Define business objectives, system architecture, and pragmatic technical scope."
         },
         {
           "step": "02",
-          "title": "Develop",
-          "text": "Implement features with clean architecture and maintainable code."
+          "title": "Ship AI-Native",
+          "text": "Ship maintainable, modular code accelerated by modern AI-native workflows."
         },
         {
           "step": "03",
-          "title": "Improve",
-          "text": "Measure, optimize, and iterate based on real-world results."
+          "title": "Measure & Scale",
+          "text": "Measure conversion and performance metrics, then iterate on real-world data."
         }
       ]
     },
     "cta": {
       "eyebrow": "Get In Touch",
       "title": "Let's build better digital products",
-      "description": "I'm always interested in discussing frontend engineering, ecommerce, and product development.",
+      "description": "Open to discussing product engineering, Shopify Plus architecture, and AI-native builds.",
       "primaryLabel": "Contact Me",
       "secondaryLabel": "View Resume"
-    },
-    "fallbackToolkit": [
-      "JavaScript (ES6+)",
-      "TypeScript",
-      "Vue 3 / Vue 2",
-      "Nuxt 3 / 4",
-      "Composition API",
-      "Pinia / Vuex",
-      "Vue Router",
-      "HTML5 / CSS3",
-      "SCSS",
-      "Tailwind CSS",
-      "Shopify Liquid",
-      "Online Store 2.0",
-      "SSR",
-      "REST / GraphQL",
-      "WebSockets",
-      "Unit & E2E Testing",
-      "Git / GitHub",
-      "Vite / Webpack",
-      "Shopify CLI",
-      "Storefront API",
-      "Admin API (GraphQL / REST)",
-      "Checkout Extensibility",
-      "Metafields",
-      "Theme App Extensions",
-      "Shopify Web Pixels",
-      "Recharge / Loop Subscriptions",
-      "Cloudflare Workers",
-      "Amplitude",
-      "Meta Pixel / GA4",
-      "Firebase",
-      "Python",
-      "Google Apps Script",
-      "Figma"
-    ]
+    }
   },
   "aboutPage": {
     "title": " | Front-End Engineer Background and Services",

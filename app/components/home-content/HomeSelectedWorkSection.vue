@@ -45,8 +45,11 @@ const openProject = (project, event) =>
   <section class="home-section section-selected-work" data-scroll-scene>
     <div class="section-intro section-intro--work">
       <p class="section-eyebrow">Selected work</p>
-      <h2>A few things I’ve built.</h2>
-      <p>A small selection of recent work from the portfolio.</p>
+      <h2>Selected products &amp; builds.</h2>
+      <p>
+        Production web apps, developer utilities, and content platforms shipped
+        from 0→1.
+      </p>
     </div>
     <div v-if="projects.length" class="selected-work-showcase">
       <div class="selected-work-grid">
