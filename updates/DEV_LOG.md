@@ -1,5 +1,23 @@
 # Dev Log
 
+## 2026-12-28 14:26 EET — Refresh Home page positioning and copy
+
+- Type: Improvement
+- Title: Update product engineering and AI-native messaging across Home
+- Summary: Refreshed the Home hero, About preview, expertise groups, workflow, selected work intro, CTA and footer identity. Kept About page content unchanged and aligned Home runtime fallbacks.
+- Module/routes: Home page, `/`
+- Issue reference: GitHub #304
+- Validation: `npm run verify` passed (76 unit tests, typecheck and build); `npm run test:e2e` passed (26 Chromium/Firefox tests); browser content verification, Prettier and `git diff --check` passed.
+
+## 2026-12-28 13:35 EET — Update the desktop Home hero kicker
+
+- Type: Improvement
+- Title: Clarify the Home hero technology line
+- Summary: Updated the desktop kicker to “01 ——— VUE / NUXT • SHOPIFY PLUS • AI-NATIVE” and lengthened its decorative signal line. Mobile kicker remains unchanged.
+- Module/routes: Home hero, `/`
+- Issue reference: GitHub #303
+- Validation: Changed-file formatting and diff checks passed; no automated tests run for this content and styling adjustment.
+
 ## 2026-12-27 17:55 EET — Cache the Shopify blog catalog in Cloudflare KV
 
 - Type: Improvement

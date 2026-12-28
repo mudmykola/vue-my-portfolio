@@ -1,49 +1,61 @@
 <script setup>
-import { computed } from 'vue';
 import { getTechnologyIcon } from '@/utils/technologyIcons.js';
 
-const props = defineProps({
-  toolkit: { type: Array, default: () => [] },
-});
-
-const groups = computed(() => {
-  const categories = [
-    {
-      title: 'Core Front-end',
-      match:
-        /^(JavaScript|TypeScript|Vue\s|Nuxt\s|Composition API|Pinia|Vue Router)/i,
-    },
-    {
-      title: 'Shopify',
-      match:
-        /^(Shopify Liquid|Online Store 2\.0|Storefront API|Admin API(?: \([^)]*\))?|Checkout Extensibility|Metafields|Theme App Extensions)$/i,
-    },
-    {
-      title: 'Quality & Integrations',
-      match:
-        /^(HTML5 \/ CSS3|SCSS|Tailwind CSS|SSR|REST \/ GraphQL|WebSockets|Unit & E2E Testing)$/i,
-    },
-  ];
-
-  return categories
-    .map(({ title, match }) => ({
-      title,
-      technologies: props.toolkit
-        .filter((technology) => match.test(technology))
-        .map((label) => ({ label, ...getTechnologyIcon(label) })),
-    }))
-    .filter(({ technologies }) => technologies.length);
-});
+const groups = [
+  {
+    title: 'Core Frontend & Architecture',
+    labels: [
+      'TypeScript',
+      'JavaScript (ES2024+)',
+      'Vue 3',
+      'Nuxt 3 / 4',
+      'Composition API',
+      'Pinia',
+      'Tailwind CSS',
+    ],
+  },
+  {
+    title: 'Shopify Plus & Commerce',
+    labels: [
+      'Shopify Plus',
+      'Shopify Liquid',
+      'Online Store 2.0',
+      'Storefront API',
+      'Admin API (GraphQL / REST)',
+      'Metafields & Metaobjects',
+      'GA4 & CRO',
+    ],
+  },
+  {
+    title: 'Full-Stack, Edge & AI-Native',
+    labels: [
+      'Cloudflare Workers & D1',
+      'SSR / Hybrid Rendering',
+      'REST / GraphQL',
+      'Webhooks',
+      'Claude Code & AI Agents',
+      'Vitest',
+      'CI/CD',
+    ],
+  },
+].map(({ title, labels }) => ({
+  title,
+  technologies: labels.map((label) => ({
+    label,
+    ...getTechnologyIcon(label),
+  })),
+}));
 </script>
 
 <template>
   <section class="home-section section-expertise">
     <div class="section-intro">
       <p class="section-eyebrow">Expertise</p>
-      <h2>Front-end engineering for Shopify and modern web products.</h2>
+      <h2>Product engineering for Shopify Plus and modern web.</h2>
       <p class="expertise-intro__description">
-        From custom Shopify themes to Vue/Nuxt applications, I build performant
-        interfaces with reliable integrations and maintainable code.
+        From 0→1 web applications to high-converting Shopify Plus ecosystems, I
+        architect scalable products with clean integrations, edge performance,
+        and AI-native delivery.
       </p>
     </div>
     <div class="expertise-groups" aria-label="Technical expertise">

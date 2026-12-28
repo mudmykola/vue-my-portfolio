@@ -61,7 +61,7 @@ onUnmounted(() => {
           />
           <span class="site-footer__identity-copy">
             <strong>{{ firstName }} {{ lastName }}</strong>
-            <span>Front-End Engineer</span>
+            <span>PRODUCT ENGINEER</span>
           </span>
         </NuxtLink>
 

@@ -45,52 +45,9 @@ const ctaContent = computed(() => ({
 
 const aboutContent = computed(() => ({
   avatar: data.value?.avatars?.[0] ?? data.value?.aboutAvatar?.[0],
-  title:
-    data.value?.aboutPage?.infoTitle ||
-    'Frontend Developer | Vue, Nuxt & Shopify',
-  description: data.value?.aboutPage?.infoDesc?.[0] || '',
+  ...fallbackHomeContent.aboutPreview,
+  ...(homeContent.value?.aboutPreview ?? {}),
 }));
-
-const frontendToolkit = computed(() =>
-  (data.value?.resumePage?.frontendTechnologies ?? [])
-    .map((item) => item?.name)
-    .filter(Boolean)
-);
-
-const toolsToolkit = computed(() =>
-  (data.value?.resumePage?.toolsTechnologies ?? [])
-    .map((item) => item?.name)
-    .filter(Boolean)
-);
-
-const toolkit = computed(() => {
-  const merged = [...frontendToolkit.value, ...toolsToolkit.value];
-  const unique = [...new Set(merged)];
-
-  if (unique.length) {
-    return unique;
-  }
-
-  return (
-    homeContent.value?.fallbackToolkit ?? fallbackHomeContent.fallbackToolkit
-  );
-});
-
-const aboutTechnologies = computed(() => {
-  const labels = [
-    ['JavaScript', /javascript/i],
-    ['TypeScript', /typescript/i],
-    ['Vue', /vue/i],
-    ['Nuxt', /nuxt/i],
-    ['Shopify', /shopify/i],
-  ];
-
-  return labels
-    .filter(([, matcher]) =>
-      toolkit.value.some((technology) => matcher.test(technology))
-    )
-    .map(([label]) => label);
-});
 
 onMounted(() => {
   load();
@@ -105,9 +62,9 @@ onMounted(() => {
     <HomeValuesSection
       :values="valuesContent"
       :about="aboutContent"
-      :technologies="aboutTechnologies"
+      :technologies="aboutContent.technologies"
     />
-    <HomeExpertiseSection :toolkit="toolkit" />
+    <HomeExpertiseSection />
     <HomeWorkflowSection :workflow="workflowContent" />
     <HomeSelectedWorkSection :projects="projects" :image-base="imageBase" />
     <HomeCtaSection :cta="ctaContent" />
